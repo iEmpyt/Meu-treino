@@ -162,10 +162,10 @@
     ],
     "C": [
       {
-        "id": 2,
-        "name": "Cadeira Extensora",
+        "id": 1,
+        "name": "Leg Press 45°",
         "group": "pernas",
-        "weight": "45 kg",
+        "weight": "140 kg",
         "reps": "8-12",
         "done": [
           false,
@@ -174,10 +174,10 @@
         ]
       },
       {
-        "id": 1,
-        "name": "Leg Press 45°",
+        "id": 2,
+        "name": "Cadeira Extensora",
         "group": "pernas",
-        "weight": "140 kg",
+        "weight": "45 kg",
         "reps": "8-12",
         "done": [
           false,
