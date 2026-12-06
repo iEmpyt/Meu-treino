@@ -225,7 +225,7 @@
         "id": 1795641186156,
         "name": "Elevação frontal",
         "group": "costas",
-        "weight": "9 kg/lado",
+        "weight": "10 kg/lado",
         "reps": "8-12",
         "done": [
           false,
@@ -237,7 +237,7 @@
         "id": 1795641207576,
         "name": "Agachamento inclinado",
         "group": "costas",
-        "weight": "100 kg",
+        "weight": "101 kg",
         "reps": "8-12",
         "done": [
           false,
