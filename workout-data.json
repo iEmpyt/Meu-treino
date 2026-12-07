@@ -5,24 +5,24 @@
         "id": 1,
         "name": "Puxada Frontal Aberta",
         "group": "costas",
-        "weight": "50 kg",
+        "weight": "40 kg",
         "reps": "8-12",
         "done": [
-          true,
-          true,
-          true
+          false,
+          false,
+          false
         ]
       },
       {
         "id": 2,
         "name": "Remada Baixa Triângulo",
         "group": "costas",
-        "weight": "20 kg",
+        "weight": "15 kg",
         "reps": "8-12",
         "done": [
-          true,
-          true,
-          true
+          false,
+          false,
+          false
         ]
       },
       {
@@ -32,21 +32,21 @@
         "weight": "40 kg",
         "reps": "8-12",
         "done": [
-          true,
-          true,
-          true
+          false,
+          false,
+          false
         ]
       },
       {
         "id": 4,
         "name": "Remada Curvada / Maq.",
         "group": "costas",
-        "weight": "20 kg",
+        "weight": "15 kg",
         "reps": "8-12",
         "done": [
-          true,
-          true,
-          true
+          false,
+          false,
+          false
         ]
       },
       {
@@ -56,40 +56,40 @@
         "weight": "10 kg/lado",
         "reps": "8-12",
         "done": [
-          true,
-          true,
-          true
+          false,
+          false,
+          false
         ]
       },
       {
         "id": 6,
         "name": "Rosca Direta Barra",
         "group": "biceps",
-        "weight": "8 kg/lado",
+        "weight": "10 kg/lado",
         "reps": "8-12",
         "done": [
-          true,
-          true,
-          true
+          false,
+          false,
+          false
         ]
       },
       {
         "id": 7,
         "name": "Rosca Martelo",
         "group": "biceps",
-        "weight": "8 kg/lado",
+        "weight": "10 kg/lado",
         "reps": "8-12",
         "done": [
-          true,
-          true,
-          true
+          false,
+          false,
+          false
         ]
       },
       {
-        "id": 1796639035869,
-        "name": "Crucifixo Invertido",
+        "id": 1796658463890,
+        "name": "Crucifixo invertido",
         "group": "costas",
-        "weight": "40 Kg",
+        "weight": "40 kg",
         "reps": "8-12",
         "done": [
           false,
@@ -100,10 +100,10 @@
     ],
     "B": [
       {
-        "id": 2,
-        "name": "Supino Inclinado Máquina",
+        "id": 1,
+        "name": "Supino Reto Barra",
         "group": "peito",
-        "weight": "30 kg",
+        "weight": "16 kg/lado",
         "reps": "8-12",
         "done": [
           false,
@@ -112,10 +112,10 @@
         ]
       },
       {
-        "id": 1,
-        "name": "Supino Reto Barra",
+        "id": 2,
+        "name": "Supino Inclinado Máquina",
         "group": "peito",
-        "weight": "20 kg/lado",
+        "weight": "25 kg",
         "reps": "8-12",
         "done": [
           false,
@@ -127,7 +127,7 @@
         "id": 3,
         "name": "Peck Deck (Crucifixo)",
         "group": "peito",
-        "weight": "60 kg",
+        "weight": "35 kg",
         "reps": "8-12",
         "done": [
           false,
@@ -139,7 +139,7 @@
         "id": 4,
         "name": "Tríceps Pulley",
         "group": "triceps",
-        "weight": "40 kg",
+        "weight": "25 kg",
         "reps": "8-12",
         "done": [
           false,
@@ -151,7 +151,7 @@
         "id": 5,
         "name": "Tríceps Corda",
         "group": "triceps",
-        "weight": "40 kg",
+        "weight": "20 kg",
         "reps": "8-12",
         "done": [
           false,
@@ -163,7 +163,7 @@
         "id": 6,
         "name": "Tríceps Testa",
         "group": "triceps",
-        "weight": "15 kg",
+        "weight": "8 kg/lado",
         "reps": "8-12",
         "done": [
           false,
@@ -177,7 +177,7 @@
         "id": 1,
         "name": "Leg Press 45°",
         "group": "pernas",
-        "weight": "170 kg",
+        "weight": "130 kg",
         "reps": "8-12",
         "done": [
           false,
@@ -189,7 +189,7 @@
         "id": 2,
         "name": "Cadeira Extensora",
         "group": "pernas",
-        "weight": "60 kg",
+        "weight": "50 kg",
         "reps": "8-12",
         "done": [
           false,
@@ -201,7 +201,7 @@
         "id": 3,
         "name": "Mesa Flexora",
         "group": "pernas",
-        "weight": "60 kg",
+        "weight": "50 kg",
         "reps": "8-12",
         "done": [
           false,
@@ -213,7 +213,7 @@
         "id": 4,
         "name": "Desenvolvimento Máquina",
         "group": "ombros",
-        "weight": "20 kg",
+        "weight": "15 kg",
         "reps": "8-12",
         "done": [
           false,
@@ -225,7 +225,7 @@
         "id": 5,
         "name": "Elevação Lateral",
         "group": "ombros",
-        "weight": "10 kg",
+        "weight": "6 kg/halter",
         "reps": "8-12",
         "done": [
           false,
@@ -234,22 +234,10 @@
         ]
       },
       {
-        "id": 1795641186156,
-        "name": "Elevação frontal",
-        "group": "costas",
-        "weight": "10 kg/lado",
-        "reps": "8-12",
-        "done": [
-          false,
-          false,
-          false
-        ]
-      },
-      {
-        "id": 1795641207576,
-        "name": "Agachamento inclinado",
-        "group": "costas",
-        "weight": "150 kg",
+        "id": 6,
+        "name": "Peck Deck Inverso",
+        "group": "ombros",
+        "weight": "25 kg",
         "reps": "8-12",
         "done": [
           false,
@@ -259,422 +247,5 @@
       }
     ]
   },
-  "workoutHistory": {
-    "2026-11-18": [
-      {
-        "tab": "C",
-        "name": "Leg Press 45°",
-        "weight": "130 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "C",
-        "name": "Cadeira Extensora",
-        "weight": "50 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "C",
-        "name": "Mesa Flexora",
-        "weight": "50 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "C",
-        "name": "Desenvolvimento Máquina",
-        "weight": "15 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "C",
-        "name": "Elevação Lateral",
-        "weight": "6 kg/halter",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      }
-    ],
-    "2026-11-19": [
-      {
-        "tab": "A",
-        "name": "Puxada Frontal Aberta",
-        "weight": "40 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "A",
-        "name": "Remada Baixa Triângulo",
-        "weight": "15 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "A",
-        "name": "Puxada Fechada Supinada",
-        "weight": "40 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "A",
-        "name": "Remada Curvada / Maq.",
-        "weight": "15 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "A",
-        "name": "Rosca Scott Barra W",
-        "weight": "10 kg/lado",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "A",
-        "name": "Rosca Direta Barra",
-        "weight": "10 kg/lado",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "A",
-        "name": "Rosca Martelo",
-        "weight": "10 kg/lado",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      }
-    ],
-    "2026-11-24": [
-      {
-        "tab": "B",
-        "name": "Supino Reto Barra",
-        "weight": "16 kg/lado",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "B",
-        "name": "Supino Inclinado Máquina",
-        "weight": "25 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "B",
-        "name": "Peck Deck (Crucifixo)",
-        "weight": "45 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "B",
-        "name": "Tríceps Pulley",
-        "weight": "35 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "B",
-        "name": "Tríceps Corda",
-        "weight": "25 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "B",
-        "name": "Tríceps Testa",
-        "weight": "6 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      }
-    ],
-    "2026-11-25": [
-      {
-        "tab": "C",
-        "name": "Leg Press 45°",
-        "weight": "140 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "C",
-        "name": "Cadeira Extensora",
-        "weight": "45 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "C",
-        "name": "Mesa Flexora",
-        "weight": "40 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "C",
-        "name": "Desenvolvimento Máquina",
-        "weight": "15 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "C",
-        "name": "Elevação Lateral",
-        "weight": "6 kg/halter",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "C",
-        "name": "Elevação frontal",
-        "weight": "6 kg/lado",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "C",
-        "name": "Agachamento inclinado",
-        "weight": "100 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      }
-    ],
-    "2026-11-26": [
-      {
-        "tab": "A",
-        "name": "Puxada Frontal Aberta",
-        "weight": "50 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "A",
-        "name": "Remada Baixa Triângulo",
-        "weight": "20 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "A",
-        "name": "Puxada Fechada Supinada",
-        "weight": "40 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "A",
-        "name": "Remada Curvada / Maq.",
-        "weight": "20 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "A",
-        "name": "Rosca Scott Barra W",
-        "weight": "10 kg/lado",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "A",
-        "name": "Rosca Direta Barra",
-        "weight": "8 kg/lado",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "A",
-        "name": "Rosca Martelo",
-        "weight": "8 kg/lado",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      }
-    ],
-    "2026-11-27": [
-      {
-        "tab": "B",
-        "name": "Supino Inclinado Máquina",
-        "weight": "25 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "B",
-        "name": "Supino Reto Barra",
-        "weight": "16 kg/lado",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "B",
-        "name": "Peck Deck (Crucifixo)",
-        "weight": "45 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "B",
-        "name": "Tríceps Pulley",
-        "weight": "35 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "B",
-        "name": "Tríceps Corda",
-        "weight": "25 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "B",
-        "name": "Tríceps Testa",
-        "weight": "6 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      }
-    ],
-    "2026-11-30": [
-      {
-        "tab": "A",
-        "name": "Puxada Frontal Aberta",
-        "weight": "50 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "A",
-        "name": "Remada Baixa Triângulo",
-        "weight": "25 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "A",
-        "name": "Puxada Fechada Supinada",
-        "weight": "40 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "A",
-        "name": "Remada Curvada / Maq.",
-        "weight": "20 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "A",
-        "name": "Rosca Scott Barra W",
-        "weight": "10 kg/lado",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "A",
-        "name": "Rosca Direta Barra",
-        "weight": "8 kg/lado",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      }
-    ],
-    "2026-12-01": [
-      {
-        "tab": "B",
-        "name": "Supino Inclinado Máquina",
-        "weight": "25 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "B",
-        "name": "Supino Reto Barra",
-        "weight": "16 kg/lado",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "B",
-        "name": "Peck Deck (Crucifixo)",
-        "weight": "45 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "B",
-        "name": "Tríceps Pulley",
-        "weight": "35 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "B",
-        "name": "Tríceps Corda",
-        "weight": "25 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      },
-      {
-        "tab": "B",
-        "name": "Tríceps Testa",
-        "weight": "8 kg",
-        "reps": "8-12",
-        "setsDone": 3,
-        "totalSets": 3
-      }
-    ]
-  }
+  "workoutHistory": {}
 }
