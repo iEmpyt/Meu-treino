@@ -68,8 +68,8 @@
         "weight": "10 kg/lado",
         "reps": "8",
         "done": [
-          false,
-          false,
+          true,
+          true,
           false
         ]
       },
@@ -82,7 +82,7 @@
         "done": [
           true,
           true,
-          false
+          true
         ]
       },
       {
