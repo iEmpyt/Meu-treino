@@ -84,6 +84,18 @@
           true,
           false
         ]
+      },
+      {
+        "id": 1796639035869,
+        "name": "Crucifixo Invertido",
+        "group": "costas",
+        "weight": "40 Kg",
+        "reps": "8-12",
+        "done": [
+          false,
+          false,
+          false
+        ]
       }
     ],
     "B": [
