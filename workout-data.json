@@ -30,7 +30,7 @@
         "name": "Puxada Fechada Supinada",
         "group": "costas",
         "weight": "40 kg",
-        "reps": "7",
+        "reps": "8",
         "done": [
           false,
           false,
@@ -42,7 +42,7 @@
         "name": "Remada Curvada / Maq.",
         "group": "costas",
         "weight": "15 kg",
-        "reps": "8-12",
+        "reps": "8",
         "done": [
           false,
           false,
