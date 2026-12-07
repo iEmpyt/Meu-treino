@@ -8,9 +8,9 @@
         "weight": "40 kg",
         "reps": "8",
         "done": [
-          false,
-          false,
-          false
+          true,
+          true,
+          true
         ]
       },
       {
