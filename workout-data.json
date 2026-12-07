@@ -20,9 +20,9 @@
         "weight": "15 kg",
         "reps": "8",
         "done": [
-          false,
-          false,
-          false
+          true,
+          true,
+          true
         ]
       },
       {
@@ -34,7 +34,7 @@
         "done": [
           true,
           true,
-          false
+          true
         ]
       },
       {
