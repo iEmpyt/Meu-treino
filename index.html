@@ -16,19 +16,20 @@
   <style>
     :root {
       --bg-main: #05070A;
-      --bg-card: #161B22;
-      --bg-box: #0D1117;
+      --bg-card: #0D1117;
+      --bg-box: #161B22;
       --bg-input: #21262D;
-      --border-subtle: #30363D;
-      --border-accent: #484F58;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(255, 255, 255, 0.18);
       
       --text-main: #F0F6FC;
       --text-muted: #8B949E;
       --text-dim: #6E7681;
       
-      --accent-a: #3B82F6;
-      --accent-b: #F97316;
-      --accent-c: #10B981;
+      --accent-a: #38BDF8;
+      --accent-b: #FB923C;
+      --accent-c: #34D399;
+      --accent-active: var(--accent-a);
     }
 
     * {
@@ -49,8 +50,8 @@
 
     header {
       padding: 16px 16px 12px;
-      background: rgba(5, 7, 10, 0.95);
-      backdrop-filter: blur(10px);
+      background: rgba(5, 7, 10, 0.85);
+      backdrop-filter: blur(16px);
       position: sticky;
       top: 0;
       z-index: 50;
@@ -61,27 +62,68 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .header-title h1 {
-      font-size: 1.2rem;
+    .header-title-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-ring-container {
+      position: relative;
+      width: 44px;
+      height: 44px;
+    }
+
+    .progress-ring {
+      transform: rotate(-90deg);
+    }
+
+    .progress-ring-circle-bg {
+      stroke: var(--bg-input);
+      stroke-width: 4;
+    }
+
+    .progress-ring-circle {
+      stroke: var(--accent-active);
+      stroke-width: 4;
+      stroke-dasharray: 113;
+      stroke-dashoffset: 113;
+      transition: stroke-dashoffset 0.3s ease, stroke 0.3s ease;
+      stroke-linecap: round;
+    }
+
+    .progress-ring-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 0.65rem;
       font-weight: 700;
       color: var(--text-main);
     }
 
+    .header-title h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text-main);
+    }
+
     .header-title p {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
     }
 
     .header-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
     }
 
     .btn-icon {
-      background: var(--bg-card);
+      background: rgba(22, 27, 34, 0.8);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
       width: 36px;
@@ -90,18 +132,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      font-size: 0.95rem;
       cursor: pointer;
+      transition: all 0.2s;
     }
 
     .btn-icon:active {
+      transform: scale(0.95);
       background: var(--bg-input);
     }
 
     .nav-tabs {
       display: flex;
-      gap: 8px;
-      background: var(--bg-box);
+      gap: 6px;
+      background: var(--bg-card);
       padding: 4px;
       border-radius: 12px;
       border: 1px solid var(--border-subtle);
@@ -111,18 +155,19 @@
       flex: 1;
       padding: 10px 0;
       background: transparent;
-      border: none;
+      border: 1px solid transparent;
       color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.85rem;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.3px;
       border-radius: 8px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .tab-btn.active[data-target="A"] { background: var(--bg-card); color: var(--accent-a); border: 1px solid var(--accent-a); }
-    .tab-btn.active[data-target="B"] { background: var(--bg-card); color: var(--accent-b); border: 1px solid var(--accent-b); }
-    .tab-btn.active[data-target="C"] { background: var(--bg-card); color: var(--accent-c); border: 1px solid var(--accent-c); }
+    .tab-btn.active[data-target="A"] { background: rgba(56, 189, 248, 0.12); color: var(--accent-a); border-color: rgba(56, 189, 248, 0.4); }
+    .tab-btn.active[data-target="B"] { background: rgba(251, 146, 60, 0.12); color: var(--accent-b); border-color: rgba(251, 146, 60, 0.4); }
+    .tab-btn.active[data-target="C"] { background: rgba(52, 211, 153, 0.12); color: var(--accent-c); border-color: rgba(52, 211, 153, 0.4); }
 
     main {
       padding: 16px;
@@ -136,23 +181,34 @@
     .exercise-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px;
       margin-bottom: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      transition: border-color 0.2s;
+    }
+
+    .exercise-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--accent-active);
     }
 
     .exercise-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       margin-bottom: 12px;
     }
 
     .header-left {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
     }
 
     .order-btns {
@@ -165,29 +221,43 @@
       background: var(--bg-box);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
-      width: 20px;
-      height: 16px;
+      width: 22px;
+      height: 18px;
       border-radius: 4px;
-      font-size: 0.6rem;
+      font-size: 0.65rem;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
 
+    .group-badge {
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.06);
+      color: var(--accent-active);
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
     .exercise-title {
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-size: 0.98rem;
+      font-weight: 700;
       color: var(--text-main);
     }
 
     .btn-swap {
-      background: var(--bg-input);
+      background: var(--bg-box);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
       font-size: 0.75rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -195,23 +265,24 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .control-box {
       background: var(--bg-box);
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 8px 10px;
+      border-radius: 12px;
+      padding: 8px 12px;
     }
 
     .control-label {
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       color: var(--text-dim);
       text-transform: uppercase;
-      font-weight: 600;
-      display: block;
+      font-weight: 700;
+      letter-spacing: 0.5px;
       margin-bottom: 4px;
+      display: block;
     }
 
     .control-inputs {
@@ -224,55 +295,57 @@
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      font-size: 1rem;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
     .val-display {
-      font-size: 0.9rem;
-      font-weight: 700;
+      font-size: 0.95rem;
+      font-weight: 800;
       color: var(--text-main);
       cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
     }
 
     .sets-row {
       display: flex;
       gap: 8px;
       align-items: center;
-      border-top: 1px dashed var(--border-subtle);
+      border-top: 1px solid var(--border-subtle);
       padding-top: 12px;
     }
 
     .set-check {
       flex: 1;
-      height: 34px;
+      height: 38px;
       background: var(--bg-box);
       border: 1px solid var(--border-subtle);
-      border-radius: 8px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-dim);
       cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .set-check.done-A { background: rgba(59, 130, 246, 0.2); color: var(--accent-a); border-color: var(--accent-a); }
-    .set-check.done-B { background: rgba(249, 115, 22, 0.2); color: var(--accent-b); border-color: var(--accent-b); }
-    .set-check.done-C { background: rgba(16, 185, 129, 0.2); color: var(--accent-c); border-color: var(--accent-c); }
+    .set-check.done-A { background: rgba(56, 189, 248, 0.15); color: var(--accent-a); border-color: var(--accent-a); box-shadow: 0 0 12px rgba(56, 189, 248, 0.2); }
+    .set-check.done-B { background: rgba(251, 146, 60, 0.15); color: var(--accent-b); border-color: var(--accent-b); box-shadow: 0 0 12px rgba(251, 146, 60, 0.2); }
+    .set-check.done-C { background: rgba(52, 211, 153, 0.15); color: var(--accent-c); border-color: var(--accent-c); box-shadow: 0 0 12px rgba(52, 211, 153, 0.2); }
 
     .btn-remove {
       background: transparent;
       border: none;
       color: var(--text-dim);
-      font-size: 0.8rem;
-      padding: 4px;
+      font-size: 0.85rem;
+      padding: 6px;
       cursor: pointer;
     }
 
@@ -280,7 +353,7 @@
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
       background: rgba(0,0,0,0.85);
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
       z-index: 100;
       display: none;
       align-items: flex-end;
@@ -290,8 +363,8 @@
     .modal-card {
       background: var(--bg-card);
       border-top: 1px solid var(--border-accent);
-      border-radius: 20px 20px 0 0;
-      padding: 20px;
+      border-radius: 24px 24px 0 0;
+      padding: 24px 20px;
       width: 100%;
       max-width: 500px;
       max-height: 80vh;
@@ -299,8 +372,9 @@
     }
 
     .modal-card h3 {
-      font-size: 1rem;
-      margin-bottom: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 14px;
       color: var(--text-main);
     }
 
@@ -308,31 +382,33 @@
       width: 100%;
       background: var(--bg-box);
       border: 1px solid var(--border-subtle);
-      padding: 10px;
-      border-radius: 8px;
+      padding: 12px;
+      border-radius: 10px;
       color: var(--text-main);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
     }
 
     .swap-option {
-      padding: 12px;
+      padding: 14px;
       background: var(--bg-box);
       border: 1px solid var(--border-subtle);
-      border-radius: 8px;
+      border-radius: 10px;
       margin-bottom: 8px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 600;
       color: var(--text-main);
       cursor: pointer;
     }
 
     .btn-action {
       width: 100%;
-      padding: 12px;
+      padding: 14px;
       background: var(--bg-input);
       border: 1px solid var(--border-accent);
       color: var(--text-main);
-      font-weight: 600;
-      border-radius: 8px;
+      font-weight: 700;
+      border-radius: 10px;
       cursor: pointer;
       margin-top: 8px;
     }
@@ -349,7 +425,7 @@
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
       padding: 6px 12px;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
     }
 
@@ -364,7 +440,7 @@
     .calendar-day-header {
       font-size: 0.7rem;
       color: var(--text-dim);
-      font-weight: 600;
+      font-weight: 700;
       padding-bottom: 4px;
     }
 
@@ -397,10 +473,10 @@
     .history-log-item {
       background: var(--bg-box);
       border: 1px solid var(--border-subtle);
-      padding: 8px 10px;
-      border-radius: 6px;
+      padding: 10px 12px;
+      border-radius: 8px;
       margin-bottom: 6px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
     }
   </style>
 </head>
@@ -408,10 +484,20 @@
 
   <header>
     <div class="header-top">
-      <div class="header-title">
-        <h1>Ficha de Treino</h1>
-        <p id="github-status">Carregando...</p>
+      <div class="header-title-container">
+        <div class="progress-ring-container">
+          <svg class="progress-ring" width="44" height="44">
+            <circle class="progress-ring-circle-bg" cx="22" cy="22" r="18" fill="transparent"/>
+            <circle class="progress-ring-circle" id="progress-circle" cx="22" cy="22" r="18" fill="transparent"/>
+          </svg>
+          <span class="progress-ring-text" id="progress-text">0%</span>
+        </div>
+        <div class="header-title">
+          <h1>Ficha de Treino</h1>
+          <p id="github-status">Carregando...</p>
+        </div>
       </div>
+
       <div class="header-actions">
         <button class="btn-icon" title="Resetar Treino do Dia" onclick="resetTodayWorkout()">🔄</button>
         <button class="btn-icon" title="Calendário de Treinos" onclick="openCalendarModal()">📅</button>
@@ -553,7 +639,6 @@
       ]
     };
 
-    // Chaves de dados unificadas (sem sufixos de versão) para evitar perder o localStorage ao atualizar o código
     let workoutData = JSON.parse(localStorage.getItem('workout_data')) || defaultData;
     let workoutHistory = JSON.parse(localStorage.getItem('workout_history')) || {};
     let lastActiveDate = localStorage.getItem('last_active_date') || new Date().toISOString().split('T')[0];
@@ -600,12 +685,38 @@
       archiveWorkout(today);
       saveData();
       ['A', 'B', 'C'].forEach(renderList);
+      updateProgressRing();
     }
 
     function saveData() {
       localStorage.setItem('workout_data', JSON.stringify(workoutData));
       localStorage.setItem('workout_history', JSON.stringify(workoutHistory));
+      updateProgressRing();
       syncWithGithub();
+    }
+
+    function updateProgressRing() {
+      const currentList = workoutData[currentActiveTab] || [];
+      if (currentList.length === 0) return;
+
+      let totalSets = 0;
+      let completedSets = 0;
+
+      currentList.forEach(ex => {
+        totalSets += ex.done.length;
+        completedSets += ex.done.filter(Boolean).length;
+      });
+
+      const percentage = totalSets > 0 ? Math.round((completedSets / totalSets) * 100) : 0;
+      
+      const circle = document.getElementById('progress-circle');
+      const text = document.getElementById('progress-text');
+      
+      const circumference = 2 * Math.PI * 18;
+      const offset = circumference - (percentage / 100) * circumference;
+      
+      circle.style.strokeDashoffset = offset;
+      text.innerText = `${percentage}%`;
     }
 
     async function loadFromGithub() {
@@ -615,7 +726,7 @@
       }
 
       const statusEl = document.getElementById('github-status');
-      statusEl.innerText = "Baixando dados do GitHub...";
+      statusEl.innerText = "Baixando do GitHub...";
 
       try {
         const url = `https://api.github.com/repos/${ghConfig.user}/${ghConfig.repo}/contents/${ghConfig.path}`;
@@ -642,6 +753,7 @@
 
           statusEl.innerText = "Sincronizado no GitHub ✓";
           ['A', 'B', 'C'].forEach(renderList);
+          updateProgressRing();
         } else {
           statusEl.innerText = "Erro ao buscar do GitHub";
         }
@@ -654,7 +766,7 @@
       if (!ghConfig.token || !ghConfig.user || !ghConfig.repo || !ghConfig.path) return;
       
       const statusEl = document.getElementById('github-status');
-      statusEl.innerText = "Sincronizando com GitHub...";
+      statusEl.innerText = "Sincronizando...";
 
       try {
         const url = `https://api.github.com/repos/${ghConfig.user}/${ghConfig.repo}/contents/${ghConfig.path}`;
@@ -704,8 +816,16 @@
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
       document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
 
-      document.querySelector(`.tab-btn[data-target="${tabKey}"]`).classList.add('active');
+      const activeBtn = document.querySelector(`.tab-btn[data-target="${tabKey}"]`);
+      activeBtn.classList.add('active');
       document.getElementById(`tab-${tabKey}`).classList.add('active');
+
+      const root = document.documentElement;
+      if (tabKey === 'A') root.style.setProperty('--accent-active', 'var(--accent-a)');
+      if (tabKey === 'B') root.style.setProperty('--accent-active', 'var(--accent-b)');
+      if (tabKey === 'C') root.style.setProperty('--accent-active', 'var(--accent-c)');
+
+      updateProgressRing();
     }
 
     function renderList(tabKey) {
@@ -722,7 +842,10 @@
                 <button class="btn-order" onclick="moveExercise('${tabKey}', ${index}, -1)">▲</button>
                 <button class="btn-order" onclick="moveExercise('${tabKey}', ${index}, 1)">▼</button>
               </div>
-              <span class="exercise-title">${item.name}</span>
+              <div>
+                <span class="group-badge">${item.group || 'exercício'}</span>
+                <div class="exercise-title">${item.name}</div>
+              </div>
             </div>
             <button class="btn-swap" onclick="openSwapModal('${tabKey}', ${index})">🔀 Trocar</button>
           </div>
@@ -941,10 +1064,14 @@
 
       if (!name) return;
 
+      let group = 'costas';
+      if (currentActiveTab === 'B') group = 'peito';
+      if (currentActiveTab === 'C') group = 'pernas';
+
       workoutData[currentActiveTab].push({
         id: Date.now(),
         name: name,
-        group: 'costas',
+        group: group,
         weight: weight,
         reps: '8-12',
         done: [false, false, false]
@@ -1020,6 +1147,7 @@
 
     checkDailyReset();
     ['A', 'B', 'C'].forEach(renderList);
+    updateProgressRing();
     loadFromGithub();
   </script>
 </body>
