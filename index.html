@@ -410,7 +410,7 @@
     <div class="header-top">
       <div class="header-title">
         <h1>Ficha de Treino</h1>
-        <p id="github-status">Salvo localmente</p>
+        <p id="github-status">Carregando...</p>
       </div>
       <div class="header-actions">
         <button class="btn-icon" title="Resetar Treino do Dia" onclick="resetTodayWorkout()">🔄</button>
@@ -553,9 +553,10 @@
       ]
     };
 
-    let workoutData = JSON.parse(localStorage.getItem('workout_data_v11')) || defaultData;
-    let workoutHistory = JSON.parse(localStorage.getItem('workout_history_v11')) || {};
-    let lastActiveDate = localStorage.getItem('last_active_date_v11') || new Date().toISOString().split('T')[0];
+    // Chaves de dados unificadas (sem sufixos de versão) para evitar perder o localStorage ao atualizar o código
+    let workoutData = JSON.parse(localStorage.getItem('workout_data')) || defaultData;
+    let workoutHistory = JSON.parse(localStorage.getItem('workout_history')) || {};
+    let lastActiveDate = localStorage.getItem('last_active_date') || new Date().toISOString().split('T')[0];
     let ghConfig = JSON.parse(localStorage.getItem('gh_config')) || {};
     let activeSwapTarget = null;
 
@@ -564,7 +565,7 @@
       if (today !== lastActiveDate) {
         archiveWorkout(lastActiveDate);
         lastActiveDate = today;
-        localStorage.setItem('last_active_date_v11', today);
+        localStorage.setItem('last_active_date', today);
         saveData();
       }
     }
@@ -590,7 +591,7 @@
 
       if (completedExercises.length > 0) {
         workoutHistory[dateKey] = completedExercises;
-        localStorage.setItem('workout_history_v11', JSON.stringify(workoutHistory));
+        localStorage.setItem('workout_history', JSON.stringify(workoutHistory));
       }
     }
 
@@ -602,23 +603,70 @@
     }
 
     function saveData() {
-      localStorage.setItem('workout_data_v11', JSON.stringify(workoutData));
+      localStorage.setItem('workout_data', JSON.stringify(workoutData));
+      localStorage.setItem('workout_history', JSON.stringify(workoutHistory));
       syncWithGithub();
+    }
+
+    async function loadFromGithub() {
+      if (!ghConfig.token || !ghConfig.user || !ghConfig.repo || !ghConfig.path) {
+        document.getElementById('github-status').innerText = "Salvo localmente";
+        return;
+      }
+
+      const statusEl = document.getElementById('github-status');
+      statusEl.innerText = "Baixando dados do GitHub...";
+
+      try {
+        const url = `https://api.github.com/repos/${ghConfig.user}/${ghConfig.repo}/contents/${ghConfig.path}`;
+        const res = await fetch(url, {
+          headers: {
+            'Authorization': `token ${ghConfig.token}`,
+            'Accept': 'application/vnd.github.v3+json'
+          }
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(data.content))));
+
+          if (decoded.workoutHistory) {
+            workoutHistory = { ...workoutHistory, ...decoded.workoutHistory };
+            localStorage.setItem('workout_history', JSON.stringify(workoutHistory));
+          }
+
+          if (decoded.workoutData) {
+            workoutData = decoded.workoutData;
+            localStorage.setItem('workout_data', JSON.stringify(workoutData));
+          }
+
+          statusEl.innerText = "Sincronizado no GitHub ✓";
+          ['A', 'B', 'C'].forEach(renderList);
+        } else {
+          statusEl.innerText = "Erro ao buscar do GitHub";
+        }
+      } catch (err) {
+        statusEl.innerText = "Erro de conexão";
+      }
     }
 
     async function syncWithGithub() {
       if (!ghConfig.token || !ghConfig.user || !ghConfig.repo || !ghConfig.path) return;
       
       const statusEl = document.getElementById('github-status');
-      statusEl.innerText = "A sincronizar no GitHub...";
+      statusEl.innerText = "Sincronizando com GitHub...";
 
       try {
         const url = `https://api.github.com/repos/${ghConfig.user}/${ghConfig.repo}/contents/${ghConfig.path}`;
         
         let sha = "";
         const getRes = await fetch(url, {
-          headers: { Authorization: `token ${ghConfig.token}` }
+          headers: {
+            'Authorization': `token ${ghConfig.token}`,
+            'Accept': 'application/vnd.github.v3+json'
+          }
         });
+
         if (getRes.ok) {
           const getData = await getRes.json();
           sha = getData.sha;
@@ -630,11 +678,12 @@
         const putRes = await fetch(url, {
           method: 'PUT',
           headers: {
-            Authorization: `token ${ghConfig.token}`,
+            'Authorization': `token ${ghConfig.token}`,
+            'Accept': 'application/vnd.github.v3+json',
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            message: 'Update treino e histórico via Web App',
+            message: 'Atualização do treino via Web App',
             content: content,
             sha: sha || undefined
           })
@@ -643,7 +692,7 @@
         if (putRes.ok) {
           statusEl.innerText = "Sincronizado no GitHub ✓";
         } else {
-          statusEl.innerText = "Erro na sincronização";
+          statusEl.innerText = "Erro de sincronização";
         }
       } catch (err) {
         statusEl.innerText = "Erro na ligação ao GitHub";
@@ -753,7 +802,7 @@
       
       const today = new Date().toISOString().split('T')[0];
       lastActiveDate = today;
-      localStorage.setItem('last_active_date_v11', today);
+      localStorage.setItem('last_active_date', today);
 
       saveData();
       renderList(tabKey);
@@ -868,7 +917,6 @@
       }));
 
       workoutHistory[dateVal] = logs;
-      localStorage.setItem('workout_history_v11', JSON.stringify(workoutHistory));
       saveData();
 
       closeRetroactiveModal();
@@ -963,7 +1011,7 @@
       };
       localStorage.setItem('gh_config', JSON.stringify(ghConfig));
       closeGithubModal();
-      syncWithGithub();
+      loadFromGithub();
     }
 
     function closeGithubModal() {
@@ -972,7 +1020,7 @@
 
     checkDailyReset();
     ['A', 'B', 'C'].forEach(renderList);
-    if (ghConfig.token) document.getElementById('github-status').innerText = "Ligado ao GitHub";
+    loadFromGithub();
   </script>
 </body>
 </html>
