@@ -5,32 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Ficha de Treino - Gabriel</title>
   
-  <!-- Configurações PWA / iOS -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Meu Treino">
   <meta name="theme-color" content="#05070A">
 
-  <!-- Favicon e Apple Touch Icon (Vetor SVG Preto/Cinza) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='120' fill='%2305070A'/%3E%3Cpath d='M120 180h40v152h-40zM352 180h40v152h-40zM160 210h30v92h-30zM322 210h30v92h-30zM190 240h132v32H190z' fill='%238B949E'/%3E%3Ccircle cx='256' cy='256' r='200' fill='none' stroke='%2330363D' stroke-width='16'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='120' fill='%2305070A'/%3E%3Cpath d='M120 180h40v152h-40zM352 180h40v152h-40zM160 210h30v92h-30zM322 210h30v92h-30zM190 240h132v32H190z' fill='%238B949E'/%3E%3Ccircle cx='256' cy='256' r='200' fill='none' stroke='%2330363D' stroke-width='16'/%3E%3C/svg%3E">
 
   <style>
     :root {
-      --bg-main: #05070A;       /* Preto Profundo */
-      --bg-card: #161B22;       /* Cinza Escuro Grafite */
-      --bg-box: #0D1117;        /* Cinza Chumbo Interno */
-      --bg-input: #21262D;      /* Cinza de Destaque / Botões */
-      --border-subtle: #30363D;  /* Borda Cinza Neutra */
-      --border-accent: #484F58;  /* Borda de Foco */
+      --bg-main: #05070A;
+      --bg-card: #161B22;
+      --bg-box: #0D1117;
+      --bg-input: #21262D;
+      --border-subtle: #30363D;
+      --border-accent: #484F58;
       
-      --text-main: #F0F6FC;     /* Branco Suave */
-      --text-muted: #8B949E;    /* Cinza Claro */
-      --text-dim: #6E7681;      /* Cinza Médio */
+      --text-main: #F0F6FC;
+      --text-muted: #8B949E;
+      --text-dim: #6E7681;
       
-      --accent-a: #3B82F6;      /* Treino A (Azul) */
-      --accent-b: #F97316;      /* Treino B (Laranja) */
-      --accent-c: #10B981;      /* Treino C (Verde) */
+      --accent-a: #3B82F6;
+      --accent-b: #F97316;
+      --accent-c: #10B981;
     }
 
     * {
@@ -339,11 +337,27 @@
       margin-top: 8px;
     }
 
+    .calendar-header-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .calendar-header-nav button {
+      background: var(--bg-box);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
     .calendar-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 6px;
-      margin-top: 12px;
+      margin-top: 8px;
       text-align: center;
     }
 
@@ -365,6 +379,12 @@
       font-size: 0.8rem;
       color: var(--text-muted);
       cursor: pointer;
+    }
+
+    .calendar-day.empty {
+      background: transparent;
+      border: none;
+      cursor: default;
     }
 
     .calendar-day.trained {
@@ -413,7 +433,6 @@
     <section id="tab-C" class="tab-content"><div id="list-C"></div></section>
   </main>
 
-  <!-- Modal Adicionar Novo Exercício -->
   <div id="add-modal" class="modal-overlay" onclick="closeAddModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <h3 id="add-modal-title">Adicionar Exercício ao Treino</h3>
@@ -424,7 +443,6 @@
     </div>
   </div>
 
-  <!-- Modal Substituição -->
   <div id="swap-modal" class="modal-overlay" onclick="closeSwapModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <h3 id="swap-title">Substituir Exercício</h3>
@@ -433,7 +451,6 @@
     </div>
   </div>
 
-  <!-- Modal Calendário e Histórico -->
   <div id="calendar-modal" class="modal-overlay" onclick="closeCalendarModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <h3>Calendário de Treinos</h3>
@@ -445,7 +462,6 @@
     </div>
   </div>
 
-  <!-- Modal Registro Retroativo -->
   <div id="retroactive-modal" class="modal-overlay" onclick="closeRetroactiveModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <h3>Registar Treino de Outro Dia</h3>
@@ -460,7 +476,6 @@
     </div>
   </div>
 
-  <!-- Modal GitHub Sync -->
   <div id="github-modal" class="modal-overlay" onclick="closeGithubModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <h3>Configurar Sincronização GitHub</h3>
@@ -475,6 +490,7 @@
 
   <script>
     let currentActiveTab = 'A';
+    let calendarDate = new Date();
 
     const exerciseBank = {
       costas: [
@@ -537,9 +553,9 @@
       ]
     };
 
-    let workoutData = JSON.parse(localStorage.getItem('workout_data_v10')) || defaultData;
-    let workoutHistory = JSON.parse(localStorage.getItem('workout_history_v10')) || {};
-    let lastActiveDate = localStorage.getItem('last_active_date_v10') || new Date().toISOString().split('T')[0];
+    let workoutData = JSON.parse(localStorage.getItem('workout_data_v11')) || defaultData;
+    let workoutHistory = JSON.parse(localStorage.getItem('workout_history_v11')) || {};
+    let lastActiveDate = localStorage.getItem('last_active_date_v11') || new Date().toISOString().split('T')[0];
     let ghConfig = JSON.parse(localStorage.getItem('gh_config')) || {};
     let activeSwapTarget = null;
 
@@ -548,7 +564,7 @@
       if (today !== lastActiveDate) {
         archiveWorkout(lastActiveDate);
         lastActiveDate = today;
-        localStorage.setItem('last_active_date_v10', today);
+        localStorage.setItem('last_active_date_v11', today);
         saveData();
       }
     }
@@ -574,7 +590,7 @@
 
       if (completedExercises.length > 0) {
         workoutHistory[dateKey] = completedExercises;
-        localStorage.setItem('workout_history_v10', JSON.stringify(workoutHistory));
+        localStorage.setItem('workout_history_v11', JSON.stringify(workoutHistory));
       }
     }
 
@@ -586,7 +602,7 @@
     }
 
     function saveData() {
-      localStorage.setItem('workout_data_v10', JSON.stringify(workoutData));
+      localStorage.setItem('workout_data_v11', JSON.stringify(workoutData));
       syncWithGithub();
     }
 
@@ -737,7 +753,7 @@
       
       const today = new Date().toISOString().split('T')[0];
       lastActiveDate = today;
-      localStorage.setItem('last_active_date_v10', today);
+      localStorage.setItem('last_active_date_v11', today);
 
       saveData();
       renderList(tabKey);
@@ -749,31 +765,57 @@
       renderList(tabKey);
     }
 
-    function openCalendarModal() {
+    function renderCalendar() {
       const container = document.getElementById('calendar-container');
       const details = document.getElementById('day-details');
       details.innerHTML = '';
       container.innerHTML = '';
 
-      const now = new Date();
-      const year = now.getFullYear();
-      const month = now.getMonth();
+      const year = calendarDate.getFullYear();
+      const month = calendarDate.getMonth();
+
+      const firstDay = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
 
+      const monthName = calendarDate.toLocaleString('pt-BR', { month: 'long' }).toUpperCase();
+
+      let html = `
+        <div class="calendar-header-nav">
+          <button onclick="changeMonth(-1)">◀</button>
+          <div style="font-weight:700; font-size:0.9rem;">${monthName} ${year}</div>
+          <button onclick="changeMonth(1)">▶</button>
+        </div>
+        <div class="calendar-grid">
+      `;
+
       const daysOfWeek = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-      let html = `<div style="font-weight:700; margin-bottom:8px; font-size:0.9rem;">${now.toLocaleString('pt-BR', { month: 'long' }).toUpperCase()} ${year}</div>`;
-      html += '<div class="calendar-grid">';
-      
       daysOfWeek.forEach(d => html += `<div class="calendar-day-header">${d}</div>`);
 
-      for (let i = 1; i <= daysInMonth; i++) {
-        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="calendar-day empty"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const monthStr = String(month + 1).padStart(2, '0');
+        const dayStr = String(day).padStart(2, '0');
+        const dateStr = `${year}-${monthStr}-${dayStr}`;
+
         const trained = workoutHistory[dateStr] ? 'trained' : '';
-        html += `<div class="calendar-day ${trained}" onclick="showDayDetails('${dateStr}')">${i}</div>`;
+        html += `<div class="calendar-day ${trained}" onclick="showDayDetails('${dateStr}')">${day}</div>`;
       }
 
       html += '</div>';
       container.innerHTML = html;
+    }
+
+    function changeMonth(delta) {
+      calendarDate.setMonth(calendarDate.getMonth() + delta);
+      renderCalendar();
+    }
+
+    function openCalendarModal() {
+      calendarDate = new Date();
+      renderCalendar();
       document.getElementById('calendar-modal').style.display = 'flex';
     }
 
@@ -826,7 +868,7 @@
       }));
 
       workoutHistory[dateVal] = logs;
-      localStorage.setItem('workout_history_v10', JSON.stringify(workoutHistory));
+      localStorage.setItem('workout_history_v11', JSON.stringify(workoutHistory));
       saveData();
 
       closeRetroactiveModal();
