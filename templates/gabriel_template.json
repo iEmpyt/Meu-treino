@@ -209,6 +209,42 @@
       ]
     },
     {
+      "id": 1796808420936,
+      "name": "Flexora vertical",
+      "group": "pernas",
+      "weight": "10 Kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 1796808359396,
+      "name": "Cadeira adutora",
+      "group": "pernas",
+      "weight": "40 Kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 1796808344951,
+      "name": "Cadeira abdutora",
+      "group": "pernas",
+      "weight": "60 kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
       "id": 4,
       "name": "Desenvolvimento Máquina",
       "group": "ombros",
@@ -233,34 +269,10 @@
       ]
     },
     {
-      "id": 1796808344951,
-      "name": "Cadeira abdutora",
+      "id": 1796808719320,
+      "name": "Agachamento inclinado",
       "group": "pernas",
-      "weight": "60 kg",
-      "reps": "8-12",
-      "done": [
-        false,
-        false,
-        false
-      ]
-    },
-    {
-      "id": 1796808359396,
-      "name": "Cadeira adutora",
-      "group": "pernas",
-      "weight": "40 Kg",
-      "reps": "8-12",
-      "done": [
-        false,
-        false,
-        false
-      ]
-    },
-    {
-      "id": 1796808420936,
-      "name": "Flexora vertical",
-      "group": "pernas",
-      "weight": "10Kg",
+      "weight": "100 Kg",
       "reps": "8-12",
       "done": [
         false,
