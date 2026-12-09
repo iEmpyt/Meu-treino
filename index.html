@@ -60,7 +60,7 @@
 
   <link rel="stylesheet" href="css/custom.css?v=14">
 </head>
-<body class="app-body h-[100dvh] flex flex-col overflow-hidden antialiased selection:bg-cyan-400/30">
+<body class="app-body flex flex-col overflow-hidden antialiased selection:bg-cyan-400/30">
 
   <!-- PONTOS DE ILUMINAÇÃO SUTIL PARA REFRAÇÃO SUAVE DO LIQUID GLASS -->
   <div id="ambient-glow" class="ambient-light"></div>
@@ -654,6 +654,18 @@
       window.showRestFinishedAlert = show;
 
       return { show, close };
+    })();
+
+      (function () {
+      function syncFullScreenHeight() {
+        const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+        const fullH = isStandalone ? Math.max(window.innerHeight, window.screen.height) : window.innerHeight;
+        document.documentElement.style.height = fullH + 'px';
+        document.body.style.height = fullH + 'px';
+      }
+      syncFullScreenHeight();
+      window.addEventListener('resize', syncFullScreenHeight);
+      window.addEventListener('orientationchange', syncFullScreenHeight);
     })();
   </script>
 </body>
