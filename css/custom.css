@@ -69,7 +69,8 @@ html.light {
 }
 
 html {
-  height: 100%;
+  height: 100vh;
+  height: -webkit-fill-available;
   margin: 0;
   padding: 0;
   background-color: var(--bg-canvas);
@@ -78,9 +79,14 @@ html {
 
 .app-body {
   position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  height: calc(100% + env(safe-area-inset-top, 0px));
+  min-height: 100%;
   margin: 0;
   padding: 0;
   background-color: var(--bg-canvas);
@@ -343,9 +349,13 @@ html.light .set-pill.done-C {
   color: #FFFFFF;
 }
 
-/* RODAPÉ FLUTUANTE RENTE À BASE DO IPHONE */
+/* RODAPÉ FLUTUANTE COLADO NO FINAL REAL DA TELA DO IPHONE */
 .footer-safe {
-  padding-bottom: max(10px, calc(env(safe-area-inset-bottom, 20px) * 0.48));
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding-bottom: max(12px, env(safe-area-inset-bottom, 12px));
   background: transparent;
   pointer-events: none;
 }
