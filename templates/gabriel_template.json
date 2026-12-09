@@ -243,6 +243,18 @@
         false,
         false
       ]
+    },
+    {
+      "id": 1796808359396,
+      "name": "Cadeira adutora",
+      "group": "pernas",
+      "weight": "40 Kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
     }
   ]
 }
