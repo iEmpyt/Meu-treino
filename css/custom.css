@@ -39,16 +39,16 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* ILUMINAÇÃO AMBIENTE SUTIL PARA REFRAÇÃO NO LIQUID GLASS SOBRE CINZA ESCURO */
+/* ILUMINAÇÃO AMBIENTE POSICIONADA NA ÁREA DOS CARDS (SEM NÉVOA ATRÁS DO CABEÇALHO) */
 .ambient-light {
   position: fixed;
-  top: -90px;
-  left: -60px;
-  width: 320px;
-  height: 320px;
+  top: 155px;
+  left: -80px;
+  width: 310px;
+  height: 310px;
   border-radius: 9999px;
   background: radial-gradient(circle, var(--accent-glow) 0%, transparent 66%);
-  opacity: 0.72;
+  opacity: 0.48;
   pointer-events: none;
   z-index: 0;
   transition: background 0.4s ease;
@@ -68,14 +68,14 @@ body {
 
 .ambient-light-center {
   position: fixed;
-  top: 42%;
+  top: 46%;
   left: 50%;
   transform: translate(-50%, -50%);
   width: 300px;
   height: 300px;
   border-radius: 9999px;
   background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-  opacity: 0.35;
+  opacity: 0.30;
   pointer-events: none;
   z-index: 0;
   transition: background 0.4s ease;
@@ -92,57 +92,59 @@ body {
   opacity: 0.85;
 }
 
-/* CABEÇALHO LIQUID GLASS REBAIXADO E NÍTIDO (SEM DESFOQUE TURVO NOS BOTÕES) */
+/* CABEÇALHO EM CINZA ESCURO NÍTIDO COM RESPIRO DO TOPO E CONTROLES LIQUID GLASS */
 .header-safe {
-  padding-top: calc(env(safe-area-inset-top, 20px) + 14px);
-  background: linear-gradient(180deg, rgba(16, 16, 20, 0.92) 0%, rgba(16, 16, 20, 0.82) 100%);
-  backdrop-filter: blur(8px) saturate(140%);
-  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  padding-top: calc(env(safe-area-inset-top, 20px) + 20px);
+  background: linear-gradient(180deg, #0B0B0D 0%, #121216 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
-/* BOTÕES DE ÍCONE EM VIDRO LÍQUIDO */
+/* BOTÕES DE ÍCONE EM VIDRO LÍQUIDO DE ALTA NITIDEZ */
 .glass-icon-btn {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 2px 8px rgba(0, 0, 0, 0.35);
   transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
 .glass-icon-btn:hover {
-  border-color: rgba(255, 255, 255, 0.26);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border-color: rgba(255, 255, 255, 0.30);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 100%);
 }
 
 /* DOCK DE ABAS EM CÁPSULA LIQUID GLASS */
 .glass-dock {
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .nav-pill {
-  padding: 0.44rem 0.25rem;
+  padding: 0.46rem 0.25rem;
   border-radius: 0.65rem;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.04em;
-  color: #A1A1AA;
+  color: #D4D4D8;
   border: 1px solid transparent;
   transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-pill:hover:not(.active) {
-  color: #F4F4F5;
+  color: #FFFFFF;
 }
 
 .nav-pill.active {
   color: #FFFFFF;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 100%);
-  border-color: rgba(255, 255, 255, 0.24);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border-color: rgba(255, 255, 255, 0.28);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.40),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
     0 4px 14px -2px var(--accent-glow);
 }
 
@@ -269,11 +271,11 @@ body {
 }
 
 .toast-safe {
-  top: calc(env(safe-area-inset-top, 20px) + 16px);
+  top: calc(env(safe-area-inset-top, 20px) + 20px);
 }
 
 .glass-toast {
-  background: linear-gradient(180deg, rgba(32, 32, 38, 0.82) 0%, rgba(18, 18, 22, 0.74) 100%);
+  background: linear-gradient(180deg, rgba(32, 32, 38, 0.88) 0%, rgba(18, 18, 22, 0.80) 100%);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.20);
@@ -309,7 +311,7 @@ body {
   -webkit-backdrop-filter: blur(26px) saturate(190%);
   border-right: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.12), 16px 0 40px rgba(0, 0, 0, 0.55);
-  padding: calc(env(safe-area-inset-top, 20px) + 16px) 1rem calc(env(safe-area-inset-bottom, 12px) + 12px);
+  padding: calc(env(safe-area-inset-top, 20px) + 20px) 1rem calc(env(safe-area-inset-bottom, 12px) + 12px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
