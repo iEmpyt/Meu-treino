@@ -8,16 +8,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Meu Treino">
-  <meta name="theme-color" content="#070B14">
+  <meta name="theme-color" content="#060913">
 
   <!-- ÍCONE OFICIAL PARA TELA DE INÍCIO DO IPHONE (IOS) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=7">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=7">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=10">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=10">
 
   <!-- FAVICON E MANIFEST PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=7">
-  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=7">
-  <link rel="manifest" href="./manifest.json?v=7">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=10">
+  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=10">
+  <link rel="manifest" href="./manifest.json?v=10">
 
   <!-- Tailwind CSS Play CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -27,7 +27,7 @@
       theme: {
         extend: {
           colors: {
-            canvas: '#070B14',
+            canvas: '#060913',
             surface: '#0D1322',
             card: '#131C31',
             element: '#1B2640',
@@ -45,58 +45,68 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="stylesheet" href="css/custom.css?v=7">
+  <link rel="stylesheet" href="css/custom.css?v=10">
 </head>
 <body class="bg-canvas text-slate-50 flex flex-col overflow-hidden antialiased selection:bg-cyan-400/30">
 
-  <!-- ILUMINAÇÃO AMBIENTE DUPLA REATIVA -->
+  <!-- PONTOS DE ILUMINAÇÃO NO FUNDO PARA REFRAÇÃO DO LIQUID GLASS -->
   <div id="ambient-glow" class="ambient-light"></div>
   <div id="ambient-glow-secondary" class="ambient-light-secondary"></div>
+  <div class="ambient-light-center"></div>
 
-  <!-- TOAST DE NOTIFICAÇÃO -->
-  <div id="toast-banner" class="toast-safe fixed left-1/2 -translate-x-1/2 z-[120] hidden items-center gap-2 px-4 py-2.5 rounded-2xl bg-surface/95 border border-white/20 shadow-2xl backdrop-blur-xl text-xs font-extrabold text-white max-w-[90vw]">
+  <!-- TOAST DE NOTIFICAÇÃO LIQUID GLASS -->
+  <div id="toast-banner" class="toast-safe glass-toast fixed left-1/2 -translate-x-1/2 z-[120] hidden items-center gap-2 px-4 py-2 rounded-full text-xs font-extrabold text-white max-w-[90vw]">
     <i data-lucide="sparkles" class="w-4 h-4 text-brandCyan shrink-0"></i>
     <span id="toast-message" class="truncate">Operação concluída</span>
   </div>
 
-  <!-- CABEÇALHO ESTÁTICO COM RESPIRO ABAIXO DA DYNAMIC ISLAND -->
-  <header class="header-safe shrink-0 z-40 bg-canvas/90 backdrop-blur-xl border-b border-white/15 px-4 pb-3 relative">
+  <!-- CABEÇALHO LIQUID GLASS COMPACTO COM LOGO -->
+  <header class="header-safe shrink-0 z-40 px-4 pb-2 relative">
     <div class="brand-spectrum-bar"></div>
 
     <div class="max-w-4xl mx-auto">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <button onclick="toggleDrawer()" title="Menu do Sistema" class="w-10 h-10 shrink-0 rounded-xl bg-card border border-white/15 flex items-center justify-center text-white shadow-lg active:scale-95 transition">
-            <i data-lucide="menu" class="w-5 h-5"></i>
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <button onclick="toggleDrawer()" title="Menu do Sistema" class="glass-icon-btn w-9 h-9 shrink-0 rounded-xl flex items-center justify-center text-white active:scale-95">
+            <i data-lucide="menu" class="w-4 h-4"></i>
           </button>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <h1 id="header-user-title" class="text-base font-extrabold tracking-tight text-white truncate">Gabriel</h1>
-              <span id="header-role-badge" class="shrink-0 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-gradient-to-r from-brandViolet/30 to-brandCyan/30 border border-brandCyan/40 text-cyan-200">ALUNO</span>
+
+          <!-- LOGO DO APP NO CABEÇALHO -->
+          <div class="glass-icon-btn w-9 h-9 shrink-0 rounded-xl overflow-hidden flex items-center justify-center">
+            <img src="./assets/apple-touch-icon.png?v=10" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div style="display: none;" class="w-full h-full items-center justify-center text-brandCyan">
+              <i data-lucide="activity" class="w-4 h-4"></i>
             </div>
-            <p id="github-status" class="text-[11px] text-slate-300 font-semibold truncate">Iniciando sistema...</p>
+          </div>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 id="header-user-title" class="text-sm font-extrabold tracking-tight text-white truncate">Gabriel</h1>
+              <span id="header-role-badge" class="shrink-0 text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-white/10 border border-white/20 text-cyan-200">ALUNO</span>
+            </div>
+            <p id="github-status" class="text-[10px] text-slate-300/80 font-semibold truncate leading-tight">Iniciando sistema...</p>
           </div>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
           <!-- PÍLULA DO CRONÔMETRO DE DESCANSO -->
-          <button id="rest-timer-pill" onclick="WorkoutManager.addRestTime(15)" title="Adicionar +15s ao descanso" class="hidden items-center gap-1.5 px-3 h-10 rounded-xl bg-gradient-to-r from-cyan-500/25 to-violet-500/25 border border-cyan-400/60 text-cyan-200 text-xs font-black tracking-wide shadow-lg shadow-cyan-500/20 active:scale-95 transition">
+          <button id="rest-timer-pill" onclick="WorkoutManager.addRestTime(15)" title="Adicionar +15s ao descanso" class="glass-icon-btn hidden items-center gap-1 px-2.5 h-9 rounded-full border-cyan-400/50 text-cyan-200 text-xs font-black tracking-wide active:scale-95">
             <i data-lucide="timer" class="w-3.5 h-3.5 text-brandCyan"></i>
             <span id="rest-timer-display">01:00</span>
           </button>
 
-          <button onclick="openCalendarModal()" title="Histórico de Treinos" class="w-10 h-10 rounded-xl bg-card border border-white/15 flex items-center justify-center text-slate-100 shadow-lg active:scale-95 transition">
+          <button onclick="openCalendarModal()" title="Histórico de Treinos" class="glass-icon-btn w-9 h-9 rounded-xl flex items-center justify-center text-slate-100 active:scale-95">
             <i data-lucide="calendar" class="w-4 h-4"></i>
           </button>
 
-          <button id="btn-add-ex" onclick="openAddModal()" title="Adicionar Exercício" style="display: none;" class="w-10 h-10 rounded-xl bg-card border border-white/15 flex items-center justify-center text-slate-100 shadow-lg active:scale-95 transition">
+          <button id="btn-add-ex" onclick="openAddModal()" title="Adicionar Exercício" style="display: none;" class="glass-icon-btn w-9 h-9 rounded-xl flex items-center justify-center text-slate-100 active:scale-95">
             <i data-lucide="plus" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
 
-      <!-- DOCK DE NAVEGAÇÃO -->
-      <nav class="grid grid-cols-4 gap-1.5 p-1 rounded-2xl bg-surface/95 border border-white/15 shadow-inner">
+      <!-- DOCK DE NAVEGAÇÃO LIQUID GLASS -->
+      <nav class="glass-dock grid grid-cols-4 gap-1 p-1 rounded-xl">
         <button class="nav-pill active" data-target="A" onclick="switchTab('A')">TREINO A</button>
         <button class="nav-pill" data-target="B" onclick="switchTab('B')">TREINO B</button>
         <button class="nav-pill" data-target="C" onclick="switchTab('C')">TREINO C</button>
@@ -105,33 +115,33 @@
     </div>
   </header>
 
-  <!-- ÁREA ROLÁVEL INTERNA (ÚNICA REGIÃO COM SCROLL) -->
-  <main id="app-scroll-container" class="flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain px-4 pt-3.5 pb-6 relative z-10">
+  <!-- ÁREA ROLÁVEL INTERNA -->
+  <main id="app-scroll-container" class="flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain px-4 pt-3 pb-16 relative z-10">
     <div class="max-w-4xl mx-auto">
 
-      <!-- PAINEL DE MÉTRICAS ILUMINADO -->
-      <div id="workout-kpi-strip" class="grid grid-cols-2 gap-2.5 mb-4">
+      <!-- PAINEL DE MÉTRICAS LIQUID GLASS -->
+      <div id="workout-kpi-strip" class="grid grid-cols-2 gap-2.5 mb-3.5">
         <div class="luminous-card rounded-2xl p-3 flex items-center gap-3">
-          <div class="relative w-12 h-12 shrink-0">
-            <svg class="w-12 h-12 -rotate-90" viewBox="0 0 44 44">
+          <div class="relative w-11 h-11 shrink-0">
+            <svg class="w-11 h-11 -rotate-90" viewBox="0 0 44 44">
               <circle cx="22" cy="22" r="18" fill="transparent" stroke="rgba(255,255,255,0.12)" stroke-width="4.5"></circle>
-              <circle id="progress-circle" cx="22" cy="22" r="18" fill="transparent" stroke="var(--accent-active)" stroke-width="4.5" stroke-dasharray="113.1" stroke-dashoffset="113.1" stroke-linecap="round" class="transition-all duration-300" style="filter: drop-shadow(0 0 6px var(--accent-glow-strong));"></circle>
+              <circle id="progress-circle" cx="22" cy="22" r="18" fill="transparent" stroke="var(--accent-active)" stroke-width="4.5" stroke-dasharray="113.1" stroke-dashoffset="113.1" stroke-linecap="round" class="transition-all duration-300"></circle>
             </svg>
-            <span id="progress-text" class="absolute inset-0 flex items-center justify-center text-[11px] font-black text-white">0%</span>
+            <span id="progress-text" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white">0%</span>
           </div>
           <div class="min-w-0">
-            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-300">Progresso</span>
+            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-300/80">Progresso</span>
             <span id="stat-sets" class="text-xs font-black text-white block truncate mt-0.5">0/0 séries</span>
           </div>
         </div>
 
         <div class="luminous-card rounded-2xl p-3 flex flex-col justify-center min-w-0">
           <div class="flex items-center justify-between gap-1">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-300">Volume</span>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-300/80">Volume</span>
             <span id="stat-volume" class="text-xs font-black text-white">0 kg</span>
           </div>
-          <div class="mt-1.5 pt-1.5 border-t border-white/15 flex items-center justify-between gap-1">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-300">Foco</span>
+          <div class="mt-1.5 pt-1.5 border-t border-white/12 flex items-center justify-between gap-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-300/80">Foco</span>
             <span id="stat-focus" class="text-[11px] font-extrabold accent-text-active truncate">Costas / Bíceps</span>
           </div>
         </div>
@@ -151,26 +161,26 @@
     </div>
   </main>
 
-  <!-- RODAPÉ ESTÁTICO (RESPEITA HOME BAR DO IPHONE) -->
-  <div id="bottom-save-bar" class="footer-safe shrink-0 z-30 bg-canvas/90 backdrop-blur-xl border-t border-white/15 px-4 pt-3">
+  <!-- CÁPSULA FLUTUANTE DE REGISTRAR TREINO (REBAIXADA) -->
+  <div id="bottom-save-bar" class="footer-safe fixed bottom-0 left-0 right-0 z-30 px-4">
     <div class="max-w-4xl mx-auto">
-      <button onclick="saveDailyWorkout()" class="btn-primary-action w-full py-3.5 px-5 rounded-2xl font-black text-sm tracking-wide flex items-center justify-center gap-2.5 active:scale-[0.98] transition">
+      <button onclick="saveDailyWorkout()" class="btn-primary-action w-full py-3 px-5 rounded-full font-black text-xs tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition">
         <i data-lucide="check-circle" class="w-4 h-4 stroke-[2.5]"></i>
         <span>REGISTRAR TREINO DO DIA</span>
       </button>
     </div>
   </div>
 
-  <!-- MENU LATERAL (DRAWER) -->
+  <!-- MENU LATERAL (DRAWER) LIQUID GLASS -->
   <div id="drawer-overlay" class="drawer-overlay" onclick="toggleDrawer()">
     <div class="drawer-panel" onclick="event.stopPropagation()">
       <div>
-        <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/15">
+        <div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-white/12">
           <div class="flex items-center gap-2.5">
-            <img src="./assets/apple-touch-icon.png?v=7" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/20">
+            <img src="./assets/apple-touch-icon.png?v=10" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/20">
             <h2 class="text-sm font-black tracking-tight text-white">Painel do Sistema</h2>
           </div>
-          <button onclick="toggleDrawer()" class="w-8 h-8 rounded-lg bg-card border border-white/15 flex items-center justify-center text-slate-300 hover:text-white">
+          <button onclick="toggleDrawer()" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center text-slate-300 hover:text-white">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -178,11 +188,28 @@
         <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Perfis Cadastrados</div>
         <div id="profiles-container" class="space-y-2"></div>
 
+        <!-- PREFERÊNCIAS DO APARELHO (TELA SEMPRE LIGADA) -->
+        <div class="mt-4 pt-3.5 border-t border-white/12">
+          <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Preferências do Aparelho</div>
+          <button type="button" onclick="WakeLockManager.toggle()" class="drawer-btn justify-between">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <i data-lucide="sun" class="w-4 h-4 text-amber-400 shrink-0"></i>
+              <div class="min-w-0">
+                <span class="block text-xs font-extrabold text-white leading-tight">Manter Tela Ligada</span>
+                <span id="wake-lock-status" class="block text-[10px] font-semibold text-slate-400 truncate">Desativada</span>
+              </div>
+            </div>
+            <div id="wake-lock-toggle" class="w-10 h-5 rounded-full bg-white/15 p-0.5 transition-colors shrink-0 flex items-center">
+              <div id="wake-lock-knob" class="w-4 h-4 rounded-full bg-white transition-transform translate-x-0"></div>
+            </div>
+          </button>
+        </div>
+
         <!-- GESTÃO MASTER (ADMIN) -->
-        <div id="admin-actions-section" style="display: none;" class="mt-5 pt-4 border-t border-white/15">
-          <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2.5">Gestão Master (Admin)</div>
+        <div id="admin-actions-section" style="display: none;" class="mt-4 pt-3.5 border-t border-white/12">
+          <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Gestão Master (Admin)</div>
           <div class="space-y-2">
-            <button onclick="registerBiometricDevice()" class="drawer-btn border-cyan-400/40 bg-cyan-500/15 text-cyan-200">
+            <button onclick="registerBiometricDevice()" class="drawer-btn border-cyan-400/40 text-cyan-200">
               <i data-lucide="scan-face" class="w-4 h-4 text-brandCyan shrink-0"></i>
               <span>Ativar Face ID neste iPhone</span>
             </button>
@@ -206,7 +233,7 @@
               <i data-lucide="activity" class="w-4 h-4 text-brandViolet shrink-0"></i>
               <span>Nova Avaliação Física</span>
             </button>
-            <button onclick="lockSession()" class="drawer-btn border-rose-500/40 bg-rose-500/15 text-rose-300">
+            <button onclick="lockSession()" class="drawer-btn border-rose-500/40 text-rose-300">
               <i data-lucide="lock" class="w-4 h-4 shrink-0"></i>
               <span>Bloquear Sessão (Modo Aluno)</span>
             </button>
@@ -214,10 +241,10 @@
         </div>
 
         <!-- GESTÃO DO PROFESSOR / FISIOTERAPEUTA -->
-        <div id="prof-actions-section" style="display: none;" class="mt-5 pt-4 border-t border-white/15">
-          <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2.5">Gestão de Alunos</div>
+        <div id="prof-actions-section" style="display: none;" class="mt-4 pt-3.5 border-t border-white/12">
+          <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Gestão de Alunos</div>
           <div class="space-y-2">
-            <button onclick="registerBiometricDevice()" class="drawer-btn border-cyan-400/40 bg-cyan-500/15 text-cyan-200">
+            <button onclick="registerBiometricDevice()" class="drawer-btn border-cyan-400/40 text-cyan-200">
               <i data-lucide="scan-face" class="w-4 h-4 text-brandCyan shrink-0"></i>
               <span>Ativar Face ID neste iPhone</span>
             </button>
@@ -233,7 +260,7 @@
               <i data-lucide="activity" class="w-4 h-4 text-brandViolet shrink-0"></i>
               <span>Nova Avaliação Física</span>
             </button>
-            <button onclick="lockSession()" class="drawer-btn border-rose-500/40 bg-rose-500/15 text-rose-300">
+            <button onclick="lockSession()" class="drawer-btn border-rose-500/40 text-rose-300">
               <i data-lucide="lock" class="w-4 h-4 shrink-0"></i>
               <span>Bloquear Sessão (Modo Aluno)</span>
             </button>
@@ -241,8 +268,8 @@
         </div>
 
         <!-- LOGIN COM SUPORTE A CHAVES DO ICLOUD + FACE ID -->
-        <div id="login-section" class="mt-5 pt-4 border-t border-white/15">
-          <div class="flex items-center justify-between mb-2.5">
+        <div id="login-section" class="mt-4 pt-3.5 border-t border-white/12">
+          <div class="flex items-center justify-between mb-2">
             <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Acesso ao Cofre</span>
             <span class="text-[10px] font-bold text-emerald-400 flex items-center gap-1">
               <i data-lucide="shield-check" class="w-3 h-3"></i> AES-256
@@ -252,13 +279,13 @@
           <form id="login-form" onsubmit="event.preventDefault(); performLogin();" autocomplete="on">
             <input type="text" id="login-username" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" class="field-input mb-2" placeholder="Usuário" required>
             <input type="password" id="login-password" name="password" autocomplete="current-password" class="field-input mb-2.5" placeholder="Senha" required>
-            <button type="submit" class="drawer-btn justify-center bg-gradient-to-r from-brandViolet/35 to-brandCyan/35 border-brandCyan/50 text-white">
+            <button type="submit" class="drawer-btn justify-center border-brandCyan/45 text-white">
               <i data-lucide="unlock" class="w-4 h-4 text-brandCyan"></i>
               <span>Desbloquear Painel</span>
             </button>
           </form>
 
-          <button type="button" id="btn-faceid-login" onclick="performBiometricLogin()" style="display: none;" class="drawer-btn justify-center mt-2 border-emerald-400/50 bg-emerald-500/15 text-emerald-200">
+          <button type="button" id="btn-faceid-login" onclick="performBiometricLogin()" style="display: none;" class="drawer-btn justify-center mt-2 border-emerald-400/50 text-emerald-200">
             <i data-lucide="scan-face" class="w-4 h-4 text-emerald-400"></i>
             <span>Entrar com Face ID</span>
           </button>
@@ -270,7 +297,7 @@
         </div>
       </div>
 
-      <div class="text-[11px] text-slate-400 font-semibold text-center pt-4 border-t border-white/10">
+      <div class="text-[10px] text-slate-400/70 font-semibold text-center pt-3 border-t border-white/10">
         Cofre: system/users_config.json • PBKDF2 + AES-256
       </div>
     </div>
@@ -387,11 +414,11 @@
   </div>
 
   <!-- SCRIPTS MODULARES -->
-  <script src="js/config.js?v=7"></script>
-  <script src="js/github-storage.js?v=7"></script>
-  <script src="js/auth.js?v=7"></script>
-  <script src="js/workout.js?v=7"></script>
-  <script src="js/assessment.js?v=7"></script>
-  <script src="js/app.js?v=7"></script>
+  <script src="js/config.js?v=10"></script>
+  <script src="js/github-storage.js?v=10"></script>
+  <script src="js/auth.js?v=10"></script>
+  <script src="js/workout.js?v=10"></script>
+  <script src="js/assessment.js?v=10"></script>
+  <script src="js/app.js?v=10"></script>
 </body>
 </html>
