@@ -1,0 +1,84 @@
+{
+  "2026-12-09": [
+    {
+      "tab": "C",
+      "name": "Leg Press 45°",
+      "weight": "130 kg",
+      "reps": "8-12",
+      "setsDone": 3,
+      "totalSets": 3
+    },
+    {
+      "tab": "C",
+      "name": "Cadeira Extensora",
+      "weight": "40 kg",
+      "reps": "8-12",
+      "setsDone": 3,
+      "totalSets": 3
+    },
+    {
+      "tab": "C",
+      "name": "Mesa Flexora",
+      "weight": "50 kg",
+      "reps": "8-12",
+      "setsDone": 3,
+      "totalSets": 3
+    },
+    {
+      "tab": "C",
+      "name": "Flexora vertical",
+      "weight": "10 Kg",
+      "reps": "8-12",
+      "setsDone": 3,
+      "totalSets": 3
+    },
+    {
+      "tab": "C",
+      "name": "Cadeira adutora",
+      "weight": "40 Kg",
+      "reps": "8-12",
+      "setsDone": 3,
+      "totalSets": 3
+    },
+    {
+      "tab": "C",
+      "name": "Cadeira abdutora",
+      "weight": "60 kg",
+      "reps": "8-12",
+      "setsDone": 3,
+      "totalSets": 3
+    },
+    {
+      "tab": "C",
+      "name": "Desenvolvimento Máquina",
+      "weight": "15 kg",
+      "reps": "8-12",
+      "setsDone": 3,
+      "totalSets": 3
+    },
+    {
+      "tab": "C",
+      "name": "Elevação Lateral com Halteres",
+      "weight": "6 kg/halter",
+      "reps": "8-12",
+      "setsDone": 3,
+      "totalSets": 3
+    },
+    {
+      "tab": "C",
+      "name": "Agachamento inclinado",
+      "weight": "100 Kg",
+      "reps": "8-12",
+      "setsDone": 3,
+      "totalSets": 3
+    },
+    {
+      "tab": "C",
+      "name": "Elevação frontal",
+      "weight": "6 Kg/lado",
+      "reps": "8-12",
+      "setsDone": 3,
+      "totalSets": 3
+    }
+  ]
+}
