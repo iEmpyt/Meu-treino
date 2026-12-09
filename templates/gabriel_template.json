@@ -1,0 +1,248 @@
+{
+  "A": [
+    {
+      "id": 1,
+      "name": "Puxada Frontal Aberta",
+      "group": "costas",
+      "weight": "40 kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Remada Baixa Triângulo",
+      "group": "costas",
+      "weight": "15 kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Puxada Fechada Supinada",
+      "group": "costas",
+      "weight": "40 kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Remada Curvada com Barra",
+      "group": "costas",
+      "weight": "15 kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Crucifixo Inverso",
+      "group": "costas",
+      "weight": "25 kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Rosca Scott Barra W",
+      "group": "biceps",
+      "weight": "10 kg/lado",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Rosca Direta Barra",
+      "group": "biceps",
+      "weight": "10 kg/lado",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Rosca Martelo com Halteres",
+      "group": "biceps",
+      "weight": "10 kg/lado",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "B": [
+    {
+      "id": 1,
+      "name": "Supino Reto Barra",
+      "group": "peito",
+      "weight": "16 kg/lado",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Supino Inclinado Máquina",
+      "group": "peito",
+      "weight": "25 kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Peck Deck (Crucifixo)",
+      "group": "peito",
+      "weight": "35 kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Tríceps Pulley",
+      "group": "triceps",
+      "weight": "25 kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Tríceps Corda",
+      "group": "triceps",
+      "weight": "20 kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Tríceps Testa com Barra W",
+      "group": "triceps",
+      "weight": "8 kg/lado",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "C": [
+    {
+      "id": 1,
+      "name": "Leg Press 45°",
+      "group": "pernas",
+      "weight": "130 kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Cadeira Extensora",
+      "group": "pernas",
+      "weight": "50 kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Mesa Flexora",
+      "group": "pernas",
+      "weight": "50 kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Desenvolvimento Máquina",
+      "group": "ombros",
+      "weight": "15 kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Elevação Lateral com Halteres",
+      "group": "ombros",
+      "weight": "6 kg/halter",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 1796808344951,
+      "name": "Cadeira abdutora",
+      "group": "pernas",
+      "weight": "60",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    }
+  ]
+}
