@@ -11,13 +11,13 @@
   <meta name="theme-color" content="#070B14">
 
   <!-- ÍCONE OFICIAL PARA TELA DE INÍCIO DO IPHONE (IOS) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=4">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=5">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=5">
 
   <!-- FAVICON E MANIFEST PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=4">
-  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=4">
-  <link rel="manifest" href="./manifest.json?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=5">
+  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=5">
+  <link rel="manifest" href="./manifest.json?v=5">
 
   <!-- Tailwind CSS Play CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -45,7 +45,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="stylesheet" href="css/custom.css?v=4">
+  <link rel="stylesheet" href="css/custom.css?v=5">
 </head>
 <body class="bg-canvas text-slate-50 flex flex-col overflow-hidden antialiased selection:bg-cyan-400/30">
 
@@ -167,7 +167,7 @@
       <div>
         <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/15">
           <div class="flex items-center gap-2.5">
-            <img src="./assets/apple-touch-icon.png?v=4" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/20">
+            <img src="./assets/apple-touch-icon.png?v=5" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/20">
             <h2 class="text-sm font-black tracking-tight text-white">Painel do Sistema</h2>
           </div>
           <button onclick="toggleDrawer()" class="w-8 h-8 rounded-lg bg-card border border-white/15 flex items-center justify-center text-slate-300 hover:text-white">
@@ -185,6 +185,10 @@
             <button onclick="registerBiometricDevice()" class="drawer-btn border-cyan-400/40 bg-cyan-500/15 text-cyan-200">
               <i data-lucide="scan-face" class="w-4 h-4 text-brandCyan shrink-0"></i>
               <span>Ativar Face ID neste iPhone</span>
+            </button>
+            <button onclick="GithubStorage.configureTokenManually()" class="drawer-btn">
+              <i data-lucide="key-round" class="w-4 h-4 text-amber-400 shrink-0"></i>
+              <span>Configurar Token GitHub</span>
             </button>
             <button onclick="openRegisterUserModal('prof')" class="drawer-btn">
               <i data-lucide="user-plus" class="w-4 h-4 text-brandCyan shrink-0"></i>
@@ -257,6 +261,11 @@
           <button type="button" id="btn-faceid-login" onclick="performBiometricLogin()" style="display: none;" class="drawer-btn justify-center mt-2 border-emerald-400/50 bg-emerald-500/15 text-emerald-200">
             <i data-lucide="scan-face" class="w-4 h-4 text-emerald-400"></i>
             <span>Entrar com Face ID</span>
+          </button>
+
+          <button type="button" onclick="GithubStorage.configureTokenManually()" class="drawer-btn justify-center mt-2 text-xs text-slate-300">
+            <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span>Configurar Token GitHub</span>
           </button>
         </div>
       </div>
@@ -376,11 +385,11 @@
   </div>
 
   <!-- SCRIPTS MODULARES -->
-  <script src="js/config.js?v=4"></script>
-  <script src="js/github-storage.js?v=4"></script>
-  <script src="js/auth.js?v=4"></script>
-  <script src="js/workout.js?v=4"></script>
-  <script src="js/assessment.js?v=4"></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="js/config.js?v=5"></script>
+  <script src="js/github-storage.js?v=5"></script>
+  <script src="js/auth.js?v=5"></script>
+  <script src="js/workout.js?v=5"></script>
+  <script src="js/assessment.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>
