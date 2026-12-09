@@ -11,13 +11,13 @@
   <meta name="theme-color" content="#070B14">
 
   <!-- ÍCONE OFICIAL PARA TELA DE INÍCIO DO IPHONE (IOS) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=3">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=4">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=4">
 
   <!-- FAVICON E MANIFEST PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=3">
-  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=3">
-  <link rel="manifest" href="./manifest.json?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=4">
+  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=4">
+  <link rel="manifest" href="./manifest.json?v=4">
 
   <!-- Tailwind CSS Play CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -45,7 +45,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="stylesheet" href="css/custom.css">
+  <link rel="stylesheet" href="css/custom.css?v=4">
 </head>
 <body class="bg-canvas text-slate-50 flex flex-col overflow-hidden antialiased selection:bg-cyan-400/30">
 
@@ -54,14 +54,13 @@
   <div id="ambient-glow-secondary" class="ambient-light-secondary"></div>
 
   <!-- TOAST DE NOTIFICAÇÃO -->
-  <div id="toast-banner" class="toast-safe fixed left-1/2 -translate-x-1/2 z-[120] hidden items-center gap-2 px-4 py-2.5 rounded-2xl bg-surface/95 border border-white/20 shadow-2xl backdrop-blur-xl text-xs font-extrabold text-white whitespace-nowrap">
+  <div id="toast-banner" class="toast-safe fixed left-1/2 -translate-x-1/2 z-[120] hidden items-center gap-2 px-4 py-2.5 rounded-2xl bg-surface/95 border border-white/20 shadow-2xl backdrop-blur-xl text-xs font-extrabold text-white max-w-[90vw]">
     <i data-lucide="sparkles" class="w-4 h-4 text-brandCyan shrink-0"></i>
-    <span id="toast-message">Operação concluída</span>
+    <span id="toast-message" class="truncate">Operação concluída</span>
   </div>
 
-  <!-- CABEÇALHO ESTÁTICO (RESPEITA DYNAMIC ISLAND) -->
-  <header class="header-safe shrink-0 z-40 bg-canvas/85 backdrop-blur-xl border-b border-white/15 px-4 pb-3 relative">
-    <!-- BARRA DE ASSINATURA CROMÁTICA DA LOGO -->
+  <!-- CABEÇALHO ESTÁTICO COM RESPIRO ABAIXO DA DYNAMIC ISLAND -->
+  <header class="header-safe shrink-0 z-40 bg-canvas/90 backdrop-blur-xl border-b border-white/15 px-4 pb-3 relative">
     <div class="brand-spectrum-bar"></div>
 
     <div class="max-w-4xl mx-auto">
@@ -168,7 +167,7 @@
       <div>
         <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/15">
           <div class="flex items-center gap-2.5">
-            <img src="./assets/apple-touch-icon.png?v=3" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/20">
+            <img src="./assets/apple-touch-icon.png?v=4" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/20">
             <h2 class="text-sm font-black tracking-tight text-white">Painel do Sistema</h2>
           </div>
           <button onclick="toggleDrawer()" class="w-8 h-8 rounded-lg bg-card border border-white/15 flex items-center justify-center text-slate-300 hover:text-white">
@@ -183,6 +182,10 @@
         <div id="admin-actions-section" style="display: none;" class="mt-5 pt-4 border-t border-white/15">
           <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2.5">Gestão Master (Admin)</div>
           <div class="space-y-2">
+            <button onclick="registerBiometricDevice()" class="drawer-btn border-cyan-400/40 bg-cyan-500/15 text-cyan-200">
+              <i data-lucide="scan-face" class="w-4 h-4 text-brandCyan shrink-0"></i>
+              <span>Ativar Face ID neste iPhone</span>
+            </button>
             <button onclick="openRegisterUserModal('prof')" class="drawer-btn">
               <i data-lucide="user-plus" class="w-4 h-4 text-brandCyan shrink-0"></i>
               <span>Cadastrar Profissional</span>
@@ -210,6 +213,10 @@
         <div id="prof-actions-section" style="display: none;" class="mt-5 pt-4 border-t border-white/15">
           <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2.5">Gestão de Alunos</div>
           <div class="space-y-2">
+            <button onclick="registerBiometricDevice()" class="drawer-btn border-cyan-400/40 bg-cyan-500/15 text-cyan-200">
+              <i data-lucide="scan-face" class="w-4 h-4 text-brandCyan shrink-0"></i>
+              <span>Ativar Face ID neste iPhone</span>
+            </button>
             <button onclick="openRegisterUserModal('aluno')" class="drawer-btn">
               <i data-lucide="users" class="w-4 h-4 text-brandLime shrink-0"></i>
               <span>Cadastrar Novo Aluno</span>
@@ -229,20 +236,33 @@
           </div>
         </div>
 
-        <!-- LOGIN DE ACESSO RESTRITO -->
+        <!-- LOGIN COM SUPORTE A CHAVES DO ICLOUD + FACE ID -->
         <div id="login-section" class="mt-5 pt-4 border-t border-white/15">
-          <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2.5">Acesso Restrito (Admin / Profissional)</div>
-          <input type="text" id="login-username" class="field-input mb-2" placeholder="Usuário">
-          <input type="password" id="login-password" class="field-input mb-2.5" placeholder="Senha">
-          <button onclick="performLogin()" class="drawer-btn justify-center bg-gradient-to-r from-brandViolet/30 to-brandCyan/30 border-brandCyan/40 text-white">
-            <i data-lucide="unlock" class="w-4 h-4 text-brandCyan"></i>
-            <span>Desbloquear Painel</span>
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Acesso ao Cofre</span>
+            <span class="text-[10px] font-bold text-emerald-400 flex items-center gap-1">
+              <i data-lucide="shield-check" class="w-3 h-3"></i> AES-256
+            </span>
+          </div>
+
+          <form id="login-form" onsubmit="event.preventDefault(); performLogin();" autocomplete="on">
+            <input type="text" id="login-username" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" class="field-input mb-2" placeholder="Usuário" required>
+            <input type="password" id="login-password" name="password" autocomplete="current-password" class="field-input mb-2.5" placeholder="Senha" required>
+            <button type="submit" class="drawer-btn justify-center bg-gradient-to-r from-brandViolet/35 to-brandCyan/35 border-brandCyan/50 text-white">
+              <i data-lucide="unlock" class="w-4 h-4 text-brandCyan"></i>
+              <span>Desbloquear Painel</span>
+            </button>
+          </form>
+
+          <button type="button" id="btn-faceid-login" onclick="performBiometricLogin()" style="display: none;" class="drawer-btn justify-center mt-2 border-emerald-400/50 bg-emerald-500/15 text-emerald-200">
+            <i data-lucide="scan-face" class="w-4 h-4 text-emerald-400"></i>
+            <span>Entrar com Face ID</span>
           </button>
         </div>
       </div>
 
       <div class="text-[11px] text-slate-400 font-semibold text-center pt-4 border-t border-white/10">
-        System Build v16.0 • Luminous Brand UI
+        Cofre: system/users_config.json • PBKDF2 + AES-256
       </div>
     </div>
   </div>
@@ -250,12 +270,14 @@
   <!-- MODAL: PRIMEIRO ACESSO ADMIN -->
   <div id="admin-setup-modal" class="modal-overlay">
     <div class="modal-sheet">
-      <h3 class="text-base font-black text-white mb-1.5">Primeiro Acesso - Definir Admin</h3>
-      <p class="text-xs text-slate-300 mb-4 leading-relaxed">Crie o usuário e a senha Master para gerenciar profissionais, alunos, treinos e avaliações físicas.</p>
-      <input type="text" id="setup-admin-user" class="field-input mb-2.5" placeholder="Nome do Admin (ex: Gabriel)" value="Gabriel">
-      <input type="password" id="setup-admin-pass" class="field-input mb-2.5" placeholder="Nova Senha Master">
-      <input type="password" id="setup-admin-pass-confirm" class="field-input mb-3" placeholder="Confirme a Senha Master">
-      <button onclick="confirmAdminSetup()" class="modal-btn-primary">Salvar Credenciais Master</button>
+      <h3 class="text-base font-black text-white mb-1.5">Primeiro Acesso - Criar Cofre Master</h3>
+      <p class="text-xs text-slate-300 mb-4 leading-relaxed">As credenciais serão criptografadas (PBKDF2 + AES-256-GCM) e gravadas no arquivo <code class="text-cyan-300">system/users_config.json</code> do seu GitHub.</p>
+      <form onsubmit="event.preventDefault(); confirmAdminSetup();" autocomplete="on">
+        <input type="text" id="setup-admin-user" name="username" autocomplete="username" autocapitalize="none" class="field-input mb-2.5" placeholder="Nome do Admin (ex: Gabriel)" value="Gabriel" required>
+        <input type="password" id="setup-admin-pass" name="password" autocomplete="new-password" class="field-input mb-2.5" placeholder="Nova Senha Master" required>
+        <input type="password" id="setup-admin-pass-confirm" autocomplete="new-password" class="field-input mb-3" placeholder="Confirme a Senha Master" required>
+        <button type="submit" class="modal-btn-primary">Criptografar e Salvar no Arquivo</button>
+      </form>
     </div>
   </div>
 
@@ -263,24 +285,26 @@
   <div id="register-user-modal" class="modal-overlay" onclick="closeRegisterUserModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <h3 id="register-modal-title" class="text-base font-black text-white mb-3">Cadastrar Usuário</h3>
-      <input type="text" id="reg-username" class="field-input mb-2.5" placeholder="Nome de Usuário">
-      <input type="password" id="reg-password" class="field-input mb-2.5" placeholder="Senha de Acesso">
+      <form onsubmit="event.preventDefault(); confirmRegisterUser();" autocomplete="off">
+        <input type="text" id="reg-username" autocapitalize="none" class="field-input mb-2.5" placeholder="Nome de Usuário" required>
+        <input type="password" id="reg-password" autocomplete="new-password" class="field-input mb-2.5" placeholder="Senha de Acesso" required>
 
-      <div id="reg-role-container" class="mb-2.5">
-        <label class="block text-xs font-bold text-slate-300 mb-1">Nível de Acesso:</label>
-        <select id="reg-role" onchange="onRoleSelectChange()" class="field-input">
-          <option value="aluno">Aluno</option>
-          <option value="professor">Professor / Personal Trainer</option>
-          <option value="fisioterapeuta">Fisioterapeuta</option>
-        </select>
-      </div>
+        <div id="reg-role-container" class="mb-2.5">
+          <label class="block text-xs font-bold text-slate-300 mb-1">Nível de Acesso:</label>
+          <select id="reg-role" onchange="onRoleSelectChange()" class="field-input">
+            <option value="aluno">Aluno</option>
+            <option value="professor">Professor / Personal Trainer</option>
+            <option value="fisioterapeuta">Fisioterapeuta</option>
+          </select>
+        </div>
 
-      <div id="reg-specialty-container" style="display: none;" class="mb-2.5">
-        <input type="text" id="reg-specialty" class="field-input" placeholder="Especialidade (ex: Fisioterapia Esportiva)">
-      </div>
+        <div id="reg-specialty-container" style="display: none;" class="mb-2.5">
+          <input type="text" id="reg-specialty" class="field-input" placeholder="Especialidade (ex: Fisioterapia Esportiva)">
+        </div>
 
-      <button onclick="confirmRegisterUser()" class="modal-btn-primary">Confirmar Cadastro</button>
-      <button onclick="closeRegisterUserModal()" class="modal-btn-ghost">Cancelar</button>
+        <button type="submit" class="modal-btn-primary">Gravar Senha Criptografada</button>
+        <button type="button" onclick="closeRegisterUserModal()" class="modal-btn-ghost">Cancelar</button>
+      </form>
     </div>
   </div>
 
@@ -352,11 +376,11 @@
   </div>
 
   <!-- SCRIPTS MODULARES -->
-  <script src="js/config.js"></script>
-  <script src="js/github-storage.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/workout.js"></script>
-  <script src="js/assessment.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/config.js?v=4"></script>
+  <script src="js/github-storage.js?v=4"></script>
+  <script src="js/auth.js?v=4"></script>
+  <script src="js/workout.js?v=4"></script>
+  <script src="js/assessment.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>
