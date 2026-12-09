@@ -193,7 +193,239 @@ const WorkoutManager = {
               <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
             </button>
             ${isEditAllowed ? `
-              <button onclick="openSwapModal('${this.currentTab}',${index})" title="Substituir" class="w-7 h-7 rounded-lg bg-surface border border-white/15 text-slate-300 hover:text-brandCyan flex items-center justify-center active:scale-90">
+              <button onclick="openSwapModal('${this.currentTab}', ${index})" title="Substituir" class="w-7 h-7 rounded-lg bg-surface border border-white/15 text-slate-300 hover:text-brandCyan flex items-center justify-center active:scale-90">
                 <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
               </button>
-              <button onclick="WorkoutManager.remove(\${index})" title="Excluir" class="w-7 h-7 rounded-lg bg-surface border border-white/15 text-
+              <button onclick="WorkoutManager.remove(${index})" title="Excluir" class="w-7 h-7 rounded-lg bg-surface border border-white/15 text-rose-400 hover:bg-rose-500/20 flex items-center justify-center active:scale-90">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            ` : ''}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 mb-3.5">
+          <div class="bg-surface/95 border border-white/15 rounded-xl p-2.5">
+            <span class="block text-[10px] font-black uppercase tracking-wider text-slate-300 mb-1.5">Carga</span>
+            <div class="flex items-center justify-between">
+              <button onclick="WorkoutManager.adjustVal(${index}, 'weight', -1)" class="w-7 h-7 rounded-lg bg-element border border-white/15 text-white font-black flex items-center justify-center active:scale-90 transition">-</button>
+              <span onclick="WorkoutManager.editWeight(${index})" title="Toque para digitar" class="text-xs font-black text-white cursor-pointer px-1">${item.weight}</span>
+              <button onclick="WorkoutManager.adjustVal(${index}, 'weight', 1)" class="w-7 h-7 rounded-lg bg-element border border-white/15 text-white font-black flex items-center justify-center active:scale-90 transition">+</button>
+            </div>
+          </div>
+
+          <div class="bg-surface/95 border border-white/15 rounded-xl p-2.5">
+            <span class="block text-[10px] font-black uppercase tracking-wider text-slate-300 mb-1.5">Reps Meta</span>
+            <div class="flex items-center justify-between">
+              <button onclick="WorkoutManager.adjustVal(${index}, 'reps', -1)" class="w-7 h-7 rounded-lg bg-element border border-white/15 text-white font-black flex items-center justify-center active:scale-90 transition">-</button>
+              <span class="text-xs font-black text-white px-1">${item.reps}</span>
+              <button onclick="WorkoutManager.adjustVal(${index}, 'reps', 1)" class="w-7 h-7 rounded-lg bg-element border border-white/15 text-white font-black flex items-center justify-center active:scale-90 transition">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-3 border-t border-white/15">
+          ${item.done.map((isDone, setIdx) => `
+            <div class="set-pill ${isDone ? 'done-' + this.currentTab : ''}" onclick="WorkoutManager.toggleSet(${index}, ${setIdx})">
+              Série ${setIdx + 1}
+            </div>
+          `).join('')}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    this.updateStats();
+    if (window.lucide) lucide.createIcons();
+  },
+
+  toggleSet(index, setIdx) {
+    const newState = !this.workoutData[this.currentTab][index].done[setIdx];
+    this.workoutData[this.currentTab][index].done[setIdx] = newState;
+    if (newState) this.startRestTimer(60);
+    this.renderCurrentTab();
+  },
+
+  adjustVal(index, field, delta) {
+    let current = this.workoutData[this.currentTab][index][field];
+    let num = parseFloat(current) || 0;
+    let next = Math.max(1, num + delta);
+    this.workoutData[this.currentTab][index][field] = field === 'weight'
+      ? (current.includes('kg/lado') ? `${next} kg/lado` : `${next} kg`)
+      : `${next}`;
+    this.renderCurrentTab();
+  },
+
+  editWeight(index) {
+    const current = this.workoutData[this.currentTab][index].weight;
+    const input = prompt("Digite a carga exata:", current);
+    if (input !== null && input.trim() !== '') {
+      this.workoutData[this.currentTab][index].weight = input.trim();
+      this.renderCurrentTab();
+    }
+  },
+
+  move(index, dir) {
+    const target = index + dir;
+    if (target < 0 || target >= this.workoutData[this.currentTab].length) return;
+    const temp = this.workoutData[this.currentTab][index];
+    this.workoutData[this.currentTab][index] = this.workoutData[this.currentTab][target];
+    this.workoutData[this.currentTab][target] = temp;
+    this.renderCurrentTab();
+  },
+
+  async addExercise(name, weight, reps, username = null) {
+    if (!this.workoutData) {
+      this.workoutData = this.getDefaultTemplate();
+    }
+
+    const targetTab = ['A', 'B', 'C'].includes(this.currentTab) ? this.currentTab : 'A';
+    if (!Array.isArray(this.workoutData[targetTab])) {
+      this.workoutData[targetTab] = [];
+    }
+
+    let group = 'costas';
+    if (targetTab === 'B') group = 'peito';
+    if (targetTab === 'C') group = 'pernas';
+
+    this.workoutData[targetTab].push({
+      id: Date.now(),
+      name,
+      group,
+      weight: weight || '10 kg',
+      reps: reps || '8-12',
+      done: [false, false, false]
+    });
+
+    this.renderCurrentTab();
+
+    if (username) {
+      await this.saveBaseTemplate(username);
+    }
+  },
+
+  remove(index) {
+    this.workoutData[this.currentTab].splice(index, 1);
+    this.renderCurrentTab();
+  },
+
+  async saveBaseTemplate(username) {
+    const cleanTemplate = JSON.parse(JSON.stringify(this.workoutData));
+    ['A', 'B', 'C'].forEach(tab => {
+      cleanTemplate[tab].forEach(ex => {
+        ex.done = ex.done.map(() => false);
+      });
+    });
+    await GithubStorage.putFile(`templates/${username.toLowerCase()}_template.json`, cleanTemplate);
+  },
+
+  async saveDailyWorkout(username) {
+    const today = new Date().toISOString().split('T')[0];
+    let completed = [];
+
+    ['A', 'B', 'C'].forEach(tabKey => {
+      this.workoutData[tabKey].forEach(ex => {
+        const doneSets = ex.done.filter(Boolean).length;
+        if (doneSets > 0) {
+          completed.push({
+            tab: tabKey,
+            name: ex.name,
+            weight: ex.weight,
+            reps: ex.reps,
+            setsDone: doneSets,
+            totalSets: ex.done.length
+          });
+        }
+        ex.done = ex.done.map(() => false);
+      });
+    });
+
+    if (completed.length === 0) {
+      throw new Error('Marque ao menos uma série como concluída!');
+    }
+
+    const latestHistRes = await GithubStorage.fetchFile(`history/${username.toLowerCase()}_history.json`);
+    if (latestHistRes && latestHistRes.content) {
+      this.workoutHistory = latestHistRes.content;
+    }
+
+    if (!Array.isArray(this.workoutHistory[today])) {
+      this.workoutHistory[today] = [];
+    }
+    this.workoutHistory[today] = this.workoutHistory[today].concat(completed);
+
+    await GithubStorage.putFile(`history/${username.toLowerCase()}_history.json`, this.workoutHistory);
+    this.renderCurrentTab();
+  },
+
+  renderCalendar() {
+    const container = document.getElementById('calendar-container');
+    const details = document.getElementById('day-details');
+    if (!container || !details) return;
+
+    details.innerHTML = '';
+    container.innerHTML = '';
+
+    const year = this.calendarDate.getFullYear();
+    const month = this.calendarDate.getMonth();
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const monthName = this.calendarDate.toLocaleString('pt-BR', { month: 'long' }).toUpperCase();
+
+    let html = `
+      <div class="flex items-center justify-between mb-3">
+        <button onclick="WorkoutManager.changeMonth(-1)" class="px-3 py-1.5 rounded-xl bg-card border border-white/15 text-xs font-black text-white">&lt;</button>
+        <span class="text-xs font-black tracking-wider text-white">${monthName} ${year}</span>
+        <button onclick="WorkoutManager.changeMonth(1)" class="px-3 py-1.5 rounded-xl bg-card border border-white/15 text-xs font-black text-white">&gt;</button>
+      </div>
+      <div class="grid grid-cols-7 gap-1.5 text-center">
+    `;
+
+    ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].forEach(d => {
+      html += `<div class="text-[10px] font-black text-slate-400 pb-1">${d}</div>`;
+    });
+
+    for (let i = 0; i < firstDay; i++) {
+      html += `<div class="calendar-cell empty"></div>`;
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const monthStr = String(month + 1).padStart(2, '0');
+      const dayStr = String(day).padStart(2, '0');
+      const dateStr = `${year}-${monthStr}-${dayStr}`;
+
+      const trained = this.workoutHistory[dateStr] && this.workoutHistory[dateStr].length > 0 ? 'trained' : '';
+      html += `<div class="calendar-cell ${trained}" onclick="WorkoutManager.showDayDetails('${dateStr}')">${day}</div>`;
+    }
+
+    html += '</div>';
+    container.innerHTML = html;
+  },
+
+  changeMonth(delta) {
+    this.calendarDate.setMonth(this.calendarDate.getMonth() + delta);
+    this.renderCalendar();
+  },
+
+  showDayDetails(dateStr) {
+    const details = document.getElementById('day-details');
+    const logs = this.workoutHistory[dateStr];
+
+    if (!logs || logs.length === 0) {
+      details.innerHTML = `<p class="text-xs text-slate-400">Nenhum treino registrado em ${dateStr}.</p>`;
+      return;
+    }
+
+    let html = `<h4 class="text-xs font-black text-white mb-2">Treinos realizados em ${dateStr}:</h4><div class="space-y-2">`;
+    logs.forEach(log => {
+      html += `
+        <div class="p-3 rounded-xl bg-card border border-white/15 text-xs">
+          <div class="font-extrabold text-white">[Treino ${log.tab}] ${log.name}</div>
+          <div class="text-slate-300 mt-0.5">Carga: ${log.weight} • Séries: ${log.setsDone}/${log.totalSets}</div>
+        </div>
+      `;
+    });
+    html += '</div>';
+
+    details.innerHTML = html;
+  }
+};
