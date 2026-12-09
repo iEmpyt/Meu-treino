@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T17:40:35.929Z",
+  "updatedAt": "2026-12-09T17:41:11.604Z",
   "encryptionStandard": "PBKDF2-SHA256 + AES-256-GCM + WebAuthn",
   "users": [
     {
@@ -43,6 +43,19 @@
         "iv": "c4f5e53e4375f4fb145ecb11",
         "verifier": "17939f3423df81c0534f7f0701aee0aaa377427d0fce616ae29c6003dde1c191",
         "vaultBlob": "03d0fc9f47bf02d0f396b4116d2a6f231adf1f5a25d53e181d49c6e603111361249e781f4e501e1006a384f346cab1cc1c8fabf6d8ab1c0e66cabac458e6f382e6ef82336ef87dea0f4196f49af64190da6cff3c5727f8cd166302915a6b5a52612422060ecd811dea96a18be907c61c0a91b59391d0"
+      }
+    },
+    {
+      "username": "Franciele",
+      "role": "professor",
+      "specialty": "Fisioterapeuta",
+      "createdBy": "Gabriel",
+      "vault": {
+        "cipher": "PBKDF2-AES-256-GCM",
+        "salt": "169f78583b721ff1ab128e291432ba24",
+        "iv": "07c7a5366c5fdc329faf1828",
+        "verifier": "d3acbefec36d8764fdea89e4383779e2ebead09e88b0b66da7af41546e2e7b7e",
+        "vaultBlob": "895e5591417e07d6c4e141888278dba6cda698129dc0c5fbf9419ebf9983e269fca58959d01dea51c143e397ac30344f3cfd0fd8b37537288fda50a28a48689eb9d1291dc188b4f85b63c67da6c99ba76ca8c4d9cac9b670a69668c99dfe4c12f999014826e7ae7b13c5f7cdf2035ee12e4f00a1493ad748f3"
       }
     }
   ]
