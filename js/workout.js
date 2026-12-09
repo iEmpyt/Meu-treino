@@ -17,6 +17,12 @@ const WorkoutManager = {
     C: 'Pernas / Ombros'
   },
 
+  badgeColors: {
+    A: 'text-cyan-300 border-cyan-400/40 bg-cyan-400/15',
+    B: 'text-fuchsia-300 border-fuchsia-400/40 bg-fuchsia-400/15',
+    C: 'text-lime-300 border-lime-400/40 bg-lime-400/15'
+  },
+
   exerciseBank: {
     costas: [
       "Puxada Frontal Aberta", "Remada Baixa Triângulo", "Puxada Fechada Supinada",
@@ -134,7 +140,7 @@ const WorkoutManager = {
           pill.classList.add('hidden');
           pill.classList.remove('flex');
         }
-        showToast('Descanso finalizado. Próxima série.');
+        showToast('Descanso finalizado. Próxima série!');
       } else {
         this.updateRestDisplay();
       }
@@ -161,32 +167,36 @@ const WorkoutManager = {
 
     const session = AuthManager.getSession();
     const isEditAllowed = session && (session.role === 'admin' || session.role === 'professor' || session.role === 'fisioterapeuta');
+    const badgeClass = this.badgeColors[this.currentTab] || this.badgeColors.A;
 
     this.workoutData[this.currentTab].forEach((item, index) => {
+      const allDone = item.done.every(Boolean);
       const card = document.createElement('div');
-      card.className = 'bg-card/80 backdrop-blur-md border border-white/10 rounded-2xl p-4 shadow-xl transition hover:border-white/20';
+      card.className = `luminous-card rounded-2xl p-4 transition-all ${
+        allDone ? 'ring-1 ring-white/30' : ''
+      }`;
       card.innerHTML = `
         <div class="flex items-start justify-between gap-2 mb-3.5">
-          <div class="flex items-center gap-2.5">
-            <span class="font-mono text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300">0${index + 1}</span>
-            <div>
-              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">${item.group || 'exercício'}</span>
-              <h3 class="text-sm font-bold text-white leading-snug">${item.name}</h3>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-mono text-[11px] font-black px-2 py-0.5 rounded-lg border ${badgeClass} shrink-0">0${index + 1}</span>
+            <div class="min-w-0">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider accent-text-active">${item.group || 'exercício'}</span>
+              <h3 class="text-sm font-extrabold text-white leading-snug truncate">${item.name}</h3>
             </div>
           </div>
 
           <div class="flex items-center gap-1 shrink-0">
-            <button onclick="WorkoutManager.move(${index}, -1)" title="Subir" class="w-7 h-7 rounded-lg bg-surface border border-white/10 text-slate-400 hover:text-white flex items-center justify-center">
+            <button onclick="WorkoutManager.move(${index}, -1)" title="Subir" class="w-7 h-7 rounded-lg bg-surface border border-white/15 text-slate-300 hover:text-white flex items-center justify-center active:scale-90">
               <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
             </button>
-            <button onclick="WorkoutManager.move(${index}, 1)" title="Descer" class="w-7 h-7 rounded-lg bg-surface border border-white/10 text-slate-400 hover:text-white flex items-center justify-center">
+            <button onclick="WorkoutManager.move(${index}, 1)" title="Descer" class="w-7 h-7 rounded-lg bg-surface border border-white/15 text-slate-300 hover:text-white flex items-center justify-center active:scale-90">
               <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
             </button>
             ${isEditAllowed ? `
-              <button onclick="openSwapModal('${this.currentTab}', ${index})" title="Substituir" class="w-7 h-7 rounded-lg bg-surface border border-white/10 text-slate-400 hover:text-sky-400 flex items-center justify-center">
+              <button onclick="openSwapModal('${this.currentTab}', ${index})" title="Substituir" class="w-7 h-7 rounded-lg bg-surface border border-white/15 text-slate-300 hover:text-brandCyan flex items-center justify-center active:scale-90">
                 <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
               </button>
-              <button onclick="WorkoutManager.remove(${index})" title="Excluir" class="w-7 h-7 rounded-lg bg-surface border border-white/10 text-red-400 hover:bg-red-500/15 flex items-center justify-center">
+              <button onclick="WorkoutManager.remove(${index})" title="Excluir" class="w-7 h-7 rounded-lg bg-surface border border-white/15 text-rose-400 hover:bg-rose-500/20 flex items-center justify-center active:scale-90">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
               </button>
             ` : ''}
@@ -194,26 +204,26 @@ const WorkoutManager = {
         </div>
 
         <div class="grid grid-cols-2 gap-2.5 mb-3.5">
-          <div class="bg-surface/90 border border-white/10 rounded-xl p-2.5">
-            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Carga</span>
+          <div class="bg-surface/95 border border-white/15 rounded-xl p-2.5">
+            <span class="block text-[10px] font-black uppercase tracking-wider text-slate-300 mb-1.5">Carga</span>
             <div class="flex items-center justify-between">
-              <button onclick="WorkoutManager.adjustVal(${index}, 'weight', -1)" class="w-7 h-7 rounded-lg bg-element border border-white/10 text-white font-bold flex items-center justify-center active:scale-90 transition">-</button>
-              <span onclick="WorkoutManager.editWeight(${index})" title="Toque para digitar" class="text-xs font-extrabold text-white cursor-pointer px-1">${item.weight}</span>
-              <button onclick="WorkoutManager.adjustVal(${index}, 'weight', 1)" class="w-7 h-7 rounded-lg bg-element border border-white/10 text-white font-bold flex items-center justify-center active:scale-90 transition">+</button>
+              <button onclick="WorkoutManager.adjustVal(${index}, 'weight', -1)" class="w-7 h-7 rounded-lg bg-element border border-white/15 text-white font-black flex items-center justify-center active:scale-90 transition">-</button>
+              <span onclick="WorkoutManager.editWeight(${index})" title="Toque para digitar" class="text-xs font-black text-white cursor-pointer px-1">${item.weight}</span>
+              <button onclick="WorkoutManager.adjustVal(${index}, 'weight', 1)" class="w-7 h-7 rounded-lg bg-element border border-white/15 text-white font-black flex items-center justify-center active:scale-90 transition">+</button>
             </div>
           </div>
 
-          <div class="bg-surface/90 border border-white/10 rounded-xl p-2.5">
-            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Reps Meta</span>
+          <div class="bg-surface/95 border border-white/15 rounded-xl p-2.5">
+            <span class="block text-[10px] font-black uppercase tracking-wider text-slate-300 mb-1.5">Reps Meta</span>
             <div class="flex items-center justify-between">
-              <button onclick="WorkoutManager.adjustVal(${index}, 'reps', -1)" class="w-7 h-7 rounded-lg bg-element border border-white/10 text-white font-bold flex items-center justify-center active:scale-90 transition">-</button>
-              <span class="text-xs font-extrabold text-white px-1">${item.reps}</span>
-              <button onclick="WorkoutManager.adjustVal(${index}, 'reps', 1)" class="w-7 h-7 rounded-lg bg-element border border-white/10 text-white font-bold flex items-center justify-center active:scale-90 transition">+</button>
+              <button onclick="WorkoutManager.adjustVal(${index}, 'reps', -1)" class="w-7 h-7 rounded-lg bg-element border border-white/15 text-white font-black flex items-center justify-center active:scale-90 transition">-</button>
+              <span class="text-xs font-black text-white px-1">${item.reps}</span>
+              <button onclick="WorkoutManager.adjustVal(${index}, 'reps', 1)" class="w-7 h-7 rounded-lg bg-element border border-white/15 text-white font-black flex items-center justify-center active:scale-90 transition">+</button>
             </div>
           </div>
         </div>
 
-        <div class="flex flex-wrap gap-2 pt-3 border-t border-white/10">
+        <div class="flex flex-wrap gap-2 pt-3 border-t border-white/15">
           ${item.done.map((isDone, setIdx) => `
             <div class="set-pill ${isDone ? 'done-' + this.currentTab : ''}" onclick="WorkoutManager.toggleSet(${index}, ${setIdx})">
               Série ${setIdx + 1}
@@ -349,15 +359,15 @@ const WorkoutManager = {
 
     let html = `
       <div class="flex items-center justify-between mb-3">
-        <button onclick="WorkoutManager.changeMonth(-1)" class="px-3 py-1.5 rounded-xl bg-card border border-white/10 text-xs font-bold text-slate-200">&lt;</button>
-        <span class="text-xs font-extrabold tracking-wider text-white">${monthName} ${year}</span>
-        <button onclick="WorkoutManager.changeMonth(1)" class="px-3 py-1.5 rounded-xl bg-card border border-white/10 text-xs font-bold text-slate-200">&gt;</button>
+        <button onclick="WorkoutManager.changeMonth(-1)" class="px-3 py-1.5 rounded-xl bg-card border border-white/15 text-xs font-black text-white">&lt;</button>
+        <span class="text-xs font-black tracking-wider text-white">${monthName} ${year}</span>
+        <button onclick="WorkoutManager.changeMonth(1)" class="px-3 py-1.5 rounded-xl bg-card border border-white/15 text-xs font-black text-white">&gt;</button>
       </div>
       <div class="grid grid-cols-7 gap-1.5 text-center">
     `;
 
     ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].forEach(d => {
-      html += `<div class="text-[10px] font-extrabold text-slate-500 pb-1">${d}</div>`;
+      html += `<div class="text-[10px] font-black text-slate-400 pb-1">${d}</div>`;
     });
 
     for (let i = 0; i < firstDay; i++) {
@@ -387,16 +397,16 @@ const WorkoutManager = {
     const logs = this.workoutHistory[dateStr];
 
     if (!logs || logs.length === 0) {
-      details.innerHTML = `<p class="text-xs text-slate-500">Nenhum treino registrado em ${dateStr}.</p>`;
+      details.innerHTML = `<p class="text-xs text-slate-400">Nenhum treino registrado em ${dateStr}.</p>`;
       return;
     }
 
-    let html = `<h4 class="text-xs font-extrabold text-white mb-2">Treinos realizados em ${dateStr}:</h4><div class="space-y-2">`;
+    let html = `<h4 class="text-xs font-black text-white mb-2">Treinos realizados em ${dateStr}:</h4><div class="space-y-2">`;
     logs.forEach(log => {
       html += `
-        <div class="p-3 rounded-xl bg-card border border-white/10 text-xs">
-          <div class="font-bold text-white">[Treino ${log.tab}] ${log.name}</div>
-          <div class="text-slate-400 mt-0.5">Carga: ${log.weight} • Séries: ${log.setsDone}/${log.totalSets}</div>
+        <div class="p-3 rounded-xl bg-card border border-white/15 text-xs">
+          <div class="font-extrabold text-white">[Treino ${log.tab}] ${log.name}</div>
+          <div class="text-slate-300 mt-0.5">Carga: ${log.weight} • Séries: ${log.setsDone}/${log.totalSets}</div>
         </div>
       `;
     });
