@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ficha de Treino & Avaliação Física</title>
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Meu Treino">
+  <meta name="theme-color" content="#05070A">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='120' fill='%2305070A'/%3E%3Cpath d='M120 180h40v152h-40zM352 180h40v152h-40zM160 210h30v92h-30zM322 210h30v92h-30zM190 240h132v32H190z' fill='%2338BDF8'/%3E%3C/svg%3E">
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            oled: '#05070A',
+            surface: '#0D1117',
+            card: '#161B22',
+            element: '#21262D',
+            accentA: '#38BDF8',
+            accentB: '#FB923C',
+            accentC: '#34D399',
+            accentEval: '#A855F7'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons & Chart.js -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="bg-oled text-slate-100 min-h-screen pb-28 antialiased selection:bg-sky-500/30">
+
+  <!-- LUZ AMBIENTE REATIVA -->
+  <div id="ambient-glow" class="ambient-light"></div>
+
+  <!-- TOAST DE NOTIFICAÇÃO -->
+  <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] hidden items-center gap-2.5 px-4 py-2.5 rounded-xl bg-surface/95 border border-white/15 shadow-2xl backdrop-blur-xl text-xs font-bold text-slate-100 transition-all">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-message">Operação concluída</span>
+  </div>
+
+  <!-- CABEÇALHO FIXO -->
+  <header class="sticky top-0 z-40 bg-oled/85 backdrop-blur-xl border-b border-white/10 px-4 pt-3 pb-3">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleDrawer()" title="Menu do Sistema" class="w-10 h-10 rounded-xl bg-card/90 border border-white/10 flex items-center justify-center text-slate-200 hover:border-white/25 active:scale-95 transition">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 id="header-user-title" class="text-base font-extrabold tracking-tight text-white">Gabriel</h1>
+              <span id="header-role-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-element border border-white/15 text-sky-400">ALUNO</span>
+            </div>
+            <p id="github-status" class="text-[11px] text-slate-400 font-medium">Iniciando sistema...</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- PÍLULA DO CRONÔMETRO DE DESCANSO -->
+          <button id="rest-timer-pill" onclick="WorkoutManager.addRestTime(15)" title="Adicionar +15s ao descanso" class="hidden items-center gap-1.5 px-3 h-10 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-300 text-xs font-extrabold tracking-wide active:scale-95 transition">
+            <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+            <span id="rest-timer-display">01:00</span>
+          </button>
+
+          <button onclick="openCalendarModal()" title="Histórico de Treinos" class="w-10 h-10 rounded-xl bg-card/90 border border-white/10 flex items-center justify-center text-slate-200 hover:border-white/25 active:scale-95 transition">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+          </button>
+
+          <button id="btn-add-ex" onclick="openAddModal()" title="Adicionar Exercício" style="display: none;" class="w-10 h-10 rounded-xl bg-card/90 border border-white/10 flex items-center justify-center text-slate-200 hover:border-white/25 active:scale-95 transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- DOCK DE NAVEGAÇÃO -->
+      <nav class="grid grid-cols-4 gap-1.5 p-1 rounded-2xl bg-surface/90 border border-white/10">
+        <button class="nav-pill active" data-target="A" onclick="switchTab('A')">TREINO A</button>
+        <button class="nav-pill" data-target="B" onclick="switchTab('B')">TREINO B</button>
+        <button class="nav-pill" data-target="C" onclick="switchTab('C')">TREINO C</button>
+        <button class="nav-pill" data-target="EVAL" onclick="switchTab('EVAL')">AVALIAÇÃO</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ÁREA PRINCIPAL -->
+  <main class="max-w-4xl mx-auto px-4 pt-4 relative z-10">
+
+    <!-- PAINEL DE MÉTRICAS DO TREINO ATIVO -->
+    <div id="workout-kpi-strip" class="grid grid-cols-3 gap-2.5 mb-4">
+      <div class="bg-card/80 backdrop-blur-md border border-white/10 rounded-2xl p-3 flex items-center gap-3">
+        <div class="relative w-11 h-11 shrink-0">
+          <svg class="w-11 h-11 -rotate-90" viewBox="0 0 44 44">
+            <circle cx="22" cy="22" r="18" fill="transparent" stroke="#21262D" stroke-width="4"></circle>
+            <circle id="progress-circle" cx="22" cy="22" r="18" fill="transparent" stroke="var(--accent-active)" stroke-width="4" stroke-dasharray="113.1" stroke-dashoffset="113.1" stroke-linecap="round" class="transition-all duration-300"></circle>
+          </svg>
+          <span id="progress-text" class="absolute inset-0 flex items-center justify-center text-[10px] font-extrabold text-white">0%</span>
+        </div>
+        <div>
+          <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Progresso</span>
+          <span id="stat-sets" class="text-xs font-extrabold text-white">0/0 séries</span>
+        </div>
+      </div>
+
+      <div class="bg-card/80 backdrop-blur-md border border-white/10 rounded-2xl p-3 flex flex-col justify-center">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Volume Sessão</span>
+        <span id="stat-volume" class="text-sm font-extrabold text-white mt-0.5">0 kg</span>
+      </div>
+
+      <div class="bg-card/80 backdrop-blur-md border border-white/10 rounded-2xl p-3 flex flex-col justify-center">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Foco Muscular</span>
+        <span id="stat-focus" class="text-xs font-extrabold text-white mt-0.5 truncate">Costas / Bíceps</span>
+      </div>
+    </div>
+
+    <!-- VIEWS DE TREINO -->
+    <div id="view-workout">
+      <section id="tab-A" class="tab-view active"><div id="list-A" class="responsive-cards-grid"></div></section>
+      <section id="tab-B" class="tab-view"><div id="list-B" class="responsive-cards-grid"></div></section>
+      <section id="tab-C" class="tab-view"><div id="list-C" class="responsive-cards-grid"></div></section>
+    </div>
+
+    <!-- VIEW DE AVALIAÇÃO FÍSICA -->
+    <div id="view-assessment" class="tab-view">
+      <div id="assessment-content" class="space-y-4"></div>
+    </div>
+  </main>
+
+  <!-- BARRA FLUTUANTE INFERIOR -->
+  <div id="bottom-save-bar" class="fixed bottom-0 inset-x-0 z-30 bg-oled/90 backdrop-blur-xl border-t border-white/10 px-4 py-3.5">
+    <div class="max-w-4xl mx-auto">
+      <button onclick="saveDailyWorkout()" class="btn-primary-action w-full py-3.5 px-5 rounded-2xl font-extrabold text-sm tracking-wide flex items-center justify-center gap-2.5 active:scale-[0.99] transition">
+        <i data-lucide="save" class="w-4 h-4"></i>
+        <span>REGISTRAR TREINO DO DIA</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MENU LATERAL (DRAWER) -->
+  <div id="drawer-overlay" class="drawer-overlay" onclick="toggleDrawer()">
+    <div class="drawer-panel" onclick="event.stopPropagation()">
+      <div>
+        <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+          <div class="flex items-center gap-2">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-sky-400"></i>
+            <h2 class="text-sm font-extrabold tracking-tight text-white">Painel do Sistema</h2>
+          </div>
+          <button onclick="toggleDrawer()" class="w-8 h-8 rounded-lg bg-card border border-white/10 flex items-center justify-center text-slate-400 hover:text-white">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 mb-2">Perfis Cadastrados</div>
+        <div id="profiles-container" class="space-y-2"></div>
+
+        <!-- GESTÃO MASTER (ADMIN) -->
+        <div id="admin-actions-section" style="display: none;" class="mt-5 pt-4 border-t border-white/10">
+          <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 mb-2.5">Gestão Master (Admin)</div>
+          <div class="space-y-2">
+            <button onclick="openRegisterUserModal('prof')" class="drawer-btn">
+              <i data-lucide="user-plus" class="w-4 h-4 text-sky-400"></i>
+              <span>Cadastrar Profissional (Personal / Fisio)</span>
+            </button>
+            <button onclick="openRegisterUserModal('aluno')" class="drawer-btn">
+              <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
+              <span>Cadastrar Novo Aluno</span>
+            </button>
+            <button onclick="saveBaseTemplate()" class="drawer-btn">
+              <i data-lucide="bookmark-check" class="w-4 h-4 text-amber-400"></i>
+              <span>Salvar Ficha Base do Perfil</span>
+            </button>
+            <button onclick="openNewAssessmentModal()" class="drawer-btn">
+              <i data-lucide="activity" class="w-4 h-4 text-purple-400"></i>
+              <span>Nova Avaliação Física</span>
+            </button>
+            <button onclick="lockSession()" class="drawer-btn border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+              <span>Bloquear Sessão (Modo Aluno)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- GESTÃO DO PROFESSOR / FISIOTERAPEUTA -->
+        <div id="prof-actions-section" style="display: none;" class="mt-5 pt-4 border-t border-white/10">
+          <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 mb-2.5">Gestão de Alunos</div>
+          <div class="space-y-2">
+            <button onclick="openRegisterUserModal('aluno')" class="drawer-btn">
+              <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
+              <span>Cadastrar Novo Aluno</span>
+            </button>
+            <button onclick="saveBaseTemplate()" class="drawer-btn">
+              <i data-lucide="bookmark-check" class="w-4 h-4 text-amber-400"></i>
+              <span>Salvar Ficha Base do Aluno</span>
+            </button>
+            <button onclick="openNewAssessmentModal()" class="drawer-btn">
+              <i data-lucide="activity" class="w-4 h-4 text-purple-400"></i>
+              <span>Nova Avaliação Física</span>
+            </button>
+            <button onclick="lockSession()" class="drawer-btn border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+              <span>Bloquear Sessão (Modo Aluno)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- LOGIN DE ACESSO RESTRITO -->
+        <div id="login-section" class="mt-5 pt-4 border-t border-white/10">
+          <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 mb-2.5">Acesso Restrito (Admin / Profissional)</div>
+          <input type="text" id="login-username" class="field-input mb-2" placeholder="Usuário">
+          <input type="password" id="login-password" class="field-input mb-2.5" placeholder="Senha">
+          <button onclick="performLogin()" class="drawer-btn justify-center bg-element border-white/20 text-white">
+            <i data-lucide="unlock" class="w-4 h-4"></i>
+            <span>Desbloquear Painel</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-slate-600 text-center pt-4 border-t border-white/5">
+        System Build v15.0 • Tailwind + Chart.js
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PRIMEIRO ACESSO ADMIN -->
+  <div id="admin-setup-modal" class="modal-overlay">
+    <div class="modal-sheet">
+      <h3 class="text-base font-extrabold text-white mb-1.5">Primeiro Acesso - Definir Admin</h3>
+      <p class="text-xs text-slate-400 mb-4 leading-relaxed">Crie o usuário e a senha Master para gerenciar profissionais, alunos, treinos e avaliações físicas.</p>
+      <input type="text" id="setup-admin-user" class="field-input mb-2.5" placeholder="Nome do Admin (ex: Gabriel)" value="Gabriel">
+      <input type="password" id="setup-admin-pass" class="field-input mb-2.5" placeholder="Nova Senha Master">
+      <input type="password" id="setup-admin-pass-confirm" class="field-input mb-3" placeholder="Confirme a Senha Master">
+      <button onclick="confirmAdminSetup()" class="modal-btn-primary">Salvar Credenciais Master</button>
+    </div>
+  </div>
+
+  <!-- MODAL: CADASTRAR USUÁRIO -->
+  <div id="register-user-modal" class="modal-overlay" onclick="closeRegisterUserModal()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h3 id="register-modal-title" class="text-base font-extrabold text-white mb-3">Cadastrar Usuário</h3>
+      <input type="text" id="reg-username" class="field-input mb-2.5" placeholder="Nome de Usuário">
+      <input type="password" id="reg-password" class="field-input mb-2.5" placeholder="Senha de Acesso">
+
+      <div id="reg-role-container" class="mb-2.5">
+        <label class="block text-xs font-bold text-slate-400 mb-1">Nível de Acesso:</label>
+        <select id="reg-role" onchange="onRoleSelectChange()" class="field-input">
+          <option value="aluno">Aluno</option>
+          <option value="professor">Professor / Personal Trainer</option>
+          <option value="fisioterapeuta">Fisioterapeuta</option>
+        </select>
+      </div>
+
+      <div id="reg-specialty-container" style="display: none;" class="mb-2.5">
+        <input type="text" id="reg-specialty" class="field-input" placeholder="Especialidade (ex: Fisioterapia Esportiva)">
+      </div>
+
+      <button onclick="confirmRegisterUser()" class="modal-btn-primary">Confirmar Cadastro</button>
+      <button onclick="closeRegisterUserModal()" class="modal-btn-ghost">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- MODAL: NOVA AVALIAÇÃO FÍSICA -->
+  <div id="assessment-modal" class="modal-overlay" onclick="closeAssessmentModal()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h3 class="text-base font-extrabold text-white mb-3">Nova Avaliação Física</h3>
+
+      <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Dados Antropométricos</div>
+      <div class="grid grid-cols-2 gap-2 mb-3">
+        <input type="number" id="eval-peso" class="field-input" placeholder="Peso (kg)" step="0.1">
+        <input type="number" id="eval-altura" class="field-input" placeholder="Altura (cm)">
+        <input type="number" id="eval-idade" class="field-input" placeholder="Idade (anos)">
+        <select id="eval-genero" class="field-input">
+          <option value="M">Masculino</option>
+          <option value="F">Feminino</option>
+        </select>
+      </div>
+
+      <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Dobras Cutâneas (mm) - Pollock 3</div>
+      <div class="grid grid-cols-3 gap-2 mb-3">
+        <input type="number" id="eval-d1" class="field-input" placeholder="Peit / Tríc" step="0.1">
+        <input type="number" id="eval-d2" class="field-input" placeholder="Abd / Supra" step="0.1">
+        <input type="number" id="eval-d3" class="field-input" placeholder="Coxa" step="0.1">
+      </div>
+
+      <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Perímetros (cm)</div>
+      <div class="grid grid-cols-2 gap-2 mb-4">
+        <input type="number" id="eval-torax" class="field-input" placeholder="Tórax (cm)" step="0.1">
+        <input type="number" id="eval-cintura" class="field-input" placeholder="Cintura (cm)" step="0.1">
+        <input type="number" id="eval-quadril" class="field-input" placeholder="Quadril (cm)" step="0.1">
+        <input type="number" id="eval-braco" class="field-input" placeholder="Braço (cm)" step="0.1">
+      </div>
+
+      <button onclick="confirmSaveAssessment()" class="modal-btn-primary">Calcular e Salvar Avaliação</button>
+      <button onclick="closeAssessmentModal()" class="modal-btn-ghost">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADICIONAR EXERCÍCIO -->
+  <div id="add-modal" class="modal-overlay" onclick="closeAddModal()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h3 id="add-modal-title" class="text-base font-extrabold text-white mb-3">Adicionar Exercício</h3>
+      <input type="text" id="new-ex-name" class="field-input mb-2.5" placeholder="Nome do Exercício">
+      <input type="text" id="new-ex-weight" class="field-input mb-2.5" placeholder="Carga Inicial (ex: 40 kg)">
+      <input type="text" id="new-ex-reps" class="field-input mb-3" placeholder="Meta de Repetições (ex: 8-12)" value="8-12">
+      <button onclick="confirmAddExercise()" class="modal-btn-primary">Adicionar à Ficha</button>
+      <button onclick="closeAddModal()" class="modal-btn-ghost">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- MODAL: SUBSTITUIR EXERCÍCIO -->
+  <div id="swap-modal" class="modal-overlay" onclick="closeSwapModal()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h3 id="swap-title" class="text-base font-extrabold text-white mb-3">Substituir Exercício</h3>
+      <div id="swap-options-list" class="space-y-2 mb-3"></div>
+      <button onclick="closeSwapModal()" class="modal-btn-ghost">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- MODAL: CALENDÁRIO DE HISTÓRICO -->
+  <div id="calendar-modal" class="modal-overlay" onclick="closeCalendarModal()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h3 class="text-base font-extrabold text-white mb-3">Histórico de Treinos</h3>
+      <div id="calendar-container"></div>
+      <div id="day-details" class="mt-4"></div>
+      <button onclick="closeCalendarModal()" class="modal-btn-primary mt-4">Fechar</button>
+    </div>
+  </div>
+
+  <!-- SCRIPTS MODULARES -->
+  <script src="js/config.js"></script>
+  <script src="js/github-storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/workout.js"></script>
+  <script src="js/assessment.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
