@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T17:40:34.122Z",
+  "updatedAt": "2026-12-09T17:40:35.929Z",
   "encryptionStandard": "PBKDF2-SHA256 + AES-256-GCM + WebAuthn",
   "users": [
     {
@@ -39,10 +39,10 @@
       "createdBy": "Gabriel",
       "vault": {
         "cipher": "PBKDF2-AES-256-GCM",
-        "salt": "09bcea01d227bae8487301771355011f",
-        "iv": "e4393390ddfd207b9aff9c56",
-        "verifier": "9e5aa5c91668f09908c2df12d93f4a7f49caf6f2bc81052557deede5219728d5",
-        "vaultBlob": "66b8f621e7523a93a77273bcc803c240f868dedf69fbdf748dc7c8a846981a43f363cd08db5037e9402653ef35ba4b16398d0872196a3262baa456bfa8ab58c4e7052b3fe0cd88b5d2aa6861f903ffdb37bd4d3fe8f69d61e82fa482cd54aeffec542ce5297085282b7b848151b967e00004180f9050"
+        "salt": "b967dd172721fd2c33846532e46ed027",
+        "iv": "c4f5e53e4375f4fb145ecb11",
+        "verifier": "17939f3423df81c0534f7f0701aee0aaa377427d0fce616ae29c6003dde1c191",
+        "vaultBlob": "03d0fc9f47bf02d0f396b4116d2a6f231adf1f5a25d53e181d49c6e603111361249e781f4e501e1006a384f346cab1cc1c8fabf6d8ab1c0e66cabac458e6f382e6ef82336ef87dea0f4196f49af64190da6cff3c5727f8cd166302915a6b5a52612422060ecd811dea96a18be907c61c0a91b59391d0"
       }
     }
   ]
