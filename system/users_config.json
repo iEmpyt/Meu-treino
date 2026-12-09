@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T09:11:58.607Z",
+  "updatedAt": "2026-12-09T09:15:12.707Z",
   "encryptionStandard": "PBKDF2-SHA256 + AES-256-GCM + WebAuthn",
   "users": [
     {
@@ -17,6 +17,19 @@
         "credentialId": "FZSyfyG-UAepdSwAXJvQ0Va2_JI",
         "device": "iPhone",
         "registeredAt": "2026-12-09T09:11:58.607Z"
+      }
+    },
+    {
+      "username": "Leticia",
+      "role": "aluno",
+      "specialty": "",
+      "createdBy": "Gabriel",
+      "vault": {
+        "cipher": "PBKDF2-AES-256-GCM",
+        "salt": "377a2ab40791bbd2bd50415493967f20",
+        "iv": "d198ffde1d12dacbc3757209",
+        "verifier": "cc04128ca19528f769732f1affc2ef11df889521a792e6e2dcd322d75cfe2177",
+        "vaultBlob": "72df6edf44b2b9d24c88d53bf46a65eac28eed529d58a45188847d2c955ab3eb29ec1e6d4d6974cb65b97824585291210c57c9f6852590ca6fe93d69618125e304489dfe0f7f70ab6c053ca9659fa285f95a6f6157ce22563993e7698718204994af4a8bcc7ec3ec90592e3b61322b6aa13088f333fa58"
       }
     }
   ]
