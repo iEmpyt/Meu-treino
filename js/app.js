@@ -1,5 +1,5 @@
 /**
- * Inicializador da Aplicacao e Roteador de Modulos
+ * Inicializador da Aplicacao, Wake Lock (Tela Sempre Ligada) e Roteador de Modulos
  */
 
 let selectedTargetUser = localStorage.getItem('selected_target_user') || 'Gabriel';
@@ -21,8 +21,108 @@ function showToast(msg) {
   }, 3500);
 }
 
+/**
+ * Gerenciador de Tela Sempre Ligada (Screen Wake Lock API)
+ */
+const WakeLockManager = {
+  sentinel: null,
+  enabled: localStorage.getItem('keep_screen_awake') === 'true',
+
+  init() {
+    this.updateUI();
+    if (this.enabled) {
+      this.request(true);
+      const resumeOnFirstTap = () => {
+        if (this.enabled && !this.sentinel) this.request(true);
+        document.removeEventListener('pointerdown', resumeOnFirstTap);
+      };
+      document.addEventListener('pointerdown', resumeOnFirstTap, { once: true });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && this.enabled) {
+        this.request(true);
+      }
+    });
+  },
+
+  async request(silent = false) {
+    if (!('wakeLock' in navigator)) {
+      this.enabled = false;
+      localStorage.setItem('keep_screen_awake', 'false');
+      this.updateUI('Não suportado neste aparelho');
+      if (!silent) showToast('Bloqueio de tela não suportado neste navegador.');
+      return false;
+    }
+
+    try {
+      if (this.sentinel) return true;
+      this.sentinel = await navigator.wakeLock.request('screen');
+      this.sentinel.addEventListener('release', () => {
+        this.sentinel = null;
+        this.updateUI();
+      });
+      this.updateUI();
+      if (!silent) showToast('Tela sempre ligada: ATIVADA');
+      return true;
+    } catch (err) {
+      this.sentinel = null;
+      this.updateUI();
+      if (!silent) showToast('Não foi possível manter a tela ligada.');
+      return false;
+    }
+  },
+
+  async release(silent = false) {
+    if (this.sentinel) {
+      try {
+        await this.sentinel.release();
+      } catch (e) {}
+      this.sentinel = null;
+    }
+    this.updateUI();
+    if (!silent) showToast('Tela sempre ligada: DESATIVADA');
+  },
+
+  async toggle() {
+    this.enabled = !this.enabled;
+    localStorage.setItem('keep_screen_awake', this.enabled ? 'true' : 'false');
+    if (this.enabled) {
+      await this.request(false);
+    } else {
+      await this.release(false);
+    }
+  },
+
+  updateUI(customText = null) {
+    const toggle = document.getElementById('wake-lock-toggle');
+    const knob = document.getElementById('wake-lock-knob');
+    const status = document.getElementById('wake-lock-status');
+    if (!toggle || !knob || !status) return;
+
+    if (this.enabled) {
+      toggle.classList.remove('bg-white/15');
+      toggle.classList.add('bg-emerald-500');
+      knob.classList.remove('translate-x-0');
+      knob.classList.add('translate-x-5');
+      status.innerText = customText || 'Ativada (tela não apaga)';
+      status.classList.remove('text-slate-400');
+      status.classList.add('text-emerald-400');
+    } else {
+      toggle.classList.remove('bg-emerald-500');
+      toggle.classList.add('bg-white/15');
+      knob.classList.remove('translate-x-5');
+      knob.classList.add('translate-x-0');
+      status.innerText = customText || 'Desativada';
+      status.classList.remove('text-emerald-400');
+      status.classList.add('text-slate-400');
+    }
+  }
+};
+
 document.addEventListener('DOMContentLoaded', async () => {
   if (window.lucide) lucide.createIcons();
+  WakeLockManager.init();
   await initApp();
 });
 
@@ -134,8 +234,8 @@ function renderProfilesList(users) {
     const div = document.createElement('div');
     div.className = `flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-xs font-extrabold cursor-pointer transition ${
       isActive
-        ? 'bg-gradient-to-r from-brandCyan/20 to-brandViolet/20 border-brandCyan/60 text-white'
-        : 'bg-card border-white/12 text-slate-300 hover:border-white/25'
+        ? 'bg-brandCyan/15 border-brandCyan/55 text-white'
+        : 'bg-white/5 border-white/12 text-slate-300 hover:border-white/25'
     }`;
     div.innerHTML = `<span>${u.username}</span><span class="text-[10px] uppercase tracking-wider opacity-85">${u.role}</span>`;
     div.onclick = () => selectUserProfile(u.username);
@@ -160,13 +260,23 @@ async function selectUserProfile(username) {
 }
 
 async function loadSelectedUser(username) {
+  const statusEl = document.getElementById('github-status');
   document.getElementById('header-user-title').innerText = username;
-  document.getElementById('github-status').innerText = 'Sincronizando dados...';
+  statusEl.innerText = 'Sincronizando dados...';
 
-  await WorkoutManager.loadUserWorkout(username);
-  await AssessmentManager.loadAssessments(username);
+  try {
+    await WorkoutManager.loadUserWorkout(username);
 
-  document.getElementById('github-status').innerText = 'Conectado e sincronizado';
+    if (typeof AssessmentManager !== 'undefined' && AssessmentManager.loadAssessments) {
+      await AssessmentManager.loadAssessments(username);
+    }
+
+    statusEl.innerText = 'Conectado e sincronizado';
+  } catch (err) {
+    console.error('Erro na sincronização:', err);
+    statusEl.innerText = `Erro: ${err.message}`;
+    showToast(`Falha ao sincronizar: ${err.message}`);
+  }
 }
 
 function switchTab(tabKey) {
@@ -187,7 +297,7 @@ function switchTab(tabKey) {
     root.style.setProperty('--accent-active', 'var(--accent-eval)');
     root.style.setProperty('--accent-pair', 'var(--accent-eval-pair)');
     root.style.setProperty('--accent-glow', 'var(--accent-eval-glow)');
-    root.style.setProperty('--accent-glow-strong', 'rgba(139, 92, 246, 0.55)');
+    root.style.setProperty('--accent-glow-strong', 'rgba(139, 92, 246, 0.45)');
     document.getElementById('view-workout').style.display = 'none';
     document.getElementById('view-assessment').classList.add('active');
     bottomBar.style.display = 'none';
@@ -198,19 +308,19 @@ function switchTab(tabKey) {
       root.style.setProperty('--accent-active', 'var(--accent-a)');
       root.style.setProperty('--accent-pair', 'var(--accent-a-pair)');
       root.style.setProperty('--accent-glow', 'var(--accent-a-glow)');
-      root.style.setProperty('--accent-glow-strong', 'rgba(0, 210, 255, 0.55)');
+      root.style.setProperty('--accent-glow-strong', 'rgba(0, 210, 255, 0.45)');
     }
     if (tabKey === 'B') {
       root.style.setProperty('--accent-active', 'var(--accent-b)');
       root.style.setProperty('--accent-pair', 'var(--accent-b-pair)');
       root.style.setProperty('--accent-glow', 'var(--accent-b-glow)');
-      root.style.setProperty('--accent-glow-strong', 'rgba(224, 64, 251, 0.55)');
+      root.style.setProperty('--accent-glow-strong', 'rgba(224, 64, 251, 0.45)');
     }
     if (tabKey === 'C') {
       root.style.setProperty('--accent-active', 'var(--accent-c)');
       root.style.setProperty('--accent-pair', 'var(--accent-c-pair)');
       root.style.setProperty('--accent-glow', 'var(--accent-c-glow)');
-      root.style.setProperty('--accent-glow-strong', 'rgba(132, 204, 22, 0.55)');
+      root.style.setProperty('--accent-glow-strong', 'rgba(132, 204, 22, 0.45)');
     }
 
     document.getElementById('view-assessment').classList.remove('active');
@@ -458,7 +568,7 @@ function openSwapModal(tabKey, index) {
 
   options.forEach(opt => {
     const div = document.createElement('div');
-    div.className = 'p-3.5 rounded-xl bg-card border border-white/15 text-xs font-extrabold text-white hover:border-brandCyan/60 cursor-pointer transition';
+    div.className = 'p-3.5 rounded-xl bg-white/5 border border-white/15 text-xs font-extrabold text-white hover:border-brandCyan/60 cursor-pointer transition';
     div.innerText = opt;
     div.onclick = () => {
       WorkoutManager.workoutData[tabKey][index].name = opt;
