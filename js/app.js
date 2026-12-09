@@ -18,7 +18,7 @@ function showToast(msg) {
   toastTimeout = setTimeout(() => {
     banner.classList.add('hidden');
     banner.classList.remove('flex');
-  }, 3000);
+  }, 3500);
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -28,13 +28,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 async function initApp() {
   const statusEl = document.getElementById('github-status');
-  statusEl.innerText = 'Verificando credenciais...';
+  statusEl.innerText = 'Verificando cofre...';
 
   const users = await AuthManager.loadUsers();
 
   if (!users || users.length === 0) {
     document.getElementById('admin-setup-modal').style.display = 'flex';
-    statusEl.innerText = 'Aguardando configuração inicial';
+    statusEl.innerText = 'Aguardando criação do cofre';
     return;
   }
 
@@ -44,7 +44,7 @@ async function initApp() {
   }
 
   const session = AuthManager.getSession();
-  updateUIForSession(session);
+  updateUIForSession(session, users);
   renderProfilesList(users);
 
   await loadSelectedUser(selectedTargetUser);
@@ -64,23 +64,33 @@ async function confirmAdminSetup() {
     return;
   }
 
-  const users = await AuthManager.setupInitialAdmin(username, pass);
-  selectedTargetUser = username;
-  localStorage.setItem('selected_target_user', selectedTargetUser);
+  try {
+    const users = await AuthManager.setupInitialAdmin(username, pass);
+    selectedTargetUser = username;
+    localStorage.setItem('selected_target_user', selectedTargetUser);
 
-  document.getElementById('admin-setup-modal').style.display = 'none';
-  updateUIForSession(AuthManager.getSession());
-  renderProfilesList(users);
-  await loadSelectedUser(selectedTargetUser);
-  showToast('Administrador configurado com sucesso.');
+    document.getElementById('admin-setup-modal').style.display = 'none';
+    updateUIForSession(AuthManager.getSession(), users);
+    renderProfilesList(users);
+    await loadSelectedUser(selectedTargetUser);
+    showToast('Senha criptografada e gravada em system/users_config.json.');
+  } catch (e) {
+    showToast(e.message);
+  }
 }
 
-function updateUIForSession(session) {
+function updateUIForSession(session, users = []) {
   const roleBadge = document.getElementById('header-role-badge');
   const adminSec = document.getElementById('admin-actions-section');
   const profSec = document.getElementById('prof-actions-section');
   const loginSec = document.getElementById('login-section');
   const btnAddEx = document.getElementById('btn-add-ex');
+  const btnFaceId = document.getElementById('btn-faceid-login');
+
+  const hasBiometricRegistered = Array.isArray(users) && users.some(u => u.biometricKey && u.biometricKey.credentialId);
+  if (btnFaceId) {
+    btnFaceId.style.display = hasBiometricRegistered ? 'flex' : 'none';
+  }
 
   if (!session) {
     roleBadge.innerText = 'ALUNO';
@@ -88,6 +98,7 @@ function updateUIForSession(session) {
     profSec.style.display = 'none';
     loginSec.style.display = 'block';
     btnAddEx.style.display = 'none';
+    if (window.lucide) lucide.createIcons();
     return;
   }
 
@@ -135,7 +146,7 @@ function renderProfilesList(users) {
 async function selectUserProfile(username) {
   const session = AuthManager.getSession();
   if (username !== selectedTargetUser && !session) {
-    showToast('Autentique-se como Admin ou Profissional para trocar de perfil.');
+    showToast('Autentique-se para trocar de perfil.');
     return;
   }
 
@@ -217,25 +228,57 @@ async function performLogin() {
   const pass = document.getElementById('login-password').value;
   if (!user || !pass) return;
 
-  const session = await AuthManager.authenticate(user, pass);
-  if (session) {
-    document.getElementById('login-username').value = '';
-    document.getElementById('login-password').value = '';
-    updateUIForSession(session);
+  try {
+    const session = await AuthManager.authenticate(user, pass);
+    if (session) {
+      document.getElementById('login-username').value = '';
+      document.getElementById('login-password').value = '';
+      const users = await AuthManager.loadUsers();
+      updateUIForSession(session, users);
+      renderProfilesList(users);
+      WorkoutManager.renderCurrentTab();
+      toggleDrawer();
+      showToast(`Sessão iniciada: ${session.username}`);
+    } else {
+      showToast('Usuário ou senha inválidos.');
+    }
+  } catch (e) {
+    showToast(e.message);
+  }
+}
+
+async function registerBiometricDevice() {
+  const session = AuthManager.getSession();
+  if (!session) return;
+
+  try {
+    await AuthManager.registerPasskey(session.username);
     const users = await AuthManager.loadUsers();
+    updateUIForSession(session, users);
+    showToast('Face ID vinculado e salvo no arquivo criptografado.');
+  } catch (e) {
+    showToast(e.message || 'Não foi possível ativar o Face ID.');
+  }
+}
+
+async function performBiometricLogin() {
+  try {
+    const session = await AuthManager.authenticateWithPasskey();
+    const users = await AuthManager.loadUsers();
+    updateUIForSession(session, users);
     renderProfilesList(users);
     WorkoutManager.renderCurrentTab();
     toggleDrawer();
-    showToast(`Sessão iniciada: ${session.username}`);
-  } else {
-    showToast('Usuário ou senha inválidos.');
+    showToast(`Autenticado via Face ID: ${session.username}`);
+  } catch (e) {
+    showToast(e.message || 'Falha na leitura facial.');
   }
 }
 
 async function lockSession() {
   AuthManager.lockSession();
-  updateUIForSession(null);
   const users = await AuthManager.loadUsers();
+  updateUIForSession(null, users);
   renderProfilesList(users);
   WorkoutManager.renderCurrentTab();
   toggleDrawer();
@@ -299,7 +342,7 @@ async function confirmRegisterUser() {
     closeRegisterUserModal();
     const users = await AuthManager.loadUsers();
     renderProfilesList(users);
-    showToast(`Cadastro de ${username} concluído.`);
+    showToast(`Senha de ${username} gravada com AES-256 em users_config.json.`);
   } catch (e) {
     showToast(e.message);
   }
