@@ -11,13 +11,13 @@
   <meta name="theme-color" content="#070B14">
 
   <!-- ÍCONE OFICIAL PARA TELA DE INÍCIO DO IPHONE (IOS) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=5">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=5">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=7">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=7">
 
   <!-- FAVICON E MANIFEST PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=5">
-  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=5">
-  <link rel="manifest" href="./manifest.json?v=5">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=7">
+  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=7">
+  <link rel="manifest" href="./manifest.json?v=7">
 
   <!-- Tailwind CSS Play CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -45,7 +45,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="stylesheet" href="css/custom.css?v=5">
+  <link rel="stylesheet" href="css/custom.css?v=7">
 </head>
 <body class="bg-canvas text-slate-50 flex flex-col overflow-hidden antialiased selection:bg-cyan-400/30">
 
@@ -167,7 +167,7 @@
       <div>
         <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/15">
           <div class="flex items-center gap-2.5">
-            <img src="./assets/apple-touch-icon.png?v=5" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/20">
+            <img src="./assets/apple-touch-icon.png?v=7" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/20">
             <h2 class="text-sm font-black tracking-tight text-white">Painel do Sistema</h2>
           </div>
           <button onclick="toggleDrawer()" class="w-8 h-8 rounded-lg bg-card border border-white/15 flex items-center justify-center text-slate-300 hover:text-white">
@@ -354,14 +354,16 @@
   </div>
 
   <!-- MODAL: ADICIONAR EXERCÍCIO -->
-  <div id="add-modal" class="modal-overlay" onclick="closeAddModal()">
+  <div id="add-modal" class="modal-overlay" style="z-index: 110;" onclick="closeAddModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <h3 id="add-modal-title" class="text-base font-black text-white mb-3">Adicionar Exercício</h3>
-      <input type="text" id="new-ex-name" class="field-input mb-2.5" placeholder="Nome do Exercício">
-      <input type="text" id="new-ex-weight" class="field-input mb-2.5" placeholder="Carga Inicial (ex: 40 kg)">
-      <input type="text" id="new-ex-reps" class="field-input mb-3" placeholder="Meta de Repetições (ex: 8-12)" value="8-12">
-      <button onclick="confirmAddExercise()" class="modal-btn-primary">Adicionar à Ficha</button>
-      <button onclick="closeAddModal()" class="modal-btn-ghost">Cancelar</button>
+      <form onsubmit="event.preventDefault(); confirmAddExercise();">
+        <input type="text" id="new-ex-name" class="field-input mb-2.5" placeholder="Nome do Exercício" required>
+        <input type="text" id="new-ex-weight" class="field-input mb-2.5" placeholder="Carga Inicial (ex: 40 kg)">
+        <input type="text" id="new-ex-reps" class="field-input mb-3" placeholder="Meta de Repetições (ex: 8-12)" value="8-12">
+        <button type="submit" id="btn-confirm-add-ex" class="modal-btn-primary">Adicionar à Ficha</button>
+        <button type="button" onclick="closeAddModal()" class="modal-btn-ghost">Cancelar</button>
+      </form>
     </div>
   </div>
 
@@ -385,11 +387,11 @@
   </div>
 
   <!-- SCRIPTS MODULARES -->
-  <script src="js/config.js?v=6"></script>
-  <script src="js/github-storage.js?v=6"></script>
-  <script src="js/auth.js?v=6"></script>
-  <script src="js/workout.js?v=6"></script>
-  <script src="js/assessment.js?v=6"></script>
-  <script src="js/app.js?v=6"></script>
+  <script src="js/config.js?v=7"></script>
+  <script src="js/github-storage.js?v=7"></script>
+  <script src="js/auth.js?v=7"></script>
+  <script src="js/workout.js?v=7"></script>
+  <script src="js/assessment.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>
