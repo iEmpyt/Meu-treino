@@ -388,22 +388,55 @@ async function confirmSaveAssessment() {
 
 function openAddModal() {
   const session = AuthManager.getSession();
-  if (!session || session.role === 'aluno') return;
+  if (!session || session.role === 'aluno') {
+    showToast('Desbloqueie o painel no menu ☰ para adicionar exercícios.');
+    return;
+  }
+
+  if (!['A', 'B', 'C'].includes(WorkoutManager.currentTab)) {
+    switchTab('A');
+  }
+
   document.getElementById('add-modal-title').innerText = `Adicionar ao Treino ${WorkoutManager.currentTab}`;
   document.getElementById('new-ex-name').value = '';
   document.getElementById('new-ex-weight').value = '';
+  document.getElementById('new-ex-reps').value = '8-12';
   document.getElementById('add-modal').style.display = 'flex';
 }
 
-function confirmAddExercise() {
-  const name = document.getElementById('new-ex-name').value.trim();
-  const weight = document.getElementById('new-ex-weight').value.trim();
-  const reps = document.getElementById('new-ex-reps').value.trim();
-  if (!name) return;
+async function confirmAddExercise() {
+  const nameInput = document.getElementById('new-ex-name');
+  const weightInput = document.getElementById('new-ex-weight');
+  const repsInput = document.getElementById('new-ex-reps');
+  const btn = document.getElementById('btn-confirm-add-ex');
 
-  WorkoutManager.addExercise(name, weight, reps);
-  closeAddModal();
-  showToast('Exercício adicionado.');
+  const name = nameInput.value.trim();
+  const weight = weightInput.value.trim();
+  const reps = repsInput.value.trim();
+
+  if (!name) {
+    showToast('Digite o nome do exercício.');
+    nameInput.focus();
+    return;
+  }
+
+  if (btn) {
+    btn.disabled = true;
+    btn.innerText = 'Salvando...';
+  }
+
+  try {
+    closeAddModal();
+    await WorkoutManager.addExercise(name, weight, reps, selectedTargetUser);
+    showToast('Exercício adicionado e salvo na ficha.');
+  } catch (e) {
+    showToast(`Adicionado na tela, mas falhou ao sincronizar: ${e.message}`);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerText = 'Adicionar à Ficha';
+    }
+  }
 }
 
 function closeAddModal() {
