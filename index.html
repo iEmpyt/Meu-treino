@@ -11,13 +11,13 @@
   <meta name="theme-color" content="#0B0B0D">
 
   <!-- ÍCONE OFICIAL PARA TELA DE INÍCIO DO IPHONE (IOS) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=11">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=11">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=12">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=12">
 
   <!-- FAVICON E MANIFEST PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=11">
-  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=11">
-  <link rel="manifest" href="./manifest.json?v=11">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=12">
+  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=12">
+  <link rel="manifest" href="./manifest.json?v=12">
 
   <!-- Tailwind CSS Play CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -45,11 +45,11 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="stylesheet" href="css/custom.css?v=11">
+  <link rel="stylesheet" href="css/custom.css?v=12">
 </head>
 <body class="bg-canvas text-slate-50 flex flex-col overflow-hidden antialiased selection:bg-cyan-400/30">
 
-  <!-- PONTOS DE ILUMINAÇÃO SUTIL NO FUNDO PARA REFRAÇÃO DO LIQUID GLASS -->
+  <!-- PONTOS DE ILUMINAÇÃO SUTIL NA ÁREA DOS CARDS PARA REFRAÇÃO DO LIQUID GLASS -->
   <div id="ambient-glow" class="ambient-light"></div>
   <div id="ambient-glow-secondary" class="ambient-light-secondary"></div>
   <div class="ambient-light-center"></div>
@@ -60,47 +60,50 @@
     <span id="toast-message" class="truncate">Operação concluída</span>
   </div>
 
-  <!-- CABEÇALHO LIQUID GLASS REBAIXADO E NÍTIDO -->
-  <header class="header-safe shrink-0 z-40 px-4 pb-2.5 relative">
+  <!-- CABEÇALHO LIQUID GLASS NÍTIDO E DE ALTO CONTRASTE -->
+  <header class="header-safe shrink-0 z-40 px-4 pb-3 relative">
     <div class="brand-spectrum-bar"></div>
 
     <div class="max-w-4xl mx-auto">
-      <div class="flex items-center justify-between gap-2 mb-2.5">
+      <div class="flex items-center justify-between gap-2.5 mb-3">
         <div class="flex items-center gap-2.5 min-w-0">
-          <button onclick="toggleDrawer()" title="Menu do Sistema" class="glass-icon-btn w-9 h-9 shrink-0 rounded-xl flex items-center justify-center text-white active:scale-95">
-            <i data-lucide="menu" class="w-4 h-4"></i>
+          <button onclick="toggleDrawer()" title="Menu do Sistema" class="glass-icon-btn w-10 h-10 shrink-0 rounded-xl flex items-center justify-center text-white active:scale-95">
+            <i data-lucide="menu" class="w-4.5 h-4.5 stroke-[2.25]"></i>
           </button>
 
           <!-- LOGO DO APP NO CABEÇALHO -->
-          <div class="glass-icon-btn w-9 h-9 shrink-0 rounded-xl overflow-hidden flex items-center justify-center">
-            <img src="./assets/apple-touch-icon.png?v=11" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="glass-icon-btn w-10 h-10 shrink-0 rounded-xl overflow-hidden flex items-center justify-center">
+            <img src="./assets/apple-touch-icon.png?v=12" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div style="display: none;" class="w-full h-full items-center justify-center text-brandCyan">
-              <i data-lucide="activity" class="w-4 h-4"></i>
+              <i data-lucide="activity" class="w-4.5 h-4.5"></i>
             </div>
           </div>
 
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
-              <h1 id="header-user-title" class="text-sm font-extrabold tracking-tight text-white truncate">Gabriel</h1>
-              <span id="header-role-badge" class="shrink-0 text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-white/10 border border-white/20 text-cyan-200">ALUNO</span>
+              <h1 id="header-user-title" class="text-base font-black tracking-tight text-white truncate leading-tight">Gabriel</h1>
+              <span id="header-role-badge" class="shrink-0 text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-cyan-400/15 border border-cyan-400/45 text-cyan-300">ALUNO</span>
             </div>
-            <p id="github-status" class="text-[10px] text-slate-300/85 font-semibold truncate leading-tight">Iniciando sistema...</p>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+              <p id="github-status" class="text-[11px] text-zinc-300 font-semibold truncate leading-tight">Iniciando sistema...</p>
+            </div>
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex items-center gap-2 shrink-0">
           <!-- PÍLULA DO CRONÔMETRO DE DESCANSO -->
-          <button id="rest-timer-pill" onclick="WorkoutManager.addRestTime(15)" title="Adicionar +15s ao descanso" class="glass-icon-btn hidden items-center gap-1 px-2.5 h-9 rounded-full border-cyan-400/50 text-cyan-200 text-xs font-black tracking-wide active:scale-95">
+          <button id="rest-timer-pill" onclick="WorkoutManager.addRestTime(15)" title="Adicionar +15s ao descanso" class="glass-icon-btn hidden items-center gap-1 px-2.5 h-10 rounded-full border-cyan-400/50 text-cyan-200 text-xs font-black tracking-wide active:scale-95">
             <i data-lucide="timer" class="w-3.5 h-3.5 text-brandCyan"></i>
             <span id="rest-timer-display">01:00</span>
           </button>
 
-          <button onclick="openCalendarModal()" title="Histórico de Treinos" class="glass-icon-btn w-9 h-9 rounded-xl flex items-center justify-center text-slate-100 active:scale-95">
-            <i data-lucide="calendar" class="w-4 h-4"></i>
+          <button onclick="openCalendarModal()" title="Histórico de Treinos" class="glass-icon-btn w-10 h-10 rounded-xl flex items-center justify-center text-white active:scale-95">
+            <i data-lucide="calendar" class="w-4.5 h-4.5 stroke-[2.25]"></i>
           </button>
 
-          <button id="btn-add-ex" onclick="openAddModal()" title="Adicionar Exercício" style="display: none;" class="glass-icon-btn w-9 h-9 rounded-xl flex items-center justify-center text-slate-100 active:scale-95">
-            <i data-lucide="plus" class="w-4 h-4"></i>
+          <button id="btn-add-ex" onclick="openAddModal()" title="Adicionar Exercício" style="display: none;" class="glass-icon-btn w-10 h-10 rounded-xl flex items-center justify-center text-white active:scale-95">
+            <i data-lucide="plus" class="w-4.5 h-4.5 stroke-[2.25]"></i>
           </button>
         </div>
       </div>
@@ -177,7 +180,7 @@
       <div>
         <div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-white/12">
           <div class="flex items-center gap-2.5">
-            <img src="./assets/apple-touch-icon.png?v=11" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/20">
+            <img src="./assets/apple-touch-icon.png?v=12" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/20">
             <h2 class="text-sm font-black tracking-tight text-white">Painel do Sistema</h2>
           </div>
           <button onclick="toggleDrawer()" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center text-slate-300 hover:text-white">
@@ -414,11 +417,11 @@
   </div>
 
   <!-- SCRIPTS MODULARES -->
-  <script src="js/config.js?v=11"></script>
-  <script src="js/github-storage.js?v=11"></script>
-  <script src="js/auth.js?v=11"></script>
-  <script src="js/workout.js?v=11"></script>
-  <script src="js/assessment.js?v=11"></script>
-  <script src="js/app.js?v=11"></script>
+  <script src="js/config.js?v=12"></script>
+  <script src="js/github-storage.js?v=12"></script>
+  <script src="js/auth.js?v=12"></script>
+  <script src="js/workout.js?v=12"></script>
+  <script src="js/assessment.js?v=12"></script>
+  <script src="js/app.js?v=12"></script>
 </body>
 </html>
