@@ -121,12 +121,12 @@ function renderProfilesList(users) {
   visibleUsers.forEach(u => {
     const isActive = u.username === selectedTargetUser;
     const div = document.createElement('div');
-    div.className = `flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-xs font-bold cursor-pointer transition ${
+    div.className = `flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-xs font-extrabold cursor-pointer transition ${
       isActive
-        ? 'bg-white/5 border-sky-400/50 text-white'
-        : 'bg-card border-white/10 text-slate-400 hover:border-white/20'
+        ? 'bg-gradient-to-r from-brandCyan/20 to-brandViolet/20 border-brandCyan/60 text-white'
+        : 'bg-card border-white/12 text-slate-300 hover:border-white/25'
     }`;
-    div.innerHTML = `<span>${u.username}</span><span class="text-[10px] uppercase tracking-wider opacity-70">${u.role}</span>`;
+    div.innerHTML = `<span>${u.username}</span><span class="text-[10px] uppercase tracking-wider opacity-85">${u.role}</span>`;
     div.onclick = () => selectUserProfile(u.username);
     container.appendChild(div);
   });
@@ -165,22 +165,42 @@ function switchTab(tabKey) {
   const activeBtn = document.querySelector(`.nav-pill[data-target="${tabKey}"]`);
   if (activeBtn) activeBtn.classList.add('active');
 
+  const scrollContainer = document.getElementById('app-scroll-container');
+  if (scrollContainer) scrollContainer.scrollTop = 0;
+
   const root = document.documentElement;
   const bottomBar = document.getElementById('bottom-save-bar');
   const kpiStrip = document.getElementById('workout-kpi-strip');
 
   if (tabKey === 'EVAL') {
     root.style.setProperty('--accent-active', 'var(--accent-eval)');
+    root.style.setProperty('--accent-pair', 'var(--accent-eval-pair)');
     root.style.setProperty('--accent-glow', 'var(--accent-eval-glow)');
+    root.style.setProperty('--accent-glow-strong', 'rgba(139, 92, 246, 0.55)');
     document.getElementById('view-workout').style.display = 'none';
     document.getElementById('view-assessment').classList.add('active');
     bottomBar.style.display = 'none';
     kpiStrip.style.display = 'none';
     AssessmentManager.renderChart();
   } else {
-    if (tabKey === 'A') { root.style.setProperty('--accent-active', 'var(--accent-a)'); root.style.setProperty('--accent-glow', 'var(--accent-a-glow)'); }
-    if (tabKey === 'B') { root.style.setProperty('--accent-active', 'var(--accent-b)'); root.style.setProperty('--accent-glow', 'var(--accent-b-glow)'); }
-    if (tabKey === 'C') { root.style.setProperty('--accent-active', 'var(--accent-c)'); root.style.setProperty('--accent-glow', 'var(--accent-c-glow)'); }
+    if (tabKey === 'A') {
+      root.style.setProperty('--accent-active', 'var(--accent-a)');
+      root.style.setProperty('--accent-pair', 'var(--accent-a-pair)');
+      root.style.setProperty('--accent-glow', 'var(--accent-a-glow)');
+      root.style.setProperty('--accent-glow-strong', 'rgba(0, 210, 255, 0.55)');
+    }
+    if (tabKey === 'B') {
+      root.style.setProperty('--accent-active', 'var(--accent-b)');
+      root.style.setProperty('--accent-pair', 'var(--accent-b-pair)');
+      root.style.setProperty('--accent-glow', 'var(--accent-b-glow)');
+      root.style.setProperty('--accent-glow-strong', 'rgba(224, 64, 251, 0.55)');
+    }
+    if (tabKey === 'C') {
+      root.style.setProperty('--accent-active', 'var(--accent-c)');
+      root.style.setProperty('--accent-pair', 'var(--accent-c-pair)');
+      root.style.setProperty('--accent-glow', 'var(--accent-c-glow)');
+      root.style.setProperty('--accent-glow-strong', 'rgba(132, 204, 22, 0.55)');
+    }
 
     document.getElementById('view-assessment').classList.remove('active');
     document.getElementById('view-workout').style.display = 'block';
@@ -362,7 +382,7 @@ function openSwapModal(tabKey, index) {
 
   options.forEach(opt => {
     const div = document.createElement('div');
-    div.className = 'p-3.5 rounded-xl bg-card border border-white/10 text-xs font-bold text-slate-200 hover:border-sky-400/50 cursor-pointer transition';
+    div.className = 'p-3.5 rounded-xl bg-card border border-white/15 text-xs font-extrabold text-white hover:border-brandCyan/60 cursor-pointer transition';
     div.innerText = opt;
     div.onclick = () => {
       WorkoutManager.workoutData[tabKey][index].name = opt;
