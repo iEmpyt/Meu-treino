@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T09:15:12.707Z",
+  "updatedAt": "2026-12-09T13:55:29.750Z",
   "encryptionStandard": "PBKDF2-SHA256 + AES-256-GCM + WebAuthn",
   "users": [
     {
@@ -14,9 +14,9 @@
         "vaultBlob": "0f8fcc5c6bc00ead5055e0cf6eed3935f7d1977f2b706c5ad3aadf00322e63c7214cb1d4b904eb612357c9a97f935c27dc4dcdd9d8ef67df34b4f5db412b007721765d3d2ad8bddd8ba7cb3bac2e195874bca040982fb5c5d3fb3026fd934e93bfc2d0b6c170dd8e329c1d0a4e477cc23fd4b543f78fda"
       },
       "biometricKey": {
-        "credentialId": "FZSyfyG-UAepdSwAXJvQ0Va2_JI",
+        "credentialId": "z6Uip12mP3lAPXLaUC89Q5XrLs0",
         "device": "iPhone",
-        "registeredAt": "2026-12-09T09:11:58.607Z"
+        "registeredAt": "2026-12-09T13:55:29.749Z"
       }
     },
     {
