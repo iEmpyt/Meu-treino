@@ -188,7 +188,7 @@
       "id": 2,
       "name": "Cadeira Extensora",
       "group": "pernas",
-      "weight": "50 kg",
+      "weight": "40 kg",
       "reps": "8-12",
       "done": [
         false,
@@ -273,6 +273,18 @@
       "name": "Agachamento inclinado",
       "group": "pernas",
       "weight": "100 Kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 1796815134264,
+      "name": "Elevação frontal",
+      "group": "pernas",
+      "weight": "6 Kg/lado",
       "reps": "8-12",
       "done": [
         false,
