@@ -1,5 +1,5 @@
 /**
- * Modulo de Prescricao, Execucao de Treinos, Cronometro e Calendario
+ * Modulo de Prescricao, Execucao de Treinos, Cronometro Real-Time e Calendario
  */
 
 const WorkoutManager = {
@@ -8,8 +8,9 @@ const WorkoutManager = {
   workoutHistory: {},
   calendarDate: new Date(),
   activeSwapTarget: null,
-  restSeconds: 0,
+  restEndTime: null,
   restInterval: null,
+  timerEventsBound: false,
 
   focusLabels: {
     A: 'Costas / Bíceps',
@@ -80,24 +81,37 @@ const WorkoutManager = {
   },
 
   async loadUserWorkout(username) {
+    const fallback = this.getDefaultTemplate();
     const tplRes = await GithubStorage.fetchFile(`templates/${username.toLowerCase()}_template.json`);
-    this.workoutData = tplRes && tplRes.content ? tplRes.content : this.getDefaultTemplate();
+
+    if (tplRes && tplRes.content && typeof tplRes.content === 'object') {
+      this.workoutData = {
+        A: Array.isArray(tplRes.content.A) ? tplRes.content.A : fallback.A,
+        B: Array.isArray(tplRes.content.B) ? tplRes.content.B : fallback.B,
+        C: Array.isArray(tplRes.content.C) ? tplRes.content.C : fallback.C
+      };
+    } else {
+      this.workoutData = fallback;
+    }
 
     const histRes = await GithubStorage.fetchFile(`history/${username.toLowerCase()}_history.json`);
-    this.workoutHistory = histRes && histRes.content ? histRes.content : {};
+    this.workoutHistory = histRes && histRes.content && typeof histRes.content === 'object' ? histRes.content : {};
 
     this.renderCurrentTab();
   },
 
   updateStats() {
-    const list = this.workoutData ? (this.workoutData[this.currentTab] || []) : [];
+    const list = this.workoutData && Array.isArray(this.workoutData[this.currentTab])
+      ? this.workoutData[this.currentTab]
+      : [];
     let totalSets = 0;
     let doneSets = 0;
     let totalVolume = 0;
 
     list.forEach(ex => {
-      const completedCount = ex.done.filter(Boolean).length;
-      totalSets += ex.done.length;
+      const doneArr = Array.isArray(ex.done) ? ex.done : [false, false, false];
+      const completedCount = doneArr.filter(Boolean).length;
+      totalSets += doneArr.length;
       doneSets += completedCount;
 
       const weightNum = parseFloat(ex.weight) || 0;
@@ -122,42 +136,117 @@ const WorkoutManager = {
     if (focusEl) focusEl.innerText = this.focusLabels[this.currentTab] || 'Geral';
   },
 
+  bindTimerEvents() {
+    if (this.timerEventsBound) return;
+    this.timerEventsBound = true;
+
+    const handleResume = () => {
+      if (document.visibilityState === 'visible') {
+        this.syncRestTimer();
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleResume);
+    window.addEventListener('focus', () => this.syncRestTimer());
+    window.addEventListener('pageshow', () => this.syncRestTimer());
+
+    const savedEnd = parseInt(localStorage.getItem('rest_end_time') || '0', 10);
+    if (savedEnd > Date.now()) {
+      this.restEndTime = savedEnd;
+      this.startTimerLoop();
+      this.syncRestTimer();
+    } else if (savedEnd > 0) {
+      localStorage.removeItem('rest_end_time');
+    }
+  },
+
+  startTimerLoop() {
+    if (this.restInterval) clearInterval(this.restInterval);
+    this.restInterval = setInterval(() => this.syncRestTimer(), 250);
+  },
+
   startRestTimer(seconds = 60) {
-    this.restSeconds = seconds;
+    this.bindTimerEvents();
+    this.restEndTime = Date.now() + seconds * 1000;
+    localStorage.setItem('rest_end_time', String(this.restEndTime));
+
+    this.syncRestTimer();
+    this.startTimerLoop();
+  },
+
+  syncRestTimer() {
+    if (!this.restEndTime) return;
+
     const pill = document.getElementById('rest-timer-pill');
+    const remainingMs = this.restEndTime - Date.now();
+
+    if (remainingMs <= 0) {
+      this.restEndTime = null;
+      localStorage.removeItem('rest_end_time');
+      if (this.restInterval) {
+        clearInterval(this.restInterval);
+        this.restInterval = null;
+      }
+      if (pill) {
+        pill.classList.add('hidden');
+        pill.classList.remove('flex');
+      }
+      this.playRestFinishedAlert();
+      if (typeof showToast === 'function') {
+        showToast('Descanso finalizado. Próxima série!');
+      }
+      return;
+    }
+
+    const remainingSeconds = Math.ceil(remainingMs / 1000);
     if (pill) {
       pill.classList.remove('hidden');
       pill.classList.add('flex');
     }
-    this.updateRestDisplay();
-
-    if (this.restInterval) clearInterval(this.restInterval);
-    this.restInterval = setInterval(() => {
-      this.restSeconds--;
-      if (this.restSeconds <= 0) {
-        clearInterval(this.restInterval);
-        if (pill) {
-          pill.classList.add('hidden');
-          pill.classList.remove('flex');
-        }
-        showToast('Descanso finalizado. Próxima série!');
-      } else {
-        this.updateRestDisplay();
-      }
-    }, 1000);
+    this.updateRestDisplay(remainingSeconds);
   },
 
   addRestTime(extra) {
-    this.restSeconds += extra;
-    this.updateRestDisplay();
+    if (!this.restEndTime || this.restEndTime <= Date.now()) {
+      this.startRestTimer(extra);
+      return;
+    }
+    this.restEndTime += extra * 1000;
+    localStorage.setItem('rest_end_time', String(this.restEndTime));
+    this.syncRestTimer();
   },
 
-  updateRestDisplay() {
+  updateRestDisplay(seconds) {
     const disp = document.getElementById('rest-timer-display');
     if (!disp) return;
-    const m = String(Math.floor(this.restSeconds / 60)).padStart(2, '0');
-    const s = String(this.restSeconds % 60).padStart(2, '0');
+    const safeSec = Math.max(0, seconds);
+    const m = String(Math.floor(safeSec / 60)).padStart(2, '0');
+    const s = String(safeSec % 60).padStart(2, '0');
     disp.innerText = `${m}:${s}`;
+  },
+
+  playRestFinishedAlert() {
+    try {
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+
+      [880, 1174.66].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.16);
+        gain.gain.setValueAtTime(0.08, now + i * 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.14);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.16);
+        osc.stop(now + i * 0.16 + 0.15);
+      });
+    } catch (e) {}
   },
 
   renderCurrentTab() {
@@ -165,11 +254,13 @@ const WorkoutManager = {
     if (!container || !this.workoutData) return;
     container.innerHTML = '';
 
+    const items = Array.isArray(this.workoutData[this.currentTab]) ? this.workoutData[this.currentTab] : [];
     const session = AuthManager.getSession();
     const isEditAllowed = session && (session.role === 'admin' || session.role === 'professor' || session.role === 'fisioterapeuta');
     const badgeClass = this.badgeColors[this.currentTab] || this.badgeColors.A;
 
-    this.workoutData[this.currentTab].forEach((item, index) => {
+    items.forEach((item, index) => {
+      if (!Array.isArray(item.done)) item.done = [false, false, false];
       const allDone = item.done.every(Boolean);
       const card = document.createElement('div');
       card.className = `luminous-card rounded-2xl p-4 transition-all ${
@@ -311,9 +402,11 @@ const WorkoutManager = {
   async saveBaseTemplate(username) {
     const cleanTemplate = JSON.parse(JSON.stringify(this.workoutData));
     ['A', 'B', 'C'].forEach(tab => {
-      cleanTemplate[tab].forEach(ex => {
-        ex.done = ex.done.map(() => false);
-      });
+      if (Array.isArray(cleanTemplate[tab])) {
+        cleanTemplate[tab].forEach(ex => {
+          ex.done = Array.isArray(ex.done) ? ex.done.map(() => false) : [false, false, false];
+        });
+      }
     });
     await GithubStorage.putFile(`templates/${username.toLowerCase()}_template.json`, cleanTemplate);
   },
@@ -323,8 +416,10 @@ const WorkoutManager = {
     let completed = [];
 
     ['A', 'B', 'C'].forEach(tabKey => {
+      if (!Array.isArray(this.workoutData[tabKey])) return;
       this.workoutData[tabKey].forEach(ex => {
-        const doneSets = ex.done.filter(Boolean).length;
+        const doneArr = Array.isArray(ex.done) ? ex.done : [false, false, false];
+        const doneSets = doneArr.filter(Boolean).length;
         if (doneSets > 0) {
           completed.push({
             tab: tabKey,
@@ -332,10 +427,10 @@ const WorkoutManager = {
             weight: ex.weight,
             reps: ex.reps,
             setsDone: doneSets,
-            totalSets: ex.done.length
+            totalSets: doneArr.length
           });
         }
-        ex.done = ex.done.map(() => false);
+        ex.done = doneArr.map(() => false);
       });
     });
 
@@ -429,3 +524,7 @@ const WorkoutManager = {
     details.innerHTML = html;
   }
 };
+
+document.addEventListener('DOMContentLoaded', () => {
+  WorkoutManager.bindTimerEvents();
+});
