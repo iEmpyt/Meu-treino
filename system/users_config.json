@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T13:55:29.750Z",
+  "updatedAt": "2026-12-09T17:40:34.122Z",
   "encryptionStandard": "PBKDF2-SHA256 + AES-256-GCM + WebAuthn",
   "users": [
     {
@@ -30,6 +30,19 @@
         "iv": "d198ffde1d12dacbc3757209",
         "verifier": "cc04128ca19528f769732f1affc2ef11df889521a792e6e2dcd322d75cfe2177",
         "vaultBlob": "72df6edf44b2b9d24c88d53bf46a65eac28eed529d58a45188847d2c955ab3eb29ec1e6d4d6974cb65b97824585291210c57c9f6852590ca6fe93d69618125e304489dfe0f7f70ab6c053ca9659fa285f95a6f6157ce22563993e7698718204994af4a8bcc7ec3ec90592e3b61322b6aa13088f333fa58"
+      }
+    },
+    {
+      "username": "rafael",
+      "role": "professor",
+      "specialty": "Personal trainer",
+      "createdBy": "Gabriel",
+      "vault": {
+        "cipher": "PBKDF2-AES-256-GCM",
+        "salt": "09bcea01d227bae8487301771355011f",
+        "iv": "e4393390ddfd207b9aff9c56",
+        "verifier": "9e5aa5c91668f09908c2df12d93f4a7f49caf6f2bc81052557deede5219728d5",
+        "vaultBlob": "66b8f621e7523a93a77273bcc803c240f868dedf69fbdf748dc7c8a846981a43f363cd08db5037e9402653ef35ba4b16398d0872196a3262baa456bfa8ab58c4e7052b3fe0cd88b5d2aa6861f903ffdb37bd4d3fe8f69d61e82fa482cd54aeffec542ce5297085282b7b848151b967e00004180f9050"
       }
     }
   ]
