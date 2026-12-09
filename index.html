@@ -2,15 +2,22 @@
 <html lang="pt-BR" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Ficha de Treino & Avaliação Física</title>
 
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Meu Treino">
-  <meta name="theme-color" content="#05070A">
+  <meta name="theme-color" content="#070B14">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='120' fill='%2305070A'/%3E%3Cpath d='M120 180h40v152h-40zM352 180h40v152h-40zM160 210h30v92h-30zM322 210h30v92h-30zM190 240h132v32H190z' fill='%2338BDF8'/%3E%3C/svg%3E">
+  <!-- ÍCONE OFICIAL PARA TELA DE INÍCIO DO IPHONE (IOS) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=3">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=3">
+
+  <!-- FAVICON E MANIFEST PWA -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=3">
+  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="./manifest.json?v=3">
 
   <!-- Tailwind CSS Play CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -20,14 +27,14 @@
       theme: {
         extend: {
           colors: {
-            oled: '#05070A',
-            surface: '#0D1117',
-            card: '#161B22',
-            element: '#21262D',
-            accentA: '#38BDF8',
-            accentB: '#FB923C',
-            accentC: '#34D399',
-            accentEval: '#A855F7'
+            canvas: '#070B14',
+            surface: '#0D1322',
+            card: '#131C31',
+            element: '#1B2640',
+            brandCyan: '#00D2FF',
+            brandMagenta: '#E040FB',
+            brandLime: '#84CC16',
+            brandViolet: '#8B5CF6'
           }
         }
       }
@@ -40,53 +47,57 @@
 
   <link rel="stylesheet" href="css/custom.css">
 </head>
-<body class="bg-oled text-slate-100 min-h-screen pb-28 antialiased selection:bg-sky-500/30">
+<body class="bg-canvas text-slate-50 flex flex-col overflow-hidden antialiased selection:bg-cyan-400/30">
 
-  <!-- LUZ AMBIENTE REATIVA -->
+  <!-- ILUMINAÇÃO AMBIENTE DUPLA REATIVA -->
   <div id="ambient-glow" class="ambient-light"></div>
+  <div id="ambient-glow-secondary" class="ambient-light-secondary"></div>
 
   <!-- TOAST DE NOTIFICAÇÃO -->
-  <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] hidden items-center gap-2.5 px-4 py-2.5 rounded-xl bg-surface/95 border border-white/15 shadow-2xl backdrop-blur-xl text-xs font-bold text-slate-100 transition-all">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+  <div id="toast-banner" class="toast-safe fixed left-1/2 -translate-x-1/2 z-[120] hidden items-center gap-2 px-4 py-2.5 rounded-2xl bg-surface/95 border border-white/20 shadow-2xl backdrop-blur-xl text-xs font-extrabold text-white whitespace-nowrap">
+    <i data-lucide="sparkles" class="w-4 h-4 text-brandCyan shrink-0"></i>
     <span id="toast-message">Operação concluída</span>
   </div>
 
-  <!-- CABEÇALHO FIXO -->
-  <header class="sticky top-0 z-40 bg-oled/85 backdrop-blur-xl border-b border-white/10 px-4 pt-3 pb-3">
+  <!-- CABEÇALHO ESTÁTICO (RESPEITA DYNAMIC ISLAND) -->
+  <header class="header-safe shrink-0 z-40 bg-canvas/85 backdrop-blur-xl border-b border-white/15 px-4 pb-3 relative">
+    <!-- BARRA DE ASSINATURA CROMÁTICA DA LOGO -->
+    <div class="brand-spectrum-bar"></div>
+
     <div class="max-w-4xl mx-auto">
-      <div class="flex items-center justify-between gap-3 mb-3">
-        <div class="flex items-center gap-3">
-          <button onclick="toggleDrawer()" title="Menu do Sistema" class="w-10 h-10 rounded-xl bg-card/90 border border-white/10 flex items-center justify-center text-slate-200 hover:border-white/25 active:scale-95 transition">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button onclick="toggleDrawer()" title="Menu do Sistema" class="w-10 h-10 shrink-0 rounded-xl bg-card border border-white/15 flex items-center justify-center text-white shadow-lg active:scale-95 transition">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
-          <div>
+          <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <h1 id="header-user-title" class="text-base font-extrabold tracking-tight text-white">Gabriel</h1>
-              <span id="header-role-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-element border border-white/15 text-sky-400">ALUNO</span>
+              <h1 id="header-user-title" class="text-base font-extrabold tracking-tight text-white truncate">Gabriel</h1>
+              <span id="header-role-badge" class="shrink-0 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-gradient-to-r from-brandViolet/30 to-brandCyan/30 border border-brandCyan/40 text-cyan-200">ALUNO</span>
             </div>
-            <p id="github-status" class="text-[11px] text-slate-400 font-medium">Iniciando sistema...</p>
+            <p id="github-status" class="text-[11px] text-slate-300 font-semibold truncate">Iniciando sistema...</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 shrink-0">
           <!-- PÍLULA DO CRONÔMETRO DE DESCANSO -->
-          <button id="rest-timer-pill" onclick="WorkoutManager.addRestTime(15)" title="Adicionar +15s ao descanso" class="hidden items-center gap-1.5 px-3 h-10 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-300 text-xs font-extrabold tracking-wide active:scale-95 transition">
-            <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+          <button id="rest-timer-pill" onclick="WorkoutManager.addRestTime(15)" title="Adicionar +15s ao descanso" class="hidden items-center gap-1.5 px-3 h-10 rounded-xl bg-gradient-to-r from-cyan-500/25 to-violet-500/25 border border-cyan-400/60 text-cyan-200 text-xs font-black tracking-wide shadow-lg shadow-cyan-500/20 active:scale-95 transition">
+            <i data-lucide="timer" class="w-3.5 h-3.5 text-brandCyan"></i>
             <span id="rest-timer-display">01:00</span>
           </button>
 
-          <button onclick="openCalendarModal()" title="Histórico de Treinos" class="w-10 h-10 rounded-xl bg-card/90 border border-white/10 flex items-center justify-center text-slate-200 hover:border-white/25 active:scale-95 transition">
+          <button onclick="openCalendarModal()" title="Histórico de Treinos" class="w-10 h-10 rounded-xl bg-card border border-white/15 flex items-center justify-center text-slate-100 shadow-lg active:scale-95 transition">
             <i data-lucide="calendar" class="w-4 h-4"></i>
           </button>
 
-          <button id="btn-add-ex" onclick="openAddModal()" title="Adicionar Exercício" style="display: none;" class="w-10 h-10 rounded-xl bg-card/90 border border-white/10 flex items-center justify-center text-slate-200 hover:border-white/25 active:scale-95 transition">
+          <button id="btn-add-ex" onclick="openAddModal()" title="Adicionar Exercício" style="display: none;" class="w-10 h-10 rounded-xl bg-card border border-white/15 flex items-center justify-center text-slate-100 shadow-lg active:scale-95 transition">
             <i data-lucide="plus" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
 
       <!-- DOCK DE NAVEGAÇÃO -->
-      <nav class="grid grid-cols-4 gap-1.5 p-1 rounded-2xl bg-surface/90 border border-white/10">
+      <nav class="grid grid-cols-4 gap-1.5 p-1 rounded-2xl bg-surface/95 border border-white/15 shadow-inner">
         <button class="nav-pill active" data-target="A" onclick="switchTab('A')">TREINO A</button>
         <button class="nav-pill" data-target="B" onclick="switchTab('B')">TREINO B</button>
         <button class="nav-pill" data-target="C" onclick="switchTab('C')">TREINO C</button>
@@ -95,54 +106,57 @@
     </div>
   </header>
 
-  <!-- ÁREA PRINCIPAL -->
-  <main class="max-w-4xl mx-auto px-4 pt-4 relative z-10">
+  <!-- ÁREA ROLÁVEL INTERNA (ÚNICA REGIÃO COM SCROLL) -->
+  <main id="app-scroll-container" class="flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain px-4 pt-3.5 pb-6 relative z-10">
+    <div class="max-w-4xl mx-auto">
 
-    <!-- PAINEL DE MÉTRICAS DO TREINO ATIVO -->
-    <div id="workout-kpi-strip" class="grid grid-cols-3 gap-2.5 mb-4">
-      <div class="bg-card/80 backdrop-blur-md border border-white/10 rounded-2xl p-3 flex items-center gap-3">
-        <div class="relative w-11 h-11 shrink-0">
-          <svg class="w-11 h-11 -rotate-90" viewBox="0 0 44 44">
-            <circle cx="22" cy="22" r="18" fill="transparent" stroke="#21262D" stroke-width="4"></circle>
-            <circle id="progress-circle" cx="22" cy="22" r="18" fill="transparent" stroke="var(--accent-active)" stroke-width="4" stroke-dasharray="113.1" stroke-dashoffset="113.1" stroke-linecap="round" class="transition-all duration-300"></circle>
-          </svg>
-          <span id="progress-text" class="absolute inset-0 flex items-center justify-center text-[10px] font-extrabold text-white">0%</span>
+      <!-- PAINEL DE MÉTRICAS ILUMINADO -->
+      <div id="workout-kpi-strip" class="grid grid-cols-2 gap-2.5 mb-4">
+        <div class="luminous-card rounded-2xl p-3 flex items-center gap-3">
+          <div class="relative w-12 h-12 shrink-0">
+            <svg class="w-12 h-12 -rotate-90" viewBox="0 0 44 44">
+              <circle cx="22" cy="22" r="18" fill="transparent" stroke="rgba(255,255,255,0.12)" stroke-width="4.5"></circle>
+              <circle id="progress-circle" cx="22" cy="22" r="18" fill="transparent" stroke="var(--accent-active)" stroke-width="4.5" stroke-dasharray="113.1" stroke-dashoffset="113.1" stroke-linecap="round" class="transition-all duration-300" style="filter: drop-shadow(0 0 6px var(--accent-glow-strong));"></circle>
+            </svg>
+            <span id="progress-text" class="absolute inset-0 flex items-center justify-center text-[11px] font-black text-white">0%</span>
+          </div>
+          <div class="min-w-0">
+            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-300">Progresso</span>
+            <span id="stat-sets" class="text-xs font-black text-white block truncate mt-0.5">0/0 séries</span>
+          </div>
         </div>
-        <div>
-          <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Progresso</span>
-          <span id="stat-sets" class="text-xs font-extrabold text-white">0/0 séries</span>
+
+        <div class="luminous-card rounded-2xl p-3 flex flex-col justify-center min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-300">Volume</span>
+            <span id="stat-volume" class="text-xs font-black text-white">0 kg</span>
+          </div>
+          <div class="mt-1.5 pt-1.5 border-t border-white/15 flex items-center justify-between gap-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-300">Foco</span>
+            <span id="stat-focus" class="text-[11px] font-extrabold accent-text-active truncate">Costas / Bíceps</span>
+          </div>
         </div>
       </div>
 
-      <div class="bg-card/80 backdrop-blur-md border border-white/10 rounded-2xl p-3 flex flex-col justify-center">
-        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Volume Sessão</span>
-        <span id="stat-volume" class="text-sm font-extrabold text-white mt-0.5">0 kg</span>
+      <!-- VIEWS DE TREINO -->
+      <div id="view-workout">
+        <section id="tab-A" class="tab-view active"><div id="list-A" class="responsive-cards-grid"></div></section>
+        <section id="tab-B" class="tab-view"><div id="list-B" class="responsive-cards-grid"></div></section>
+        <section id="tab-C" class="tab-view"><div id="list-C" class="responsive-cards-grid"></div></section>
       </div>
 
-      <div class="bg-card/80 backdrop-blur-md border border-white/10 rounded-2xl p-3 flex flex-col justify-center">
-        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Foco Muscular</span>
-        <span id="stat-focus" class="text-xs font-extrabold text-white mt-0.5 truncate">Costas / Bíceps</span>
+      <!-- VIEW DE AVALIAÇÃO FÍSICA -->
+      <div id="view-assessment" class="tab-view">
+        <div id="assessment-content" class="space-y-4"></div>
       </div>
-    </div>
-
-    <!-- VIEWS DE TREINO -->
-    <div id="view-workout">
-      <section id="tab-A" class="tab-view active"><div id="list-A" class="responsive-cards-grid"></div></section>
-      <section id="tab-B" class="tab-view"><div id="list-B" class="responsive-cards-grid"></div></section>
-      <section id="tab-C" class="tab-view"><div id="list-C" class="responsive-cards-grid"></div></section>
-    </div>
-
-    <!-- VIEW DE AVALIAÇÃO FÍSICA -->
-    <div id="view-assessment" class="tab-view">
-      <div id="assessment-content" class="space-y-4"></div>
     </div>
   </main>
 
-  <!-- BARRA FLUTUANTE INFERIOR -->
-  <div id="bottom-save-bar" class="fixed bottom-0 inset-x-0 z-30 bg-oled/90 backdrop-blur-xl border-t border-white/10 px-4 py-3.5">
+  <!-- RODAPÉ ESTÁTICO (RESPEITA HOME BAR DO IPHONE) -->
+  <div id="bottom-save-bar" class="footer-safe shrink-0 z-30 bg-canvas/90 backdrop-blur-xl border-t border-white/15 px-4 pt-3">
     <div class="max-w-4xl mx-auto">
-      <button onclick="saveDailyWorkout()" class="btn-primary-action w-full py-3.5 px-5 rounded-2xl font-extrabold text-sm tracking-wide flex items-center justify-center gap-2.5 active:scale-[0.99] transition">
-        <i data-lucide="save" class="w-4 h-4"></i>
+      <button onclick="saveDailyWorkout()" class="btn-primary-action w-full py-3.5 px-5 rounded-2xl font-black text-sm tracking-wide flex items-center justify-center gap-2.5 active:scale-[0.98] transition">
+        <i data-lucide="check-circle" class="w-4 h-4 stroke-[2.5]"></i>
         <span>REGISTRAR TREINO DO DIA</span>
       </button>
     </div>
@@ -152,83 +166,83 @@
   <div id="drawer-overlay" class="drawer-overlay" onclick="toggleDrawer()">
     <div class="drawer-panel" onclick="event.stopPropagation()">
       <div>
-        <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
-          <div class="flex items-center gap-2">
-            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-sky-400"></i>
-            <h2 class="text-sm font-extrabold tracking-tight text-white">Painel do Sistema</h2>
+        <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/15">
+          <div class="flex items-center gap-2.5">
+            <img src="./assets/apple-touch-icon.png?v=3" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/20">
+            <h2 class="text-sm font-black tracking-tight text-white">Painel do Sistema</h2>
           </div>
-          <button onclick="toggleDrawer()" class="w-8 h-8 rounded-lg bg-card border border-white/10 flex items-center justify-center text-slate-400 hover:text-white">
+          <button onclick="toggleDrawer()" class="w-8 h-8 rounded-lg bg-card border border-white/15 flex items-center justify-center text-slate-300 hover:text-white">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
 
-        <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 mb-2">Perfis Cadastrados</div>
+        <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Perfis Cadastrados</div>
         <div id="profiles-container" class="space-y-2"></div>
 
         <!-- GESTÃO MASTER (ADMIN) -->
-        <div id="admin-actions-section" style="display: none;" class="mt-5 pt-4 border-t border-white/10">
-          <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 mb-2.5">Gestão Master (Admin)</div>
+        <div id="admin-actions-section" style="display: none;" class="mt-5 pt-4 border-t border-white/15">
+          <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2.5">Gestão Master (Admin)</div>
           <div class="space-y-2">
             <button onclick="openRegisterUserModal('prof')" class="drawer-btn">
-              <i data-lucide="user-plus" class="w-4 h-4 text-sky-400"></i>
-              <span>Cadastrar Profissional (Personal / Fisio)</span>
+              <i data-lucide="user-plus" class="w-4 h-4 text-brandCyan shrink-0"></i>
+              <span>Cadastrar Profissional</span>
             </button>
             <button onclick="openRegisterUserModal('aluno')" class="drawer-btn">
-              <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
+              <i data-lucide="users" class="w-4 h-4 text-brandLime shrink-0"></i>
               <span>Cadastrar Novo Aluno</span>
             </button>
             <button onclick="saveBaseTemplate()" class="drawer-btn">
-              <i data-lucide="bookmark-check" class="w-4 h-4 text-amber-400"></i>
+              <i data-lucide="bookmark-check" class="w-4 h-4 text-brandMagenta shrink-0"></i>
               <span>Salvar Ficha Base do Perfil</span>
             </button>
             <button onclick="openNewAssessmentModal()" class="drawer-btn">
-              <i data-lucide="activity" class="w-4 h-4 text-purple-400"></i>
+              <i data-lucide="activity" class="w-4 h-4 text-brandViolet shrink-0"></i>
               <span>Nova Avaliação Física</span>
             </button>
-            <button onclick="lockSession()" class="drawer-btn border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20">
-              <i data-lucide="lock" class="w-4 h-4"></i>
+            <button onclick="lockSession()" class="drawer-btn border-rose-500/40 bg-rose-500/15 text-rose-300">
+              <i data-lucide="lock" class="w-4 h-4 shrink-0"></i>
               <span>Bloquear Sessão (Modo Aluno)</span>
             </button>
           </div>
         </div>
 
         <!-- GESTÃO DO PROFESSOR / FISIOTERAPEUTA -->
-        <div id="prof-actions-section" style="display: none;" class="mt-5 pt-4 border-t border-white/10">
-          <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 mb-2.5">Gestão de Alunos</div>
+        <div id="prof-actions-section" style="display: none;" class="mt-5 pt-4 border-t border-white/15">
+          <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2.5">Gestão de Alunos</div>
           <div class="space-y-2">
             <button onclick="openRegisterUserModal('aluno')" class="drawer-btn">
-              <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
+              <i data-lucide="users" class="w-4 h-4 text-brandLime shrink-0"></i>
               <span>Cadastrar Novo Aluno</span>
             </button>
             <button onclick="saveBaseTemplate()" class="drawer-btn">
-              <i data-lucide="bookmark-check" class="w-4 h-4 text-amber-400"></i>
+              <i data-lucide="bookmark-check" class="w-4 h-4 text-brandMagenta shrink-0"></i>
               <span>Salvar Ficha Base do Aluno</span>
             </button>
             <button onclick="openNewAssessmentModal()" class="drawer-btn">
-              <i data-lucide="activity" class="w-4 h-4 text-purple-400"></i>
+              <i data-lucide="activity" class="w-4 h-4 text-brandViolet shrink-0"></i>
               <span>Nova Avaliação Física</span>
             </button>
-            <button onclick="lockSession()" class="drawer-btn border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20">
-              <i data-lucide="lock" class="w-4 h-4"></i>
+            <button onclick="lockSession()" class="drawer-btn border-rose-500/40 bg-rose-500/15 text-rose-300">
+              <i data-lucide="lock" class="w-4 h-4 shrink-0"></i>
               <span>Bloquear Sessão (Modo Aluno)</span>
             </button>
           </div>
         </div>
 
         <!-- LOGIN DE ACESSO RESTRITO -->
-        <div id="login-section" class="mt-5 pt-4 border-t border-white/10">
-          <div class="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 mb-2.5">Acesso Restrito (Admin / Profissional)</div>
+        <div id="login-section" class="mt-5 pt-4 border-t border-white/15">
+          <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2.5">Acesso Restrito (Admin / Profissional)</div>
           <input type="text" id="login-username" class="field-input mb-2" placeholder="Usuário">
           <input type="password" id="login-password" class="field-input mb-2.5" placeholder="Senha">
-          <button onclick="performLogin()" class="drawer-btn justify-center bg-element border-white/20 text-white">
-            <i data-lucide="unlock" class="w-4 h-4"></i>
+          <button onclick="performLogin()" class="drawer-btn justify-center bg-gradient-to-r from-brandViolet/30 to-brandCyan/30 border-brandCyan/40 text-white">
+            <i data-lucide="unlock" class="w-4 h-4 text-brandCyan"></i>
             <span>Desbloquear Painel</span>
           </button>
         </div>
       </div>
 
-      <div class="text-[11px] text-slate-600 text-center pt-4 border-t border-white/5">
-        System Build v15.0 • Tailwind + Chart.js
+      <div class="text-[11px] text-slate-400 font-semibold text-center pt-4 border-t border-white/10">
+        System Build v16.0 • Luminous Brand UI
       </div>
     </div>
   </div>
@@ -236,8 +250,8 @@
   <!-- MODAL: PRIMEIRO ACESSO ADMIN -->
   <div id="admin-setup-modal" class="modal-overlay">
     <div class="modal-sheet">
-      <h3 class="text-base font-extrabold text-white mb-1.5">Primeiro Acesso - Definir Admin</h3>
-      <p class="text-xs text-slate-400 mb-4 leading-relaxed">Crie o usuário e a senha Master para gerenciar profissionais, alunos, treinos e avaliações físicas.</p>
+      <h3 class="text-base font-black text-white mb-1.5">Primeiro Acesso - Definir Admin</h3>
+      <p class="text-xs text-slate-300 mb-4 leading-relaxed">Crie o usuário e a senha Master para gerenciar profissionais, alunos, treinos e avaliações físicas.</p>
       <input type="text" id="setup-admin-user" class="field-input mb-2.5" placeholder="Nome do Admin (ex: Gabriel)" value="Gabriel">
       <input type="password" id="setup-admin-pass" class="field-input mb-2.5" placeholder="Nova Senha Master">
       <input type="password" id="setup-admin-pass-confirm" class="field-input mb-3" placeholder="Confirme a Senha Master">
@@ -248,12 +262,12 @@
   <!-- MODAL: CADASTRAR USUÁRIO -->
   <div id="register-user-modal" class="modal-overlay" onclick="closeRegisterUserModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 id="register-modal-title" class="text-base font-extrabold text-white mb-3">Cadastrar Usuário</h3>
+      <h3 id="register-modal-title" class="text-base font-black text-white mb-3">Cadastrar Usuário</h3>
       <input type="text" id="reg-username" class="field-input mb-2.5" placeholder="Nome de Usuário">
       <input type="password" id="reg-password" class="field-input mb-2.5" placeholder="Senha de Acesso">
 
       <div id="reg-role-container" class="mb-2.5">
-        <label class="block text-xs font-bold text-slate-400 mb-1">Nível de Acesso:</label>
+        <label class="block text-xs font-bold text-slate-300 mb-1">Nível de Acesso:</label>
         <select id="reg-role" onchange="onRoleSelectChange()" class="field-input">
           <option value="aluno">Aluno</option>
           <option value="professor">Professor / Personal Trainer</option>
@@ -273,9 +287,9 @@
   <!-- MODAL: NOVA AVALIAÇÃO FÍSICA -->
   <div id="assessment-modal" class="modal-overlay" onclick="closeAssessmentModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 class="text-base font-extrabold text-white mb-3">Nova Avaliação Física</h3>
+      <h3 class="text-base font-black text-white mb-3">Nova Avaliação Física</h3>
 
-      <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Dados Antropométricos</div>
+      <div class="text-[10px] font-black uppercase tracking-wider text-brandViolet mb-2">Dados Antropométricos</div>
       <div class="grid grid-cols-2 gap-2 mb-3">
         <input type="number" id="eval-peso" class="field-input" placeholder="Peso (kg)" step="0.1">
         <input type="number" id="eval-altura" class="field-input" placeholder="Altura (cm)">
@@ -286,14 +300,14 @@
         </select>
       </div>
 
-      <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Dobras Cutâneas (mm) - Pollock 3</div>
+      <div class="text-[10px] font-black uppercase tracking-wider text-brandCyan mb-2">Dobras Cutâneas (mm) - Pollock 3</div>
       <div class="grid grid-cols-3 gap-2 mb-3">
         <input type="number" id="eval-d1" class="field-input" placeholder="Peit / Tríc" step="0.1">
         <input type="number" id="eval-d2" class="field-input" placeholder="Abd / Supra" step="0.1">
         <input type="number" id="eval-d3" class="field-input" placeholder="Coxa" step="0.1">
       </div>
 
-      <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">Perímetros (cm)</div>
+      <div class="text-[10px] font-black uppercase tracking-wider text-brandLime mb-2">Perímetros (cm)</div>
       <div class="grid grid-cols-2 gap-2 mb-4">
         <input type="number" id="eval-torax" class="field-input" placeholder="Tórax (cm)" step="0.1">
         <input type="number" id="eval-cintura" class="field-input" placeholder="Cintura (cm)" step="0.1">
@@ -309,7 +323,7 @@
   <!-- MODAL: ADICIONAR EXERCÍCIO -->
   <div id="add-modal" class="modal-overlay" onclick="closeAddModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 id="add-modal-title" class="text-base font-extrabold text-white mb-3">Adicionar Exercício</h3>
+      <h3 id="add-modal-title" class="text-base font-black text-white mb-3">Adicionar Exercício</h3>
       <input type="text" id="new-ex-name" class="field-input mb-2.5" placeholder="Nome do Exercício">
       <input type="text" id="new-ex-weight" class="field-input mb-2.5" placeholder="Carga Inicial (ex: 40 kg)">
       <input type="text" id="new-ex-reps" class="field-input mb-3" placeholder="Meta de Repetições (ex: 8-12)" value="8-12">
@@ -321,7 +335,7 @@
   <!-- MODAL: SUBSTITUIR EXERCÍCIO -->
   <div id="swap-modal" class="modal-overlay" onclick="closeSwapModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 id="swap-title" class="text-base font-extrabold text-white mb-3">Substituir Exercício</h3>
+      <h3 id="swap-title" class="text-base font-black text-white mb-3">Substituir Exercício</h3>
       <div id="swap-options-list" class="space-y-2 mb-3"></div>
       <button onclick="closeSwapModal()" class="modal-btn-ghost">Cancelar</button>
     </div>
@@ -330,7 +344,7 @@
   <!-- MODAL: CALENDÁRIO DE HISTÓRICO -->
   <div id="calendar-modal" class="modal-overlay" onclick="closeCalendarModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 class="text-base font-extrabold text-white mb-3">Histórico de Treinos</h3>
+      <h3 class="text-base font-black text-white mb-3">Histórico de Treinos</h3>
       <div id="calendar-container"></div>
       <div id="day-details" class="mt-4"></div>
       <button onclick="closeCalendarModal()" class="modal-btn-primary mt-4">Fechar</button>
