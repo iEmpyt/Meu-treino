@@ -8,16 +8,29 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Meu Treino">
-  <meta name="theme-color" content="#0B0B0D">
+  <meta id="meta-theme-color" name="theme-color" content="#0B0B0D">
 
   <!-- ÍCONE OFICIAL PARA TELA DE INÍCIO DO IPHONE (IOS) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=12">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=12">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=14">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=14">
 
   <!-- FAVICON E MANIFEST PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=12">
-  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=12">
-  <link rel="manifest" href="./manifest.json?v=12">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=14">
+  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=14">
+  <link rel="manifest" href="./manifest.json?v=14">
+
+  <!-- APLICAR TEMA ANTES DA RENDERIZAÇÃO PARA EVITAR PISCAR -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('app_theme_mode') || 'system';
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = savedTheme === 'dark' || (savedTheme === 'system' && prefersDark);
+      document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.classList.toggle('light', !isDark);
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0B0B0D' : '#F3F4F8');
+    })();
+  </script>
 
   <!-- Tailwind CSS Play CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -45,71 +58,84 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="stylesheet" href="css/custom.css?v=12">
+  <link rel="stylesheet" href="css/custom.css?v=14">
 </head>
-<body class="bg-canvas text-slate-50 flex flex-col overflow-hidden antialiased selection:bg-cyan-400/30">
+<body class="app-body flex flex-col overflow-hidden antialiased selection:bg-cyan-400/30">
 
-  <!-- PONTOS DE ILUMINAÇÃO SUTIL NA ÁREA DOS CARDS PARA REFRAÇÃO DO LIQUID GLASS -->
+  <!-- PONTOS DE ILUMINAÇÃO SUTIL PARA REFRAÇÃO SUAVE DO LIQUID GLASS -->
   <div id="ambient-glow" class="ambient-light"></div>
   <div id="ambient-glow-secondary" class="ambient-light-secondary"></div>
   <div class="ambient-light-center"></div>
 
   <!-- TOAST DE NOTIFICAÇÃO LIQUID GLASS -->
-  <div id="toast-banner" class="toast-safe glass-toast fixed left-1/2 -translate-x-1/2 z-[120] hidden items-center gap-2 px-4 py-2 rounded-full text-xs font-extrabold text-white max-w-[90vw]">
+  <div id="toast-banner" class="toast-safe glass-toast fixed left-1/2 -translate-x-1/2 z-[120] hidden items-center gap-2 px-4 py-2.5 rounded-full text-xs font-extrabold max-w-[90vw]">
     <i data-lucide="sparkles" class="w-4 h-4 text-brandCyan shrink-0"></i>
     <span id="toast-message" class="truncate">Operação concluída</span>
   </div>
 
-  <!-- CABEÇALHO LIQUID GLASS NÍTIDO E DE ALTO CONTRASTE -->
+  <!-- ALERTA CENTRALIZADO NO IPHONE QUANDO O DESCANSO ZERAR -->
+  <div id="rest-complete-modal" class="rest-alert-overlay" onclick="RestAlertController.close()">
+    <div class="rest-alert-card" onclick="event.stopPropagation()">
+      <div class="rest-alert-icon-ring mx-auto mb-3.5">
+        <i data-lucide="bell-ring" class="w-8 h-8 text-white stroke-[2.25]"></i>
+      </div>
+      <span class="rest-alert-pill inline-block text-[10px] font-black uppercase tracking-[0.18em] px-2.5 py-1 rounded-full mb-2">
+        Cronômetro Zerado
+      </span>
+      <h2 class="text-xl font-black tracking-tight app-text-primary leading-snug">
+        Descanso Finalizado!
+      </h2>
+      <p class="text-xs font-semibold app-text-secondary mt-1.5 mb-5 leading-relaxed">
+        Tempo concluído. Prepare a postura e execute a próxima série.
+      </p>
+      <button type="button" onclick="RestAlertController.close()" class="modal-btn-primary py-3.5 text-sm tracking-wide flex items-center justify-center gap-2 active:scale-[0.98] transition">
+        <i data-lucide="dumbbell" class="w-4 h-4 stroke-[2.5]"></i>
+        <span>VOLTAR PARA A SÉRIE</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CABEÇALHO LIMPO COM LOGO CENTRALIZADA E TREINO LOGO ABAIXO -->
   <header class="header-safe shrink-0 z-40 px-4 pb-3 relative">
     <div class="brand-spectrum-bar"></div>
 
     <div class="max-w-4xl mx-auto">
-      <div class="flex items-center justify-between gap-2.5 mb-3">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <button onclick="toggleDrawer()" title="Menu do Sistema" class="glass-icon-btn w-10 h-10 shrink-0 rounded-xl flex items-center justify-center text-white active:scale-95">
-            <i data-lucide="menu" class="w-4.5 h-4.5 stroke-[2.25]"></i>
+      <!-- LINHA SUPERIOR: MENU | LOGO CENTRALIZADA | CALENDÁRIO + ADICIONAR -->
+      <div class="grid grid-cols-3 items-center mb-3">
+        <div class="flex items-center justify-start">
+          <button onclick="toggleDrawer()" title="Menu do Sistema" class="glass-icon-btn w-11 h-11 rounded-2xl flex items-center justify-center app-text-primary active:scale-95">
+            <i data-lucide="menu" class="w-5 h-5 stroke-[2.25]"></i>
           </button>
+        </div>
 
-          <!-- LOGO DO APP NO CABEÇALHO -->
-          <div class="glass-icon-btn w-10 h-10 shrink-0 rounded-xl overflow-hidden flex items-center justify-center">
-            <img src="./assets/apple-touch-icon.png?v=12" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="flex items-center justify-center">
+          <div class="glass-icon-btn w-12 h-12 rounded-2xl overflow-hidden flex items-center justify-center">
+            <img src="./assets/apple-touch-icon.png?v=14" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div style="display: none;" class="w-full h-full items-center justify-center text-brandCyan">
-              <i data-lucide="activity" class="w-4.5 h-4.5"></i>
-            </div>
-          </div>
-
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <h1 id="header-user-title" class="text-base font-black tracking-tight text-white truncate leading-tight">Gabriel</h1>
-              <span id="header-role-badge" class="shrink-0 text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-cyan-400/15 border border-cyan-400/45 text-cyan-300">ALUNO</span>
-            </div>
-            <div class="flex items-center gap-1.5 mt-0.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
-              <p id="github-status" class="text-[11px] text-zinc-300 font-semibold truncate leading-tight">Iniciando sistema...</p>
+              <i data-lucide="activity" class="w-5 h-5"></i>
             </div>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center justify-end gap-2">
           <!-- PÍLULA DO CRONÔMETRO DE DESCANSO -->
-          <button id="rest-timer-pill" onclick="WorkoutManager.addRestTime(15)" title="Adicionar +15s ao descanso" class="glass-icon-btn hidden items-center gap-1 px-2.5 h-10 rounded-full border-cyan-400/50 text-cyan-200 text-xs font-black tracking-wide active:scale-95">
+          <button id="rest-timer-pill" onclick="WorkoutManager.addRestTime(15)" title="Adicionar +15s ao descanso" class="glass-icon-btn hidden items-center gap-1 px-2.5 h-11 rounded-full border-cyan-400/50 text-xs font-black tracking-wide active:scale-95">
             <i data-lucide="timer" class="w-3.5 h-3.5 text-brandCyan"></i>
             <span id="rest-timer-display">01:00</span>
           </button>
 
-          <button onclick="openCalendarModal()" title="Histórico de Treinos" class="glass-icon-btn w-10 h-10 rounded-xl flex items-center justify-center text-white active:scale-95">
-            <i data-lucide="calendar" class="w-4.5 h-4.5 stroke-[2.25]"></i>
+          <button onclick="openCalendarModal()" title="Histórico de Treinos" class="glass-icon-btn w-11 h-11 rounded-2xl flex items-center justify-center app-text-primary active:scale-95">
+            <i data-lucide="calendar" class="w-5 h-5 stroke-[2.25]"></i>
           </button>
 
-          <button id="btn-add-ex" onclick="openAddModal()" title="Adicionar Exercício" style="display: none;" class="glass-icon-btn w-10 h-10 rounded-xl flex items-center justify-center text-white active:scale-95">
-            <i data-lucide="plus" class="w-4.5 h-4.5 stroke-[2.25]"></i>
+          <button id="btn-add-ex" onclick="openAddModal()" title="Adicionar Exercício" style="display: none;" class="glass-icon-btn w-11 h-11 rounded-2xl flex items-center justify-center app-text-primary active:scale-95">
+            <i data-lucide="plus" class="w-5 h-5 stroke-[2.25]"></i>
           </button>
         </div>
       </div>
 
-      <!-- DOCK DE NAVEGAÇÃO LIQUID GLASS -->
-      <nav class="glass-dock grid grid-cols-4 gap-1 p-1 rounded-xl">
+      <!-- DOCK DE NAVEGAÇÃO EM LIQUID GLASS SUAVE -->
+      <nav class="glass-dock grid grid-cols-4 gap-1 p-1 rounded-2xl">
         <button class="nav-pill active" data-target="A" onclick="switchTab('A')">TREINO A</button>
         <button class="nav-pill" data-target="B" onclick="switchTab('B')">TREINO B</button>
         <button class="nav-pill" data-target="C" onclick="switchTab('C')">TREINO C</button>
@@ -118,33 +144,33 @@
     </div>
   </header>
 
-  <!-- ÁREA ROLÁVEL INTERNA -->
-  <main id="app-scroll-container" class="flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain px-4 pt-3 pb-20 relative z-10">
+  <!-- ÁREA ROLÁVEL INTERNA LOGO ABAIXO DO MENU -->
+  <main id="app-scroll-container" class="flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain px-4 pt-2.5 pb-20 relative z-10">
     <div class="max-w-4xl mx-auto">
 
-      <!-- PAINEL DE MÉTRICAS LIQUID GLASS -->
-      <div id="workout-kpi-strip" class="grid grid-cols-2 gap-2.5 mb-3.5">
+      <!-- PAINEL DE MÉTRICAS LIQUID GLASS SUAVE -->
+      <div id="workout-kpi-strip" class="grid grid-cols-2 gap-2.5 mb-3">
         <div class="luminous-card rounded-2xl p-3 flex items-center gap-3">
           <div class="relative w-11 h-11 shrink-0">
             <svg class="w-11 h-11 -rotate-90" viewBox="0 0 44 44">
-              <circle cx="22" cy="22" r="18" fill="transparent" stroke="rgba(255,255,255,0.12)" stroke-width="4.5"></circle>
+              <circle cx="22" cy="22" r="18" fill="transparent" class="kpi-track-circle" stroke-width="4.5"></circle>
               <circle id="progress-circle" cx="22" cy="22" r="18" fill="transparent" stroke="var(--accent-active)" stroke-width="4.5" stroke-dasharray="113.1" stroke-dashoffset="113.1" stroke-linecap="round" class="transition-all duration-300"></circle>
             </svg>
-            <span id="progress-text" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white">0%</span>
+            <span id="progress-text" class="absolute inset-0 flex items-center justify-center text-[10px] font-black app-text-primary">0%</span>
           </div>
           <div class="min-w-0">
-            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-300/80">Progresso</span>
-            <span id="stat-sets" class="text-xs font-black text-white block truncate mt-0.5">0/0 séries</span>
+            <span class="block text-[10px] font-extrabold uppercase tracking-wider app-text-muted">Progresso</span>
+            <span id="stat-sets" class="text-xs font-black app-text-primary block truncate mt-0.5">0/0 séries</span>
           </div>
         </div>
 
         <div class="luminous-card rounded-2xl p-3 flex flex-col justify-center min-w-0">
           <div class="flex items-center justify-between gap-1">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-300/80">Volume</span>
-            <span id="stat-volume" class="text-xs font-black text-white">0 kg</span>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider app-text-muted">Volume</span>
+            <span id="stat-volume" class="text-xs font-black app-text-primary">0 kg</span>
           </div>
-          <div class="mt-1.5 pt-1.5 border-t border-white/12 flex items-center justify-between gap-1">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-300/80">Foco</span>
+          <div class="mt-1.5 pt-1.5 kpi-divider flex items-center justify-between gap-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider app-text-muted">Foco</span>
             <span id="stat-focus" class="text-[11px] font-extrabold accent-text-active truncate">Costas / Bíceps</span>
           </div>
         </div>
@@ -164,7 +190,7 @@
     </div>
   </main>
 
-  <!-- CÁPSULA FLUTUANTE LIQUID GLASS DE REGISTRAR TREINO (RENTE À BASE) -->
+  <!-- CÁPSULA FLUTUANTE DE REGISTRAR TREINO RENTE À BASE -->
   <div id="bottom-save-bar" class="footer-safe fixed bottom-0 left-0 right-0 z-30 px-4">
     <div class="max-w-4xl mx-auto">
       <button onclick="saveDailyWorkout()" class="btn-primary-action w-full py-3 px-5 rounded-full font-black text-xs tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition">
@@ -174,45 +200,83 @@
     </div>
   </div>
 
-  <!-- MENU LATERAL (DRAWER) LIQUID GLASS -->
+  <!-- MENU LATERAL (DRAWER) COM PERFIL DO USUÁRIO E SELETOR DE TEMA -->
   <div id="drawer-overlay" class="drawer-overlay" onclick="toggleDrawer()">
     <div class="drawer-panel" onclick="event.stopPropagation()">
       <div>
-        <div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-white/12">
+        <div class="flex items-center justify-between pb-3 mb-3 drawer-divider">
           <div class="flex items-center gap-2.5">
-            <img src="./assets/apple-touch-icon.png?v=12" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/20">
-            <h2 class="text-sm font-black tracking-tight text-white">Painel do Sistema</h2>
+            <img src="./assets/apple-touch-icon.png?v=14" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
+            <h2 class="text-sm font-black tracking-tight app-text-primary">Painel do Sistema</h2>
           </div>
-          <button onclick="toggleDrawer()" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center text-slate-300 hover:text-white">
+          <button onclick="toggleDrawer()" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center app-text-secondary">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
 
-        <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Perfis Cadastrados</div>
+        <!-- CARD DE IDENTIFICAÇÃO DO USUÁRIO DENTRO DO MENU -->
+        <div class="drawer-profile-card mb-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="header-user-title" class="text-base font-black tracking-tight app-text-primary truncate">Gabriel</span>
+            <span id="header-role-badge" class="shrink-0 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/40 text-cyan-400">ALUNO</span>
+          </div>
+          <div class="flex items-center gap-1.5 mt-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <p id="github-status" class="text-[11px] app-text-secondary font-semibold truncate">Iniciando sistema...</p>
+          </div>
+        </div>
+
+        <div class="text-[10px] font-black uppercase tracking-widest app-text-muted mb-2">Perfis Cadastrados</div>
         <div id="profiles-container" class="space-y-2"></div>
 
-        <!-- PREFERÊNCIAS DO APARELHO (TELA SEMPRE LIGADA) -->
-        <div class="mt-4 pt-3.5 border-t border-white/12">
-          <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Preferências do Aparelho</div>
+        <!-- PREFERÊNCIAS DO APARELHO (TEMA + TELA SEMPRE LIGADA) -->
+        <div class="mt-4 pt-3.5 drawer-top-divider space-y-2">
+          <div class="text-[10px] font-black uppercase tracking-widest app-text-muted mb-2">Preferências do Aparelho</div>
+
+          <!-- SELETOR DE TEMA: AUTOMÁTICO (SISTEMA) / ESCURO / CLARO -->
+          <div class="drawer-theme-box">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="contrast" class="w-4 h-4 text-brandCyan shrink-0"></i>
+                <span class="text-xs font-extrabold app-text-primary">Aparência do App</span>
+              </div>
+              <span id="theme-mode-label" class="text-[10px] font-bold app-text-muted">Automático</span>
+            </div>
+            <div class="theme-segmented grid grid-cols-3 gap-1 p-1 rounded-xl">
+              <button type="button" data-theme-opt="system" onclick="ThemeManager.setMode('system')" class="theme-opt-btn active">
+                <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                <span>Auto</span>
+              </button>
+              <button type="button" data-theme-opt="dark" onclick="ThemeManager.setMode('dark')" class="theme-opt-btn">
+                <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+                <span>Escuro</span>
+              </button>
+              <button type="button" data-theme-opt="light" onclick="ThemeManager.setMode('light')" class="theme-opt-btn">
+                <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+                <span>Claro</span>
+              </button>
+            </div>
+          </div>
+
           <button type="button" onclick="WakeLockManager.toggle()" class="drawer-btn justify-between">
             <div class="flex items-center gap-2.5 min-w-0">
               <i data-lucide="sun" class="w-4 h-4 text-amber-400 shrink-0"></i>
               <div class="min-w-0">
-                <span class="block text-xs font-extrabold text-white leading-tight">Manter Tela Ligada</span>
-                <span id="wake-lock-status" class="block text-[10px] font-semibold text-slate-400 truncate">Desativada</span>
+                <span class="block text-xs font-extrabold app-text-primary leading-tight">Manter Tela Ligada</span>
+                <span id="wake-lock-status" class="block text-[10px] font-semibold app-text-muted truncate">Desativada</span>
               </div>
             </div>
-            <div id="wake-lock-toggle" class="w-10 h-5 rounded-full bg-white/15 p-0.5 transition-colors shrink-0 flex items-center">
-              <div id="wake-lock-knob" class="w-4 h-4 rounded-full bg-white transition-transform translate-x-0"></div>
+            <div id="wake-lock-toggle" class="w-10 h-5 rounded-full bg-slate-500/25 p-0.5 transition-colors shrink-0 flex items-center">
+              <div id="wake-lock-knob" class="w-4 h-4 rounded-full bg-white shadow transition-transform translate-x-0"></div>
             </div>
           </button>
         </div>
 
         <!-- GESTÃO MASTER (ADMIN) -->
-        <div id="admin-actions-section" style="display: none;" class="mt-4 pt-3.5 border-t border-white/12">
-          <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Gestão Master (Admin)</div>
+        <div id="admin-actions-section" style="display: none;" class="mt-4 pt-3.5 drawer-top-divider">
+          <div class="text-[10px] font-black uppercase tracking-widest app-text-muted mb-2">Gestão Master (Admin)</div>
           <div class="space-y-2">
-            <button onclick="registerBiometricDevice()" class="drawer-btn border-cyan-400/40 text-cyan-200">
+            <button onclick="registerBiometricDevice()" class="drawer-btn border-cyan-400/40">
               <i data-lucide="scan-face" class="w-4 h-4 text-brandCyan shrink-0"></i>
               <span>Ativar Face ID neste iPhone</span>
             </button>
@@ -236,7 +300,7 @@
               <i data-lucide="activity" class="w-4 h-4 text-brandViolet shrink-0"></i>
               <span>Nova Avaliação Física</span>
             </button>
-            <button onclick="lockSession()" class="drawer-btn border-rose-500/40 text-rose-300">
+            <button onclick="lockSession()" class="drawer-btn border-rose-500/40 text-rose-400">
               <i data-lucide="lock" class="w-4 h-4 shrink-0"></i>
               <span>Bloquear Sessão (Modo Aluno)</span>
             </button>
@@ -244,10 +308,10 @@
         </div>
 
         <!-- GESTÃO DO PROFESSOR / FISIOTERAPEUTA -->
-        <div id="prof-actions-section" style="display: none;" class="mt-4 pt-3.5 border-t border-white/12">
-          <div class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">Gestão de Alunos</div>
+        <div id="prof-actions-section" style="display: none;" class="mt-4 pt-3.5 drawer-top-divider">
+          <div class="text-[10px] font-black uppercase tracking-widest app-text-muted mb-2">Gestão de Alunos</div>
           <div class="space-y-2">
-            <button onclick="registerBiometricDevice()" class="drawer-btn border-cyan-400/40 text-cyan-200">
+            <button onclick="registerBiometricDevice()" class="drawer-btn border-cyan-400/40">
               <i data-lucide="scan-face" class="w-4 h-4 text-brandCyan shrink-0"></i>
               <span>Ativar Face ID neste iPhone</span>
             </button>
@@ -263,7 +327,7 @@
               <i data-lucide="activity" class="w-4 h-4 text-brandViolet shrink-0"></i>
               <span>Nova Avaliação Física</span>
             </button>
-            <button onclick="lockSession()" class="drawer-btn border-rose-500/40 text-rose-300">
+            <button onclick="lockSession()" class="drawer-btn border-rose-500/40 text-rose-400">
               <i data-lucide="lock" class="w-4 h-4 shrink-0"></i>
               <span>Bloquear Sessão (Modo Aluno)</span>
             </button>
@@ -271,10 +335,10 @@
         </div>
 
         <!-- LOGIN COM SUPORTE A CHAVES DO ICLOUD + FACE ID -->
-        <div id="login-section" class="mt-4 pt-3.5 border-t border-white/12">
+        <div id="login-section" class="mt-4 pt-3.5 drawer-top-divider">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Acesso ao Cofre</span>
-            <span class="text-[10px] font-bold text-emerald-400 flex items-center gap-1">
+            <span class="text-[10px] font-black uppercase tracking-widest app-text-muted">Acesso ao Cofre</span>
+            <span class="text-[10px] font-bold text-emerald-500 flex items-center gap-1">
               <i data-lucide="shield-check" class="w-3 h-3"></i> AES-256
             </span>
           </div>
@@ -282,25 +346,25 @@
           <form id="login-form" onsubmit="event.preventDefault(); performLogin();" autocomplete="on">
             <input type="text" id="login-username" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" class="field-input mb-2" placeholder="Usuário" required>
             <input type="password" id="login-password" name="password" autocomplete="current-password" class="field-input mb-2.5" placeholder="Senha" required>
-            <button type="submit" class="drawer-btn justify-center border-brandCyan/45 text-white">
+            <button type="submit" class="drawer-btn justify-center border-brandCyan/45">
               <i data-lucide="unlock" class="w-4 h-4 text-brandCyan"></i>
               <span>Desbloquear Painel</span>
             </button>
           </form>
 
-          <button type="button" id="btn-faceid-login" onclick="performBiometricLogin()" style="display: none;" class="drawer-btn justify-center mt-2 border-emerald-400/50 text-emerald-200">
-            <i data-lucide="scan-face" class="w-4 h-4 text-emerald-400"></i>
+          <button type="button" id="btn-faceid-login" onclick="performBiometricLogin()" style="display: none;" class="drawer-btn justify-center mt-2 border-emerald-500/45">
+            <i data-lucide="scan-face" class="w-4 h-4 text-emerald-500"></i>
             <span>Entrar com Face ID</span>
           </button>
 
-          <button type="button" onclick="GithubStorage.configureTokenManually()" class="drawer-btn justify-center mt-2 text-xs text-slate-300">
+          <button type="button" onclick="GithubStorage.configureTokenManually()" class="drawer-btn justify-center mt-2 text-xs app-text-secondary">
             <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-400"></i>
             <span>Configurar Token GitHub</span>
           </button>
         </div>
       </div>
 
-      <div class="text-[10px] text-slate-400/70 font-semibold text-center pt-3 border-t border-white/10">
+      <div class="text-[10px] app-text-muted font-semibold text-center pt-3 drawer-top-divider mt-4">
         Cofre: system/users_config.json • PBKDF2 + AES-256
       </div>
     </div>
@@ -309,8 +373,8 @@
   <!-- MODAL: PRIMEIRO ACESSO ADMIN -->
   <div id="admin-setup-modal" class="modal-overlay">
     <div class="modal-sheet">
-      <h3 class="text-base font-black text-white mb-1.5">Primeiro Acesso - Criar Cofre Master</h3>
-      <p class="text-xs text-slate-300 mb-4 leading-relaxed">As credenciais serão criptografadas (PBKDF2 + AES-256-GCM) e gravadas no arquivo <code class="text-cyan-300">system/users_config.json</code> do seu GitHub.</p>
+      <h3 class="text-base font-black app-text-primary mb-1.5">Primeiro Acesso - Criar Cofre Master</h3>
+      <p class="text-xs app-text-secondary mb-4 leading-relaxed">As credenciais serão criptografadas (PBKDF2 + AES-256-GCM) e gravadas no arquivo <code class="text-cyan-400">system/users_config.json</code> do seu GitHub.</p>
       <form onsubmit="event.preventDefault(); confirmAdminSetup();" autocomplete="on">
         <input type="text" id="setup-admin-user" name="username" autocomplete="username" autocapitalize="none" class="field-input mb-2.5" placeholder="Nome do Admin (ex: Gabriel)" value="Gabriel" required>
         <input type="password" id="setup-admin-pass" name="password" autocomplete="new-password" class="field-input mb-2.5" placeholder="Nova Senha Master" required>
@@ -323,13 +387,13 @@
   <!-- MODAL: CADASTRAR USUÁRIO -->
   <div id="register-user-modal" class="modal-overlay" onclick="closeRegisterUserModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 id="register-modal-title" class="text-base font-black text-white mb-3">Cadastrar Usuário</h3>
+      <h3 id="register-modal-title" class="text-base font-black app-text-primary mb-3">Cadastrar Usuário</h3>
       <form onsubmit="event.preventDefault(); confirmRegisterUser();" autocomplete="off">
         <input type="text" id="reg-username" autocapitalize="none" class="field-input mb-2.5" placeholder="Nome de Usuário" required>
         <input type="password" id="reg-password" autocomplete="new-password" class="field-input mb-2.5" placeholder="Senha de Acesso" required>
 
         <div id="reg-role-container" class="mb-2.5">
-          <label class="block text-xs font-bold text-slate-300 mb-1">Nível de Acesso:</label>
+          <label class="block text-xs font-bold app-text-secondary mb-1">Nível de Acesso:</label>
           <select id="reg-role" onchange="onRoleSelectChange()" class="field-input">
             <option value="aluno">Aluno</option>
             <option value="professor">Professor / Personal Trainer</option>
@@ -350,7 +414,7 @@
   <!-- MODAL: NOVA AVALIAÇÃO FÍSICA -->
   <div id="assessment-modal" class="modal-overlay" onclick="closeAssessmentModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 class="text-base font-black text-white mb-3">Nova Avaliação Física</h3>
+      <h3 class="text-base font-black app-text-primary mb-3">Nova Avaliação Física</h3>
 
       <div class="text-[10px] font-black uppercase tracking-wider text-brandViolet mb-2">Dados Antropométricos</div>
       <div class="grid grid-cols-2 gap-2 mb-3">
@@ -386,7 +450,7 @@
   <!-- MODAL: ADICIONAR EXERCÍCIO -->
   <div id="add-modal" class="modal-overlay" style="z-index: 110;" onclick="closeAddModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 id="add-modal-title" class="text-base font-black text-white mb-3">Adicionar Exercício</h3>
+      <h3 id="add-modal-title" class="text-base font-black app-text-primary mb-3">Adicionar Exercício</h3>
       <form onsubmit="event.preventDefault(); confirmAddExercise();">
         <input type="text" id="new-ex-name" class="field-input mb-2.5" placeholder="Nome do Exercício" required>
         <input type="text" id="new-ex-weight" class="field-input mb-2.5" placeholder="Carga Inicial (ex: 40 kg)">
@@ -400,7 +464,7 @@
   <!-- MODAL: SUBSTITUIR EXERCÍCIO -->
   <div id="swap-modal" class="modal-overlay" onclick="closeSwapModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 id="swap-title" class="text-base font-black text-white mb-3">Substituir Exercício</h3>
+      <h3 id="swap-title" class="text-base font-black app-text-primary mb-3">Substituir Exercício</h3>
       <div id="swap-options-list" class="space-y-2 mb-3"></div>
       <button onclick="closeSwapModal()" class="modal-btn-ghost">Cancelar</button>
     </div>
@@ -409,7 +473,7 @@
   <!-- MODAL: CALENDÁRIO DE HISTÓRICO -->
   <div id="calendar-modal" class="modal-overlay" onclick="closeCalendarModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 class="text-base font-black text-white mb-3">Histórico de Treinos</h3>
+      <h3 class="text-base font-black app-text-primary mb-3">Histórico de Treinos</h3>
       <div id="calendar-container"></div>
       <div id="day-details" class="mt-4"></div>
       <button onclick="closeCalendarModal()" class="modal-btn-primary mt-4">Fechar</button>
@@ -417,11 +481,180 @@
   </div>
 
   <!-- SCRIPTS MODULARES -->
-  <script src="js/config.js?v=12"></script>
-  <script src="js/github-storage.js?v=12"></script>
-  <script src="js/auth.js?v=12"></script>
-  <script src="js/workout.js?v=12"></script>
-  <script src="js/assessment.js?v=12"></script>
-  <script src="js/app.js?v=12"></script>
+  <script src="js/config.js?v=14"></script>
+  <script src="js/github-storage.js?v=14"></script>
+  <script src="js/auth.js?v=14"></script>
+  <script src="js/workout.js?v=14"></script>
+  <script src="js/assessment.js?v=14"></script>
+  <script src="js/app.js?v=14"></script>
+
+  <!-- GERENCIADOR DE TEMA (ESCURO / CLARO / SINCRONIZADO COM O CELULAR) -->
+  <script>
+    const ThemeManager = (() => {
+      const STORAGE_KEY = 'app_theme_mode';
+      const labels = {
+        system: 'Automático',
+        dark: 'Escuro',
+        light: 'Claro'
+      };
+
+      function getMode() {
+        return localStorage.getItem(STORAGE_KEY) || 'system';
+      }
+
+      function apply(mode) {
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.classList.toggle('light', !isDark);
+
+        const metaTheme = document.getElementById('meta-theme-color');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', isDark ? '#0B0B0D' : '#F3F4F8');
+        }
+
+        const labelEl = document.getElementById('theme-mode-label');
+        if (labelEl) {
+          labelEl.textContent = labels[mode] || 'Automático';
+        }
+
+        document.querySelectorAll('[data-theme-opt]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-theme-opt') === mode);
+        });
+      }
+
+      function setMode(mode) {
+        localStorage.setItem(STORAGE_KEY, mode);
+        apply(mode);
+      }
+
+      function init() {
+        apply(getMode());
+        if (window.matchMedia) {
+          const media = window.matchMedia('(prefers-color-scheme: dark)');
+          const listener = () => {
+            if (getMode() === 'system') apply('system');
+          };
+          if (media.addEventListener) {
+            media.addEventListener('change', listener);
+          } else if (media.addListener) {
+            media.addListener(listener);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+      return { setMode, getMode, apply };
+    })();
+  </script>
+
+  <!-- CONTROLADOR DO ALERTA CENTRAL DE DESCANSO ZERADO (IPHONE PWA) -->
+  <script>
+    const RestAlertController = (() => {
+      let audioCtx = null;
+      let lastSeconds = null;
+      let wasRunning = false;
+      let cooldownUntil = 0;
+
+      function unlockAudio() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (e) {}
+      }
+
+      function playChime() {
+        try {
+          unlockAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          [880, 1174.66].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+            gain.gain.exponentialRampToValueAtTime(0.24, now + idx * 0.16 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.34);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.16);
+            osc.stop(now + idx * 0.16 + 0.36);
+          });
+        } catch (e) {}
+      }
+
+      function parseSeconds(text) {
+        if (!text) return null;
+        const clean = text.trim();
+        if (clean.includes(':')) {
+          const parts = clean.split(':').map(Number);
+          if (parts.length === 2 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1])) {
+            return parts[0] * 60 + parts[1];
+          }
+        }
+        const num = parseInt(clean.replace(/\D/g, ''), 10);
+        return Number.isNaN(num) ? null : num;
+      }
+
+      function show() {
+        const now = Date.now();
+        if (now < cooldownUntil) return;
+        cooldownUntil = now + 2500;
+
+        const modal = document.getElementById('rest-complete-modal');
+        if (modal) {
+          modal.classList.add('active');
+          if (window.lucide) lucide.createIcons();
+        }
+        playChime();
+        if (navigator.vibrate) {
+          try { navigator.vibrate([200, 100, 200]); } catch (e) {}
+        }
+      }
+
+      function close() {
+        const modal = document.getElementById('rest-complete-modal');
+        if (modal) modal.classList.remove('active');
+      }
+
+      function initWatcher() {
+        document.addEventListener('pointerdown', unlockAudio, { passive: true });
+
+        const pill = document.getElementById('rest-timer-pill');
+        const display = document.getElementById('rest-timer-display');
+        if (!pill || !display) return;
+
+        const evaluate = () => {
+          const isVisible = !pill.classList.contains('hidden') && pill.style.display !== 'none';
+          const secs = parseSeconds(display.textContent);
+
+          if (isVisible && secs !== null && secs > 0) {
+            wasRunning = true;
+            lastSeconds = secs;
+          } else if (wasRunning && ((isVisible && secs === 0) || (!isVisible && lastSeconds !== null && lastSeconds <= 2))) {
+            wasRunning = false;
+            lastSeconds = null;
+            show();
+          } else if (!isVisible) {
+            wasRunning = false;
+            lastSeconds = null;
+          }
+        };
+
+        const observer = new MutationObserver(evaluate);
+        observer.observe(pill, { attributes: true, attributeFilter: ['class', 'style'] });
+        observer.observe(display, { childList: true, characterData: true, subtree: true });
+      }
+
+      window.addEventListener('DOMContentLoaded', initWatcher);
+      window.showRestFinishedAlert = show;
+
+      return { show, close };
+    })();
+  </script>
 </body>
 </html>
