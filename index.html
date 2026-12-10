@@ -11,13 +11,13 @@
   <meta id="meta-theme-color" name="theme-color" content="#0B0B0D">
 
   <!-- ÍCONE OFICIAL PARA TELA DE INÍCIO DO IPHONE (IOS) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=23">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=23">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=24">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=24">
 
   <!-- FAVICON E MANIFEST PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=23">
-  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=23">
-  <link rel="manifest" href="./manifest.json?v=23">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=24">
+  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=24">
+  <link rel="manifest" href="./manifest.json?v=24">
 
   <!-- APLICAR TEMA ANTES DA RENDERIZAÇÃO PARA EVITAR PISCAR -->
   <script>
@@ -58,7 +58,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="stylesheet" href="css/custom.css?v=23">
+  <link rel="stylesheet" href="css/custom.css?v=24">
 
   <!-- PROTEÇÃO CONTRA CAMADAS INVISÍVEIS E ESTILO COMPACTO DAS ABAS SEMANAIS -->
   <style>
@@ -185,7 +185,7 @@
 
         <div class="flex items-center justify-center">
           <div class="glass-icon-btn w-12 h-12 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src="./assets/apple-touch-icon.png?v=23" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <img src="./assets/apple-touch-icon.png?v=24" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div style="display: none;" class="w-full h-full items-center justify-center text-brandCyan">
               <i data-lucide="activity" class="w-5 h-5"></i>
             </div>
@@ -315,7 +315,7 @@
   <!-- CÁPSULA FLUTUANTE DE REGISTRAR TREINO RENTE À BASE (OCULTA SEM LOGIN) -->
   <div id="bottom-save-bar" style="display: none;" class="footer-safe fixed bottom-0 left-0 right-0 z-30 px-4">
     <div class="max-w-4xl mx-auto">
-      <button type="button" onclick="AppUI.saveWorkout()" class="btn-primary-action w-full py-3 px-5 rounded-full font-black text-xs tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer">
+      <button type="button" id="btn-register-daily-workout" onclick="AppUI.saveWorkout()" class="btn-primary-action w-full py-3 px-5 rounded-full font-black text-xs tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer">
         <i data-lucide="check-circle" class="w-4 h-4 stroke-[2.5]"></i>
         <span>REGISTRAR TREINO DO DIA</span>
       </button>
@@ -328,7 +328,7 @@
       <div>
         <div class="flex items-center justify-between pb-3 mb-3 drawer-divider">
           <div class="flex items-center gap-2.5">
-            <img src="./assets/apple-touch-icon.png?v=23" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
+            <img src="./assets/apple-touch-icon.png?v=24" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
             <h2 class="text-sm font-black tracking-tight app-text-primary">Painel do Sistema</h2>
           </div>
           <button type="button" onclick="AppUI.toggleDrawer(false)" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center app-text-secondary cursor-pointer">
@@ -775,12 +775,12 @@
   </div>
 
   <!-- SCRIPTS MODULARES -->
-  <script src="js/config.js?v=23"></script>
-  <script src="js/github-storage.js?v=23"></script>
-  <script src="js/auth.js?v=23"></script>
-  <script src="js/workout.js?v=23"></script>
-  <script src="js/assessment.js?v=23"></script>
-  <script src="js/app.js?v=23"></script>
+  <script src="js/config.js?v=24"></script>
+  <script src="js/github-storage.js?v=24"></script>
+  <script src="js/auth.js?v=24"></script>
+  <script src="js/workout.js?v=24"></script>
+  <script src="js/assessment.js?v=24"></script>
+  <script src="js/app.js?v=24"></script>
 
   <!-- REPOSITÓRIO UNIFICADO DE USUÁRIOS + CONTROLE DE PERFIS POR PAPEL -->
   <script>
@@ -990,7 +990,7 @@
       return { fetchVault, saveVault, normalizeList, getProfessionals, getRepoConfig };
     })();
 
-    // GERENCIADOR SEMANAL DE TREINOS (SEG=A, TER=B, QUA=C, QUI=A, SEX=B, SAB=C) COM EDIÇÃO DE CARGA POR SÉRIE
+    // GERENCIADOR SEMANAL DE TREINOS (SEG=A, TER=B, QUA=C, QUI=A, SEX=B, SAB=C) + REGISTRO DIÁRIO NO CALENDÁRIO
     const WeeklyWorkoutManager = (() => {
       const DAYS = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB', 'DOM'];
       const DAY_LABELS = {
@@ -1159,7 +1159,6 @@
       function extractLegacyFromRuntimeAndDom() {
         const result = { A: [], B: [], C: [] };
 
-        // 1. Tenta extrair das variáveis ou funções do js/workout.js
         const globalCandidates = [
           window.workoutData,
           window.WORKOUT_DATA,
@@ -1181,7 +1180,6 @@
           }
         }
 
-        // 2. Tenta extrair das chaves antigas no localStorage
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
           if (!k || k.startsWith('weekly_workout_')) continue;
@@ -1201,7 +1199,6 @@
           } catch (e) {}
         }
 
-        // 3. Tenta extrair do DOM legado (#list-A, #list-B, #list-C) se o js/workout.js renderizou lá
         ['A', 'B', 'C'].forEach(tab => {
           const container = document.getElementById('list-' + tab);
           if (!container) return;
@@ -1249,7 +1246,6 @@
           }
         });
 
-        // Distribuição solicitada: SEG = A, TER = B, QUA = C, QUI = A, SEX = B, SAB = C, DOM = []
         let migrated = false;
         if (!hasWeekly && (plan.A.length || plan.B.length || plan.C.length)) {
           plan.SEG = JSON.parse(JSON.stringify(plan.A));
@@ -1295,8 +1291,6 @@
           if (found && found.json) {
             currentSha = found.sha;
             loadedPath = found.path;
-            // Se o usuário é Gabriel ou Leticia e o arquivo encontrado está zerado por acidente,
-            // ignora esse arquivo vazio para buscar o treino original!
             if (isProtected && !hasAnyExercise(found.json)) {
               continue;
             }
@@ -1314,7 +1308,6 @@
           } catch (e) {}
         }
 
-        // Recupera o treino original A/B/C do Gabriel ou da Leticia se ainda não tiver sido migrado
         if ((!loaded || !hasAnyExercise(loaded)) && isProtected) {
           if (typeof WorkoutManager !== 'undefined' && typeof WorkoutManager.loadUserWorkout === 'function') {
             try { await WorkoutManager.loadUserWorkout(username); } catch (e) {}
@@ -1342,7 +1335,7 @@
         renderAllDays();
       }
 
-      async function saveCurrentUserWorkout() {
+      async function saveCurrentUserWorkout(silent) {
         if (!targetUsername) return;
         const localKey = `weekly_workout_${slugifyUser(targetUsername)}`;
         localStorage.setItem(localKey, JSON.stringify(currentPlan));
@@ -1350,10 +1343,137 @@
         const path = `data/workouts/${slugifyUser(targetUsername)}.json`;
         try {
           currentSha = await writeGithubJson(path, currentPlan, `Salvar ficha semanal de ${targetUsername}`, currentSha);
-          AppUI.notify(`Ficha semanal e cargas de ${targetUsername} salvas!`);
+          if (!silent) AppUI.notify(`Ficha semanal e cargas de ${targetUsername} salvas!`);
         } catch (err) {
-          AppUI.notify('Cargas salvas no aparelho. Configure o Token GitHub para nuvem.');
+          if (!silent) AppUI.notify('Cargas salvas no aparelho. Configure o Token GitHub para nuvem.');
         }
+      }
+
+      function getActiveDayStats() {
+        const list = Array.isArray(currentPlan[activeDay]) ? currentPlan[activeDay] : [];
+        let totalSets = 0;
+        let doneSets = 0;
+        let totalVol = 0;
+        const completedExercises = [];
+
+        list.forEach(ex => {
+          const setsCount = Number(ex.sets) || 3;
+          const completed = Array.isArray(ex.completedSets) ? ex.completedSets : [];
+          const repsNum = parseInt(String(ex.reps || '10').split('-').pop(), 10) || 10;
+
+          totalSets += setsCount;
+          doneSets += completed.length;
+
+          if (completed.length > 0) {
+            const weightsUsed = completed.map(sIdx => {
+              const rawW = (Array.isArray(ex.setWeights) && ex.setWeights[sIdx] !== undefined)
+                ? ex.setWeights[sIdx]
+                : (ex.weight || '0');
+              return cleanWeightText(rawW) || '0';
+            });
+
+            completed.forEach(sIdx => {
+              const rawW = (Array.isArray(ex.setWeights) && ex.setWeights[sIdx] !== undefined)
+                ? ex.setWeights[sIdx]
+                : (ex.weight || '0');
+              const weightNum = parseFloat(String(rawW).replace(',', '.').replace(/[^\d.]/g, '')) || 0;
+              totalVol += weightNum * repsNum;
+            });
+
+            completedExercises.push({
+              name: ex.name,
+              setsCompleted: completed.length,
+              totalSets: setsCount,
+              reps: ex.reps || '8-12',
+              weights: weightsUsed
+            });
+          }
+        });
+
+        return {
+          day: activeDay,
+          label: DAY_LABELS[activeDay] || activeDay,
+          totalSets,
+          doneSets,
+          totalVolume: Math.round(totalVol),
+          completedExercises
+        };
+      }
+
+      async function registerActiveDayLog() {
+        const stats = getActiveDayStats();
+        if (stats.doneSets === 0) {
+          AppUI.notify('Marque ao menos uma série concluída antes de registrar.');
+          return;
+        }
+
+        const user = targetUsername || (document.getElementById('header-user-title')?.textContent || 'Usuario').trim();
+        const slug = slugifyUser(user);
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const dateKey = `${yyyy}-${mm}-${dd}`;
+
+        const logEntry = {
+          date: dateKey,
+          timestamp: now.toISOString(),
+          user,
+          day: stats.day,
+          workoutName: stats.label,
+          setsCompleted: stats.doneSets,
+          totalSets: stats.totalSets,
+          volumeKg: stats.totalVolume,
+          exercises: stats.completedExercises
+        };
+
+        // 1. Grava no histórico local em múltiplos formatos para compatibilidade total com o Calendário
+        const historyKeys = [
+          `workout_history_${slug}`,
+          `workout_history_${user.toLowerCase()}`,
+          `history_${slug}`,
+          'workout_history'
+        ];
+
+        historyKeys.forEach(hKey => {
+          try {
+            const existing = JSON.parse(localStorage.getItem(hKey) || '[]');
+            if (Array.isArray(existing)) {
+              const idx = existing.findIndex(item => item && item.date === dateKey && (item.user || user).toLowerCase() === user.toLowerCase());
+              if (idx >= 0) existing[idx] = logEntry;
+              else existing.push(logEntry);
+              localStorage.setItem(hKey, JSON.stringify(existing));
+            } else if (existing && typeof existing === 'object') {
+              existing[dateKey] = logEntry;
+              localStorage.setItem(hKey, JSON.stringify(existing));
+            }
+          } catch (e) {}
+        });
+
+        // 2. Salva as cargas atualizadas na ficha semanal
+        await saveCurrentUserWorkout(true);
+
+        // 3. Sincroniza o histórico no GitHub (data/history/<usuario>.json)
+        const historyPath = `data/history/${slug}.json`;
+        try {
+          const existingRemote = await readGithubJson(historyPath);
+          let remoteList = Array.isArray(existingRemote?.json)
+            ? existingRemote.json
+            : (Array.isArray(existingRemote?.json?.logs) ? existingRemote.json.logs : []);
+          const idx = remoteList.findIndex(item => item && item.date === dateKey);
+          if (idx >= 0) remoteList[idx] = logEntry;
+          else remoteList.push(logEntry);
+          await writeGithubJson(historyPath, remoteList, `Registrar treino (${stats.label}) de ${user} em ${dateKey}`, existingRemote?.sha || null);
+        } catch (e) {}
+
+        // 4. Desmarca as séries concluídas da aba atual para deixar pronta para o próximo ciclo
+        if (Array.isArray(currentPlan[activeDay])) {
+          currentPlan[activeDay].forEach(ex => { ex.completedSets = []; });
+          localStorage.setItem(`weekly_workout_${slug}`, JSON.stringify(currentPlan));
+          renderAllDays();
+        }
+
+        AppUI.notify(`Treino registrado com sucesso! (${stats.doneSets} séries • ${stats.totalVolume} kg)`);
       }
 
       function renderAllDays() {
@@ -1460,7 +1580,6 @@
           ex.weight = cleaned;
         }
 
-        // Espelha a alteração de carga no dia correspondente do ciclo ABC 2x (ex.: SEG <-> QUI, TER <-> SEX, QUA <-> SAB)
         const pairMap = { SEG: 'QUI', QUI: 'SEG', TER: 'SEX', SEX: 'TER', QUA: 'SAB', SAB: 'QUA' };
         const mirrorDay = pairMap[day];
         if (mirrorDay && Array.isArray(currentPlan[mirrorDay])) {
@@ -1498,33 +1617,15 @@
             WorkoutManager.startRestTimer(60);
           }
         }
+        if (targetUsername) {
+          localStorage.setItem(`weekly_workout_${slugifyUser(targetUsername)}`, JSON.stringify(currentPlan));
+        }
         renderAllDays();
       }
 
       function updateDayKpis() {
-        const list = Array.isArray(currentPlan[activeDay]) ? currentPlan[activeDay] : [];
-        let totalSets = 0;
-        let doneSets = 0;
-        let totalVol = 0;
-
-        list.forEach(ex => {
-          const setsCount = Number(ex.sets) || 3;
-          const completed = Array.isArray(ex.completedSets) ? ex.completedSets : [];
-          const repsNum = parseInt(String(ex.reps || '10').split('-').pop(), 10) || 10;
-
-          totalSets += setsCount;
-          doneSets += completed.length;
-
-          completed.forEach(sIdx => {
-            const rawW = (Array.isArray(ex.setWeights) && ex.setWeights[sIdx] !== undefined)
-              ? ex.setWeights[sIdx]
-              : (ex.weight || '0');
-            const weightNum = parseFloat(String(rawW).replace(',', '.').replace(/[^\d.]/g, '')) || 0;
-            totalVol += weightNum * repsNum;
-          });
-        });
-
-        const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
+        const stats = getActiveDayStats();
+        const pct = stats.totalSets > 0 ? Math.round((stats.doneSets / stats.totalSets) * 100) : 0;
         const circle = document.getElementById('progress-circle');
         const pText = document.getElementById('progress-text');
         const sText = document.getElementById('stat-sets');
@@ -1533,9 +1634,9 @@
 
         if (circle) circle.style.strokeDashoffset = String(113.1 - (113.1 * pct) / 100);
         if (pText) pText.textContent = `${pct}%`;
-        if (sText) sText.textContent = `${doneSets}/${totalSets} séries`;
-        if (vText) vText.textContent = `${Math.round(totalVol)} kg`;
-        if (fText) fText.textContent = DAY_LABELS[activeDay] || activeDay;
+        if (sText) sText.textContent = `${stats.doneSets}/${stats.totalSets} séries`;
+        if (vText) vText.textContent = `${stats.totalVolume} kg`;
+        if (fText) fText.textContent = stats.label;
       }
 
       function setActiveDay(day) {
@@ -1598,6 +1699,7 @@
         loadForUser,
         initializeEmptyWorkoutForUser,
         saveCurrentUserWorkout,
+        registerActiveDayLog,
         renderAllDays,
         updateSetWeight,
         toggleSet,
@@ -2555,9 +2657,12 @@
       }
 
       async function saveWorkout() {
-        await WeeklyWorkoutManager.saveCurrentUserWorkout();
-        if (typeof window.saveDailyWorkout === 'function') {
-          try { await window.saveDailyWorkout(); } catch (e) {}
+        const btn = document.getElementById('btn-register-daily-workout');
+        if (btn) btn.disabled = true;
+        try {
+          await WeeklyWorkoutManager.registerActiveDayLog();
+        } finally {
+          if (btn) btn.disabled = false;
         }
       }
 
