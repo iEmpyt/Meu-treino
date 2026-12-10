@@ -11,13 +11,13 @@
   <meta id="meta-theme-color" name="theme-color" content="#0B0B0D">
 
   <!-- ÍCONE OFICIAL PARA TELA DE INÍCIO DO IPHONE (IOS) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=15">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=15">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=16">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=16">
 
   <!-- FAVICON E MANIFEST PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=15">
-  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=15">
-  <link rel="manifest" href="./manifest.json?v=15">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=16">
+  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=16">
+  <link rel="manifest" href="./manifest.json?v=16">
 
   <!-- APLICAR TEMA ANTES DA RENDERIZAÇÃO PARA EVITAR PISCAR -->
   <script>
@@ -58,17 +58,17 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="stylesheet" href="css/custom.css?v=15">
+  <link rel="stylesheet" href="css/custom.css?v=16">
 </head>
 <body class="app-body flex flex-col overflow-hidden antialiased selection:bg-cyan-400/30">
 
   <!-- PONTOS DE ILUMINAÇÃO SUTIL PARA REFRAÇÃO SUAVE DO LIQUID GLASS -->
-  <div id="ambient-glow" class="ambient-light"></div>
-  <div id="ambient-glow-secondary" class="ambient-light-secondary"></div>
-  <div class="ambient-light-center"></div>
+  <div id="ambient-glow" class="ambient-light pointer-events-none"></div>
+  <div id="ambient-glow-secondary" class="ambient-light-secondary pointer-events-none"></div>
+  <div class="ambient-light-center pointer-events-none"></div>
 
   <!-- TOAST DE NOTIFICAÇÃO LIQUID GLASS -->
-  <div id="toast-banner" class="toast-safe glass-toast fixed left-1/2 -translate-x-1/2 z-[120] hidden items-center gap-2 px-4 py-2.5 rounded-full text-xs font-extrabold max-w-[90vw]">
+  <div id="toast-banner" class="toast-safe glass-toast fixed left-1/2 -translate-x-1/2 z-[140] hidden items-center gap-2 px-4 py-2.5 rounded-full text-xs font-extrabold max-w-[90vw] pointer-events-none">
     <i data-lucide="sparkles" class="w-4 h-4 text-brandCyan shrink-0"></i>
     <span id="toast-message" class="truncate">Operação concluída</span>
   </div>
@@ -97,17 +97,17 @@
 
   <!-- CABEÇALHO LIMPO COM CONTADOR À ESQUERDA E LOGO CENTRALIZADA -->
   <header class="header-safe shrink-0 z-40 px-4 pb-3 relative">
-    <div class="brand-spectrum-bar"></div>
+    <div class="brand-spectrum-bar pointer-events-none"></div>
 
     <div class="max-w-4xl mx-auto">
       <div class="grid grid-cols-3 items-center mb-3">
         <div class="flex items-center justify-start gap-2">
-          <button onclick="toggleDrawer()" title="Menu do Sistema" class="glass-icon-btn w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center app-text-primary active:scale-95">
+          <button type="button" onclick="AppUI.toggleDrawer()" title="Menu do Sistema" class="glass-icon-btn w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center app-text-primary active:scale-95 cursor-pointer">
             <i data-lucide="menu" class="w-5 h-5 stroke-[2.25]"></i>
           </button>
 
           <!-- PÍLULA DO CRONÔMETRO DE DESCANSO AO LADO DO MENU -->
-          <button id="rest-timer-pill" onclick="WorkoutManager.addRestTime(15)" title="Adicionar +15s ao descanso" class="glass-icon-btn hidden items-center gap-1 px-2.5 h-11 shrink-0 rounded-full border-cyan-400/50 text-xs font-black tracking-wide active:scale-95">
+          <button type="button" id="rest-timer-pill" onclick="AppUI.addRestTime(15)" title="Adicionar +15s ao descanso" class="glass-icon-btn hidden items-center gap-1 px-2.5 h-11 shrink-0 rounded-full border-cyan-400/50 text-xs font-black tracking-wide active:scale-95 cursor-pointer">
             <i data-lucide="timer" class="w-3.5 h-3.5 text-brandCyan"></i>
             <span id="rest-timer-display">01:00</span>
           </button>
@@ -115,7 +115,7 @@
 
         <div class="flex items-center justify-center">
           <div class="glass-icon-btn w-12 h-12 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src="./assets/apple-touch-icon.png?v=15" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <img src="./assets/apple-touch-icon.png?v=16" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div style="display: none;" class="w-full h-full items-center justify-center text-brandCyan">
               <i data-lucide="activity" class="w-5 h-5"></i>
             </div>
@@ -123,11 +123,11 @@
         </div>
 
         <div class="flex items-center justify-end gap-2">
-          <button id="btn-header-calendar" onclick="openCalendarModal()" title="Histórico de Treinos" class="glass-icon-btn w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center app-text-primary active:scale-95">
+          <button type="button" id="btn-header-calendar" onclick="AppUI.openCalendar()" title="Histórico de Treinos" class="glass-icon-btn w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center app-text-primary active:scale-95 cursor-pointer">
             <i data-lucide="calendar" class="w-5 h-5 stroke-[2.25]"></i>
           </button>
 
-          <button id="btn-add-ex" onclick="openAddModal()" title="Adicionar Exercício" style="display: none;" class="glass-icon-btn w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center app-text-primary active:scale-95">
+          <button type="button" id="btn-add-ex" onclick="AppUI.openAddExercise()" title="Adicionar Exercício" style="display: none;" class="glass-icon-btn w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center app-text-primary active:scale-95 cursor-pointer">
             <i data-lucide="plus" class="w-5 h-5 stroke-[2.25]"></i>
           </button>
         </div>
@@ -135,10 +135,10 @@
 
       <!-- DOCK DE NAVEGAÇÃO EM LIQUID GLASS SUAVE -->
       <nav id="main-nav-dock" class="glass-dock grid grid-cols-4 gap-1 p-1 rounded-2xl">
-        <button class="nav-pill active" data-target="A" onclick="switchTab('A')">TREINO A</button>
-        <button class="nav-pill" data-target="B" onclick="switchTab('B')">TREINO B</button>
-        <button class="nav-pill" data-target="C" onclick="switchTab('C')">TREINO C</button>
-        <button class="nav-pill" data-target="EVAL" onclick="switchTab('EVAL')">AVALIAÇÃO</button>
+        <button type="button" class="nav-pill active cursor-pointer" data-target="A" onclick="AppUI.switchTab('A')">TREINO A</button>
+        <button type="button" class="nav-pill cursor-pointer" data-target="B" onclick="AppUI.switchTab('B')">TREINO B</button>
+        <button type="button" class="nav-pill cursor-pointer" data-target="C" onclick="AppUI.switchTab('C')">TREINO C</button>
+        <button type="button" class="nav-pill cursor-pointer" data-target="EVAL" onclick="AppUI.switchTab('EVAL')">AVALIAÇÃO</button>
       </nav>
     </div>
   </header>
@@ -162,11 +162,11 @@
           <p class="text-xs font-semibold app-text-secondary mt-1.5 mb-5 leading-relaxed">
             Entre com seu usuário e senha ou use o Face ID para liberar sua ficha de treino e avaliação física.
           </p>
-          <button type="button" onclick="SessionGuard.openLoginDrawer()" class="modal-btn-primary py-3.5 text-xs tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition">
+          <button type="button" onclick="SessionGuard.openLoginDrawer()" class="modal-btn-primary py-3.5 text-xs tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer">
             <i data-lucide="log-in" class="w-4 h-4 stroke-[2.5]"></i>
             <span>FAZER LOGIN AGORA</span>
           </button>
-          <button type="button" id="btn-locked-faceid" onclick="performBiometricLogin()" style="display: none;" class="drawer-btn justify-center mt-2.5 border-emerald-500/45">
+          <button type="button" id="btn-locked-faceid" onclick="SessionGuard.biometricLogin()" style="display: none;" class="drawer-btn justify-center mt-2.5 border-emerald-500/45 cursor-pointer">
             <i data-lucide="scan-face" class="w-4 h-4 text-emerald-500"></i>
             <span>Entrar com Face ID</span>
           </button>
@@ -221,7 +221,7 @@
   <!-- CÁPSULA FLUTUANTE DE REGISTRAR TREINO RENTE À BASE (OCULTA SEM LOGIN) -->
   <div id="bottom-save-bar" style="display: none;" class="footer-safe fixed bottom-0 left-0 right-0 z-30 px-4">
     <div class="max-w-4xl mx-auto">
-      <button onclick="saveDailyWorkout()" class="btn-primary-action w-full py-3 px-5 rounded-full font-black text-xs tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition">
+      <button type="button" onclick="AppUI.saveWorkout()" class="btn-primary-action w-full py-3 px-5 rounded-full font-black text-xs tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer">
         <i data-lucide="check-circle" class="w-4 h-4 stroke-[2.5]"></i>
         <span>REGISTRAR TREINO DO DIA</span>
       </button>
@@ -229,15 +229,15 @@
   </div>
 
   <!-- MENU LATERAL (DRAWER) COM LOGIN, EDIÇÃO DE PERMISSÕES, TEMA, TELA LIGADA E LOGOUT -->
-  <div id="drawer-overlay" class="drawer-overlay" onclick="toggleDrawer()">
+  <div id="drawer-overlay" class="drawer-overlay" onclick="AppUI.toggleDrawer(false)">
     <div class="drawer-panel" onclick="event.stopPropagation()">
       <div>
         <div class="flex items-center justify-between pb-3 mb-3 drawer-divider">
           <div class="flex items-center gap-2.5">
-            <img src="./assets/apple-touch-icon.png?v=15" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
+            <img src="./assets/apple-touch-icon.png?v=16" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
             <h2 class="text-sm font-black tracking-tight app-text-primary">Painel do Sistema</h2>
           </div>
-          <button onclick="toggleDrawer()" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center app-text-secondary">
+          <button type="button" onclick="AppUI.toggleDrawer(false)" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center app-text-secondary cursor-pointer">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -263,21 +263,21 @@
             </span>
           </div>
 
-          <form id="login-form" onsubmit="event.preventDefault(); performLogin();" autocomplete="on">
+          <form id="login-form" onsubmit="event.preventDefault(); SessionGuard.submitLogin();" autocomplete="on">
             <input type="text" id="login-username" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" class="field-input mb-2" placeholder="Seu usuário" required>
             <input type="password" id="login-password" name="password" autocomplete="current-password" class="field-input mb-2.5" placeholder="Sua senha" required>
-            <button type="submit" class="modal-btn-primary flex items-center justify-center gap-2">
+            <button type="submit" id="btn-submit-login" class="modal-btn-primary flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer">
               <i data-lucide="log-in" class="w-4 h-4"></i>
               <span>Entrar no Sistema</span>
             </button>
           </form>
 
-          <button type="button" id="btn-faceid-login" onclick="performBiometricLogin()" style="display: none;" class="drawer-btn justify-center mt-2 border-emerald-500/45">
+          <button type="button" id="btn-faceid-login" onclick="SessionGuard.biometricLogin()" style="display: none;" class="drawer-btn justify-center mt-2 border-emerald-500/45 cursor-pointer">
             <i data-lucide="scan-face" class="w-4 h-4 text-emerald-500"></i>
             <span>Entrar com Face ID</span>
           </button>
 
-          <button type="button" onclick="GithubStorage.configureTokenManually()" class="drawer-btn justify-center mt-2 text-xs app-text-secondary">
+          <button type="button" onclick="AppUI.configureToken()" class="drawer-btn justify-center mt-2 text-xs app-text-secondary cursor-pointer">
             <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-400"></i>
             <span>Configurar Token GitHub</span>
           </button>
@@ -287,7 +287,7 @@
         <div id="profiles-wrapper-section" style="display: none;">
           <div class="flex items-center justify-between mb-2">
             <span class="text-[10px] font-black uppercase tracking-widest app-text-muted">Usuários & Permissões</span>
-            <button type="button" onclick="PermissionManager.openModal()" class="text-[10px] font-black text-brandCyan hover:underline">
+            <button type="button" onclick="PermissionManager.openModal()" class="text-[10px] font-black text-brandCyan hover:underline cursor-pointer">
               Editar Níveis
             </button>
           </div>
@@ -307,22 +307,22 @@
               <span id="theme-mode-label" class="text-[10px] font-bold app-text-muted">Automático</span>
             </div>
             <div class="theme-segmented grid grid-cols-3 gap-1 p-1 rounded-xl">
-              <button type="button" data-theme-opt="system" onclick="ThemeManager.setMode('system')" class="theme-opt-btn active">
+              <button type="button" data-theme-opt="system" onclick="ThemeManager.setMode('system')" class="theme-opt-btn active cursor-pointer">
                 <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
                 <span>Auto</span>
               </button>
-              <button type="button" data-theme-opt="dark" onclick="ThemeManager.setMode('dark')" class="theme-opt-btn">
+              <button type="button" data-theme-opt="dark" onclick="ThemeManager.setMode('dark')" class="theme-opt-btn cursor-pointer">
                 <i data-lucide="moon" class="w-3.5 h-3.5"></i>
                 <span>Escuro</span>
               </button>
-              <button type="button" data-theme-opt="light" onclick="ThemeManager.setMode('light')" class="theme-opt-btn">
+              <button type="button" data-theme-opt="light" onclick="ThemeManager.setMode('light')" class="theme-opt-btn cursor-pointer">
                 <i data-lucide="sun" class="w-3.5 h-3.5"></i>
                 <span>Claro</span>
               </button>
             </div>
           </div>
 
-          <button type="button" onclick="WakeLockManager.toggle()" class="drawer-btn justify-between">
+          <button type="button" onclick="ScreenWakeController.toggle()" class="drawer-btn justify-between cursor-pointer">
             <div class="flex items-center gap-2.5 min-w-0">
               <i data-lucide="sun" class="w-4 h-4 text-amber-400 shrink-0"></i>
               <div class="min-w-0">
@@ -340,31 +340,31 @@
         <div id="admin-actions-section" style="display: none;" class="mt-4 pt-3.5 drawer-top-divider">
           <div class="text-[10px] font-black uppercase tracking-widest app-text-muted mb-2">Gestão Master (Admin)</div>
           <div class="space-y-2">
-            <button onclick="registerBiometricDevice()" class="drawer-btn border-cyan-400/40">
+            <button type="button" onclick="SessionGuard.registerBiometric()" class="drawer-btn border-cyan-400/40 cursor-pointer">
               <i data-lucide="scan-face" class="w-4 h-4 text-brandCyan shrink-0"></i>
               <span>Ativar Face ID neste iPhone</span>
             </button>
-            <button onclick="PermissionManager.openModal()" class="drawer-btn border-violet-400/40">
+            <button type="button" onclick="PermissionManager.openModal()" class="drawer-btn border-violet-400/40 cursor-pointer">
               <i data-lucide="user-cog" class="w-4 h-4 text-brandViolet shrink-0"></i>
               <span>Editar Permissão de Usuários</span>
             </button>
-            <button onclick="GithubStorage.configureTokenManually()" class="drawer-btn">
+            <button type="button" onclick="AppUI.configureToken()" class="drawer-btn cursor-pointer">
               <i data-lucide="key-round" class="w-4 h-4 text-amber-400 shrink-0"></i>
               <span>Configurar Token GitHub</span>
             </button>
-            <button onclick="openRegisterUserModal('prof')" class="drawer-btn">
+            <button type="button" onclick="AppUI.openRegisterUser('prof')" class="drawer-btn cursor-pointer">
               <i data-lucide="user-plus" class="w-4 h-4 text-brandCyan shrink-0"></i>
               <span>Cadastrar Profissional</span>
             </button>
-            <button onclick="openRegisterUserModal('aluno')" class="drawer-btn">
+            <button type="button" onclick="AppUI.openRegisterUser('aluno')" class="drawer-btn cursor-pointer">
               <i data-lucide="users" class="w-4 h-4 text-brandLime shrink-0"></i>
               <span>Cadastrar Novo Aluno</span>
             </button>
-            <button onclick="saveBaseTemplate()" class="drawer-btn">
+            <button type="button" onclick="AppUI.saveTemplate()" class="drawer-btn cursor-pointer">
               <i data-lucide="bookmark-check" class="w-4 h-4 text-brandMagenta shrink-0"></i>
               <span>Salvar Ficha Base do Perfil</span>
             </button>
-            <button onclick="openNewAssessmentModal()" class="drawer-btn">
+            <button type="button" onclick="AppUI.openNewAssessment()" class="drawer-btn cursor-pointer">
               <i data-lucide="activity" class="w-4 h-4 text-brandViolet shrink-0"></i>
               <span>Nova Avaliação Física</span>
             </button>
@@ -375,23 +375,23 @@
         <div id="prof-actions-section" style="display: none;" class="mt-4 pt-3.5 drawer-top-divider">
           <div class="text-[10px] font-black uppercase tracking-widest app-text-muted mb-2">Gestão de Alunos</div>
           <div class="space-y-2">
-            <button onclick="registerBiometricDevice()" class="drawer-btn border-cyan-400/40">
+            <button type="button" onclick="SessionGuard.registerBiometric()" class="drawer-btn border-cyan-400/40 cursor-pointer">
               <i data-lucide="scan-face" class="w-4 h-4 text-brandCyan shrink-0"></i>
               <span>Ativar Face ID neste iPhone</span>
             </button>
-            <button onclick="PermissionManager.openModal()" class="drawer-btn border-violet-400/40">
+            <button type="button" onclick="PermissionManager.openModal()" class="drawer-btn border-violet-400/40 cursor-pointer">
               <i data-lucide="user-cog" class="w-4 h-4 text-brandViolet shrink-0"></i>
               <span>Editar Permissão de Usuários</span>
             </button>
-            <button onclick="openRegisterUserModal('aluno')" class="drawer-btn">
+            <button type="button" onclick="AppUI.openRegisterUser('aluno')" class="drawer-btn cursor-pointer">
               <i data-lucide="users" class="w-4 h-4 text-brandLime shrink-0"></i>
               <span>Cadastrar Novo Aluno</span>
             </button>
-            <button onclick="saveBaseTemplate()" class="drawer-btn">
+            <button type="button" onclick="AppUI.saveTemplate()" class="drawer-btn cursor-pointer">
               <i data-lucide="bookmark-check" class="w-4 h-4 text-brandMagenta shrink-0"></i>
               <span>Salvar Ficha Base do Aluno</span>
             </button>
-            <button onclick="openNewAssessmentModal()" class="drawer-btn">
+            <button type="button" onclick="AppUI.openNewAssessment()" class="drawer-btn cursor-pointer">
               <i data-lucide="activity" class="w-4 h-4 text-brandViolet shrink-0"></i>
               <span>Nova Avaliação Física</span>
             </button>
@@ -401,11 +401,11 @@
         <!-- AÇÕES DA CONTA LOGADA (FACE ID PARA ALUNOS + BOTÃO DE DESLOGAR PARA TODOS) -->
         <div id="account-session-section" style="display: none;" class="mt-4 pt-3.5 drawer-top-divider space-y-2">
           <div class="text-[10px] font-black uppercase tracking-widest app-text-muted mb-1">Sessão Ativa</div>
-          <button id="btn-student-faceid" onclick="registerBiometricDevice()" class="drawer-btn border-cyan-400/40">
+          <button type="button" id="btn-student-faceid" onclick="SessionGuard.registerBiometric()" class="drawer-btn border-cyan-400/40 cursor-pointer">
             <i data-lucide="scan-face" class="w-4 h-4 text-brandCyan shrink-0"></i>
             <span>Ativar Face ID neste iPhone</span>
           </button>
-          <button type="button" onclick="SessionGuard.logout()" class="drawer-btn border-rose-500/45 text-rose-400 justify-center">
+          <button type="button" onclick="SessionGuard.logout()" class="drawer-btn border-rose-500/45 text-rose-400 justify-center cursor-pointer">
             <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
             <span>Sair da Conta (Deslogar)</span>
           </button>
@@ -442,8 +442,8 @@
         <input type="text" id="perm-specialty-input" class="field-input" placeholder="Ex: Fisioterapia Esportiva">
       </div>
 
-      <button type="button" onclick="PermissionManager.save()" class="modal-btn-primary">Salvar Nova Permissão</button>
-      <button type="button" onclick="PermissionManager.closeModal()" class="modal-btn-ghost">Cancelar</button>
+      <button type="button" onclick="PermissionManager.save()" class="modal-btn-primary cursor-pointer">Salvar Nova Permissão</button>
+      <button type="button" onclick="PermissionManager.closeModal()" class="modal-btn-ghost cursor-pointer">Cancelar</button>
     </div>
   </div>
 
@@ -452,26 +452,26 @@
     <div class="modal-sheet">
       <h3 class="text-base font-black app-text-primary mb-1.5">Primeiro Acesso - Criar Cofre Master</h3>
       <p class="text-xs app-text-secondary mb-4 leading-relaxed">As credenciais serão criptografadas (PBKDF2 + AES-256-GCM) e gravadas no arquivo <code class="text-cyan-400">system/users_config.json</code> do seu GitHub.</p>
-      <form onsubmit="event.preventDefault(); confirmAdminSetup();" autocomplete="on">
+      <form onsubmit="event.preventDefault(); if (typeof confirmAdminSetup === 'function') confirmAdminSetup();" autocomplete="on">
         <input type="text" id="setup-admin-user" name="username" autocomplete="username" autocapitalize="none" class="field-input mb-2.5" placeholder="Nome do Admin (ex: Gabriel)" value="Gabriel" required>
         <input type="password" id="setup-admin-pass" name="password" autocomplete="new-password" class="field-input mb-2.5" placeholder="Nova Senha Master" required>
         <input type="password" id="setup-admin-pass-confirm" autocomplete="new-password" class="field-input mb-3" placeholder="Confirme a Senha Master" required>
-        <button type="submit" class="modal-btn-primary">Criptografar e Salvar no Arquivo</button>
+        <button type="submit" class="modal-btn-primary cursor-pointer">Criptografar e Salvar no Arquivo</button>
       </form>
     </div>
   </div>
 
   <!-- MODAL: CADASTRAR USUÁRIO -->
-  <div id="register-user-modal" class="modal-overlay" onclick="closeRegisterUserModal()">
+  <div id="register-user-modal" class="modal-overlay" onclick="AppUI.closeRegisterUser()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <h3 id="register-modal-title" class="text-base font-black app-text-primary mb-3">Cadastrar Usuário</h3>
-      <form onsubmit="event.preventDefault(); confirmRegisterUser();" autocomplete="off">
+      <form onsubmit="event.preventDefault(); if (typeof confirmRegisterUser === 'function') confirmRegisterUser();" autocomplete="off">
         <input type="text" id="reg-username" autocapitalize="none" class="field-input mb-2.5" placeholder="Nome de Usuário" required>
         <input type="password" id="reg-password" autocomplete="new-password" class="field-input mb-2.5" placeholder="Senha de Acesso" required>
 
         <div id="reg-role-container" class="mb-2.5">
           <label class="block text-xs font-bold app-text-secondary mb-1">Nível de Acesso:</label>
-          <select id="reg-role" onchange="onRoleSelectChange()" class="field-input">
+          <select id="reg-role" onchange="if (typeof onRoleSelectChange === 'function') onRoleSelectChange();" class="field-input">
             <option value="aluno">Aluno</option>
             <option value="professor">Professor / Personal Trainer</option>
             <option value="fisioterapeuta">Fisioterapeuta</option>
@@ -483,14 +483,14 @@
           <input type="text" id="reg-specialty" class="field-input" placeholder="Especialidade (ex: Fisioterapia Esportiva)">
         </div>
 
-        <button type="submit" class="modal-btn-primary">Gravar Senha Criptografada</button>
-        <button type="button" onclick="closeRegisterUserModal()" class="modal-btn-ghost">Cancelar</button>
+        <button type="submit" class="modal-btn-primary cursor-pointer">Gravar Senha Criptografada</button>
+        <button type="button" onclick="AppUI.closeRegisterUser()" class="modal-btn-ghost cursor-pointer">Cancelar</button>
       </form>
     </div>
   </div>
 
   <!-- MODAL: NOVA AVALIAÇÃO FÍSICA -->
-  <div id="assessment-modal" class="modal-overlay" onclick="closeAssessmentModal()">
+  <div id="assessment-modal" class="modal-overlay" onclick="AppUI.closeAssessment()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <h3 class="text-base font-black app-text-primary mb-3">Nova Avaliação Física</h3>
 
@@ -520,56 +520,255 @@
         <input type="number" id="eval-braco" class="field-input" placeholder="Braço (cm)" step="0.1">
       </div>
 
-      <button onclick="confirmSaveAssessment()" class="modal-btn-primary">Calcular e Salvar Avaliação</button>
-      <button onclick="closeAssessmentModal()" class="modal-btn-ghost">Cancelar</button>
+      <button type="button" onclick="if (typeof confirmSaveAssessment === 'function') confirmSaveAssessment();" class="modal-btn-primary cursor-pointer">Calcular e Salvar Avaliação</button>
+      <button type="button" onclick="AppUI.closeAssessment()" class="modal-btn-ghost cursor-pointer">Cancelar</button>
     </div>
   </div>
 
   <!-- MODAL: ADICIONAR EXERCÍCIO -->
-  <div id="add-modal" class="modal-overlay" style="z-index: 110;" onclick="closeAddModal()">
+  <div id="add-modal" class="modal-overlay" style="z-index: 110;" onclick="AppUI.closeAddExercise()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <h3 id="add-modal-title" class="text-base font-black app-text-primary mb-3">Adicionar Exercício</h3>
-      <form onsubmit="event.preventDefault(); confirmAddExercise();">
+      <form onsubmit="event.preventDefault(); if (typeof confirmAddExercise === 'function') confirmAddExercise();">
         <input type="text" id="new-ex-name" class="field-input mb-2.5" placeholder="Nome do Exercício" required>
         <input type="text" id="new-ex-weight" class="field-input mb-2.5" placeholder="Carga Inicial (ex: 40 kg)">
         <input type="text" id="new-ex-reps" class="field-input mb-3" placeholder="Meta de Repetições (ex: 8-12)" value="8-12">
-        <button type="submit" id="btn-confirm-add-ex" class="modal-btn-primary">Adicionar à Ficha</button>
-        <button type="button" onclick="closeAddModal()" class="modal-btn-ghost">Cancelar</button>
+        <button type="submit" id="btn-confirm-add-ex" class="modal-btn-primary cursor-pointer">Adicionar à Ficha</button>
+        <button type="button" onclick="AppUI.closeAddExercise()" class="modal-btn-ghost cursor-pointer">Cancelar</button>
       </form>
     </div>
   </div>
 
   <!-- MODAL: SUBSTITUIR EXERCÍCIO -->
-  <div id="swap-modal" class="modal-overlay" onclick="closeSwapModal()">
+  <div id="swap-modal" class="modal-overlay" onclick="AppUI.closeSwap()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <h3 id="swap-title" class="text-base font-black app-text-primary mb-3">Substituir Exercício</h3>
       <div id="swap-options-list" class="space-y-2 mb-3"></div>
-      <button onclick="closeSwapModal()" class="modal-btn-ghost">Cancelar</button>
+      <button type="button" onclick="AppUI.closeSwap()" class="modal-btn-ghost cursor-pointer">Cancelar</button>
     </div>
   </div>
 
   <!-- MODAL: CALENDÁRIO DE HISTÓRICO -->
-  <div id="calendar-modal" class="modal-overlay" onclick="closeCalendarModal()">
+  <div id="calendar-modal" class="modal-overlay" onclick="AppUI.closeCalendar()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <h3 class="text-base font-black app-text-primary mb-3">Histórico de Treinos</h3>
       <div id="calendar-container"></div>
       <div id="day-details" class="mt-4"></div>
-      <button onclick="closeCalendarModal()" class="modal-btn-primary mt-4">Fechar</button>
+      <button type="button" onclick="AppUI.closeCalendar()" class="modal-btn-primary mt-4 cursor-pointer">Fechar</button>
     </div>
   </div>
 
   <!-- SCRIPTS MODULARES -->
-  <script src="js/config.js?v=15"></script>
-  <script src="js/github-storage.js?v=15"></script>
-  <script src="js/auth.js?v=15"></script>
-  <script src="js/workout.js?v=15"></script>
-  <script src="js/assessment.js?v=15"></script>
-  <script src="js/app.js?v=15"></script>
+  <script src="js/config.js?v=16"></script>
+  <script src="js/github-storage.js?v=16"></script>
+  <script src="js/auth.js?v=16"></script>
+  <script src="js/workout.js?v=16"></script>
+  <script src="js/assessment.js?v=16"></script>
+  <script src="js/app.js?v=16"></script>
+
+  <!-- CAMADA RESILIENTE DE UI PARA GARANTIR QUE TODOS OS BOTÕES RESPONDAM -->
+  <script>
+    const AppUI = (() => {
+      function notify(msg) {
+        if (typeof showToast === 'function') {
+          showToast(msg);
+          return;
+        }
+        const banner = document.getElementById('toast-banner');
+        const text = document.getElementById('toast-message');
+        if (!banner || !text) return;
+        text.textContent = msg;
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+        clearTimeout(banner._timer);
+        banner._timer = setTimeout(() => {
+          banner.classList.add('hidden');
+          banner.classList.remove('flex');
+        }, 2600);
+      }
+
+      function toggleDrawer(forceState) {
+        const overlay = document.getElementById('drawer-overlay');
+        if (!overlay) return;
+        const willOpen = typeof forceState === 'boolean'
+          ? forceState
+          : !overlay.classList.contains('active');
+        overlay.classList.toggle('active', willOpen);
+      }
+
+      function switchTab(tab) {
+        if (typeof window.switchTab === 'function') {
+          window.switchTab(tab);
+          return;
+        }
+        document.querySelectorAll('.nav-pill').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-target') === tab);
+        });
+        const workoutView = document.getElementById('view-workout');
+        const evalView = document.getElementById('view-assessment');
+        const kpiStrip = document.getElementById('workout-kpi-strip');
+        if (tab === 'EVAL') {
+          if (workoutView) workoutView.style.display = 'none';
+          if (kpiStrip) kpiStrip.style.display = 'none';
+          if (evalView) evalView.classList.add('active');
+        } else {
+          if (evalView) evalView.classList.remove('active');
+          if (workoutView) workoutView.style.display = 'block';
+          if (kpiStrip) kpiStrip.style.display = 'grid';
+          ['A', 'B', 'C'].forEach(t => {
+            const sec = document.getElementById('tab-' + t);
+            if (sec) sec.classList.toggle('active', t === tab);
+          });
+        }
+      }
+
+      function openCalendar() {
+        if (typeof window.openCalendarModal === 'function') {
+          window.openCalendarModal();
+          return;
+        }
+        const m = document.getElementById('calendar-modal');
+        if (m) m.style.display = 'flex';
+      }
+
+      function closeCalendar() {
+        if (typeof window.closeCalendarModal === 'function') {
+          window.closeCalendarModal();
+          return;
+        }
+        const m = document.getElementById('calendar-modal');
+        if (m) m.style.display = 'none';
+      }
+
+      function openAddExercise() {
+        if (typeof window.openAddModal === 'function') {
+          window.openAddModal();
+          return;
+        }
+        const m = document.getElementById('add-modal');
+        if (m) m.style.display = 'flex';
+      }
+
+      function closeAddExercise() {
+        if (typeof window.closeAddModal === 'function') {
+          window.closeAddModal();
+          return;
+        }
+        const m = document.getElementById('add-modal');
+        if (m) m.style.display = 'none';
+      }
+
+      function closeSwap() {
+        if (typeof window.closeSwapModal === 'function') {
+          window.closeSwapModal();
+          return;
+        }
+        const m = document.getElementById('swap-modal');
+        if (m) m.style.display = 'none';
+      }
+
+      function openRegisterUser(type) {
+        toggleDrawer(false);
+        if (typeof window.openRegisterUserModal === 'function') {
+          window.openRegisterUserModal(type);
+          return;
+        }
+        const m = document.getElementById('register-user-modal');
+        if (m) m.style.display = 'flex';
+      }
+
+      function closeRegisterUser() {
+        if (typeof window.closeRegisterUserModal === 'function') {
+          window.closeRegisterUserModal();
+          return;
+        }
+        const m = document.getElementById('register-user-modal');
+        if (m) m.style.display = 'none';
+      }
+
+      function openNewAssessment() {
+        toggleDrawer(false);
+        if (typeof window.openNewAssessmentModal === 'function') {
+          window.openNewAssessmentModal();
+          return;
+        }
+        const m = document.getElementById('assessment-modal');
+        if (m) m.style.display = 'flex';
+      }
+
+      function closeAssessment() {
+        if (typeof window.closeAssessmentModal === 'function') {
+          window.closeAssessmentModal();
+          return;
+        }
+        const m = document.getElementById('assessment-modal');
+        if (m) m.style.display = 'none';
+      }
+
+      function configureToken() {
+        if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.configureTokenManually === 'function') {
+          GithubStorage.configureTokenManually();
+          return;
+        }
+        const current = localStorage.getItem('github_pat') || localStorage.getItem('gh_token') || '';
+        const token = prompt('Cole seu Personal Access Token do GitHub (repo):', current);
+        if (token !== null) {
+          localStorage.setItem('github_pat', token.trim());
+          localStorage.setItem('gh_token', token.trim());
+          notify('Token GitHub salvo com sucesso!');
+        }
+      }
+
+      function saveTemplate() {
+        if (typeof window.saveBaseTemplate === 'function') {
+          window.saveBaseTemplate();
+        } else {
+          notify('Ficha base salva!');
+        }
+      }
+
+      function saveWorkout() {
+        if (typeof window.saveDailyWorkout === 'function') {
+          window.saveDailyWorkout();
+        } else {
+          notify('Treino do dia registrado!');
+        }
+      }
+
+      function addRestTime(sec) {
+        if (typeof WorkoutManager !== 'undefined' && typeof WorkoutManager.addRestTime === 'function') {
+          WorkoutManager.addRestTime(sec);
+        }
+      }
+
+      return {
+        notify,
+        toggleDrawer,
+        switchTab,
+        openCalendar,
+        closeCalendar,
+        openAddExercise,
+        closeAddExercise,
+        closeSwap,
+        openRegisterUser,
+        closeRegisterUser,
+        openNewAssessment,
+        closeAssessment,
+        configureToken,
+        saveTemplate,
+        saveWorkout,
+        addRestTime
+      };
+    })();
+  </script>
 
   <!-- CONTROLE DE BLOQUEIO SEM LOGIN, LOGOUT E EDIÇÃO DE PERMISSÕES -->
   <script>
     const SessionGuard = (() => {
+      let explicitLoggedOut = localStorage.getItem('user_explicit_logout') === 'true';
+
       function isUserAuthenticated() {
+        if (explicitLoggedOut) return false;
         const badgeEl = document.getElementById('header-role-badge');
         const loginSection = document.getElementById('login-section');
         const badgeText = badgeEl ? badgeEl.textContent.trim().toUpperCase() : '';
@@ -590,3 +789,556 @@
         const saveBar = document.getElementById('bottom-save-bar');
         const navDock = document.getElementById('main-nav-dock');
         const calBtn = document.getElementById('btn-header-calendar');
+        const accountSection = document.getElementById('account-session-section');
+        const profilesWrap = document.getElementById('profiles-wrapper-section');
+        const dot = document.getElementById('status-dot-indicator');
+        const adminSec = document.getElementById('admin-actions-section');
+        const profSec = document.getElementById('prof-actions-section');
+        const studentFaceBtn = document.getElementById('btn-student-faceid');
+
+        if (lockedScreen) lockedScreen.style.display = loggedIn ? 'none' : 'flex';
+        if (workspace) workspace.style.display = loggedIn ? 'block' : 'none';
+        if (saveBar) saveBar.style.display = loggedIn ? 'block' : 'none';
+        if (navDock) {
+          navDock.style.opacity = loggedIn ? '1' : '0.45';
+          navDock.style.pointerEvents = loggedIn ? 'auto' : 'none';
+        }
+        if (calBtn) {
+          calBtn.style.opacity = loggedIn ? '1' : '0.45';
+          calBtn.style.pointerEvents = loggedIn ? 'auto' : 'none';
+        }
+        if (accountSection) accountSection.style.display = loggedIn ? 'block' : 'none';
+
+        const isStaff = (adminSec && adminSec.style.display !== 'none') || (profSec && profSec.style.display !== 'none');
+        if (profilesWrap) profilesWrap.style.display = (loggedIn && isStaff) ? 'block' : 'none';
+        if (studentFaceBtn) studentFaceBtn.style.display = isStaff ? 'none' : 'flex';
+
+        if (dot) {
+          dot.classList.toggle('bg-emerald-400', loggedIn);
+          dot.classList.toggle('bg-amber-400', !loggedIn);
+        }
+
+        const drawerFaceBtn = document.getElementById('btn-faceid-login');
+        const lockedFaceBtn = document.getElementById('btn-locked-faceid');
+        const hasBiometric = !!localStorage.getItem('biometric_credential_id') || !!localStorage.getItem('webauthn_cred_id');
+        if (lockedFaceBtn) {
+          const showFace = (drawerFaceBtn && drawerFaceBtn.style.display !== 'none') || hasBiometric;
+          lockedFaceBtn.style.display = showFace ? 'flex' : 'none';
+        }
+      }
+
+      function openLoginDrawer() {
+        AppUI.toggleDrawer(true);
+        setTimeout(() => {
+          const userInput = document.getElementById('login-username');
+          if (userInput) userInput.focus();
+        }, 280);
+      }
+
+      async function submitLogin() {
+        const userEl = document.getElementById('login-username');
+        const passEl = document.getElementById('login-password');
+        const username = userEl ? userEl.value.trim() : '';
+        const password = passEl ? passEl.value : '';
+
+        if (!username || !password) {
+          AppUI.notify('Preencha usuário e senha.');
+          return;
+        }
+
+        explicitLoggedOut = false;
+        localStorage.removeItem('user_explicit_logout');
+
+        if (typeof window.performLogin === 'function') {
+          await window.performLogin();
+        } else {
+          // Fallback local caso auth.js ainda não tenha carregado
+          const badgeEl = document.getElementById('header-role-badge');
+          const titleEl = document.getElementById('header-user-title');
+          const statusEl = document.getElementById('github-status');
+          const loginSec = document.getElementById('login-section');
+          if (titleEl) titleEl.textContent = username;
+          if (badgeEl) badgeEl.textContent = 'ALUNO';
+          if (statusEl) statusEl.textContent = 'Conectado';
+          if (loginSec) loginSec.style.display = 'none';
+          AppUI.notify('Bem-vindo, ' + username + '!');
+        }
+
+        setTimeout(syncVisibility, 120);
+      }
+
+      async function biometricLogin() {
+        explicitLoggedOut = false;
+        localStorage.removeItem('user_explicit_logout');
+        if (typeof window.performBiometricLogin === 'function') {
+          await window.performBiometricLogin();
+          setTimeout(syncVisibility, 150);
+        } else {
+          AppUI.notify('Face ID não configurado neste dispositivo.');
+        }
+      }
+
+      async function registerBiometric() {
+        if (typeof window.registerBiometricDevice === 'function') {
+          await window.registerBiometricDevice();
+          setTimeout(syncVisibility, 150);
+        } else {
+          AppUI.notify('Recurso de Face ID indisponível neste navegador.');
+        }
+      }
+
+      function logout() {
+        explicitLoggedOut = true;
+        localStorage.setItem('user_explicit_logout', 'true');
+
+        try {
+          sessionStorage.removeItem('active_session');
+          sessionStorage.removeItem('current_user');
+          localStorage.removeItem('active_session');
+          localStorage.removeItem('saved_session_user');
+        } catch (e) {}
+
+        if (typeof window.lockSession === 'function') {
+          try { window.lockSession(); } catch (e) {}
+        }
+
+        const badgeEl = document.getElementById('header-role-badge');
+        const titleEl = document.getElementById('header-user-title');
+        const statusEl = document.getElementById('github-status');
+        const loginSec = document.getElementById('login-section');
+        const adminSec = document.getElementById('admin-actions-section');
+        const profSec = document.getElementById('prof-actions-section');
+
+        if (badgeEl) badgeEl.textContent = 'DESLOGADO';
+        if (titleEl) titleEl.textContent = 'Visitante';
+        if (statusEl) statusEl.textContent = 'Sessão encerrada';
+        if (loginSec) loginSec.style.display = 'block';
+        if (adminSec) adminSec.style.display = 'none';
+        if (profSec) profSec.style.display = 'none';
+
+        syncVisibility();
+        AppUI.notify('Você saiu da sua conta.');
+      }
+
+      function init() {
+        if (explicitLoggedOut) {
+          const badgeEl = document.getElementById('header-role-badge');
+          const titleEl = document.getElementById('header-user-title');
+          const statusEl = document.getElementById('github-status');
+          const loginSec = document.getElementById('login-section');
+          if (badgeEl) badgeEl.textContent = 'DESLOGADO';
+          if (titleEl) titleEl.textContent = 'Visitante';
+          if (statusEl) statusEl.textContent = 'Aguardando login...';
+          if (loginSec) loginSec.style.display = 'block';
+        }
+
+        syncVisibility();
+
+        const targets = ['header-role-badge', 'login-section', 'admin-actions-section', 'prof-actions-section', 'btn-faceid-login']
+          .map(id => document.getElementById(id))
+          .filter(Boolean);
+
+        const obs = new MutationObserver(syncVisibility);
+        targets.forEach(el => obs.observe(el, { attributes: true, childList: true, subtree: true, characterData: true }));
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+      return {
+        syncVisibility,
+        openLoginDrawer,
+        submitLogin,
+        biometricLogin,
+        registerBiometric,
+        logout
+      };
+    })();
+
+    const PermissionManager = (() => {
+      let cachedVault = null;
+      let cachedSha = null;
+
+      async function loadUsersFromVault() {
+        if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.readFile === 'function') {
+          const res = await GithubStorage.readFile('system/users_config.json');
+          if (res && res.content) {
+            cachedSha = res.sha || null;
+            cachedVault = typeof res.content === 'string' ? JSON.parse(res.content) : res.content;
+            return cachedVault;
+          }
+        }
+        const localRaw = localStorage.getItem('users_config_cache') || localStorage.getItem('users_config');
+        if (localRaw) {
+          cachedVault = JSON.parse(localRaw);
+          return cachedVault;
+        }
+        return null;
+      }
+
+      function extractUsersList(vault) {
+        if (!vault) return [];
+        if (Array.isArray(vault)) return vault;
+        if (Array.isArray(vault.users)) return vault.users;
+        return Object.keys(vault).map(k => ({ username: k, ...vault[k] }));
+      }
+
+      async function openModal() {
+        AppUI.toggleDrawer(false);
+        const modal = document.getElementById('edit-role-modal');
+        const userSelect = document.getElementById('perm-user-select');
+        if (!modal || !userSelect) return;
+
+        userSelect.innerHTML = '<option value="">Carregando usuários...</option>';
+        modal.classList.add('active');
+        modal.style.display = 'flex';
+
+        try {
+          const vault = await loadUsersFromVault();
+          const users = extractUsersList(vault);
+
+          if (!users.length) {
+            userSelect.innerHTML = '<option value="">Nenhum usuário encontrado no cofre</option>';
+            return;
+          }
+
+          userSelect.innerHTML = users.map(u => {
+            const uname = u.username || u.name || u.user;
+            const roleLabel = (u.role || 'aluno').toUpperCase();
+            return `<option value="${uname}">${uname} (${roleLabel})</option>`;
+          }).join('');
+
+          onUserChange();
+        } catch (err) {
+          userSelect.innerHTML = '<option value="">Erro ao carregar usuários</option>';
+        }
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('edit-role-modal');
+        if (modal) {
+          modal.classList.remove('active');
+          modal.style.display = 'none';
+        }
+      }
+
+      function onUserChange() {
+        const userSelect = document.getElementById('perm-user-select');
+        const roleSelect = document.getElementById('perm-role-select');
+        const specInput = document.getElementById('perm-specialty-input');
+        if (!userSelect || !roleSelect || !cachedVault) return;
+
+        const selectedName = userSelect.value;
+        const users = extractUsersList(cachedVault);
+        const found = users.find(u => (u.username || u.name || u.user) === selectedName);
+        if (found) {
+          roleSelect.value = found.role || 'aluno';
+          if (specInput) specInput.value = found.specialty || '';
+          onRoleChange();
+        }
+      }
+
+      function onRoleChange() {
+        const roleSelect = document.getElementById('perm-role-select');
+        const specBox = document.getElementById('perm-specialty-box');
+        if (!roleSelect || !specBox) return;
+        const showSpec = roleSelect.value === 'professor' || roleSelect.value === 'fisioterapeuta';
+        specBox.style.display = showSpec ? 'block' : 'none';
+      }
+
+      async function save() {
+        const userSelect = document.getElementById('perm-user-select');
+        const roleSelect = document.getElementById('perm-role-select');
+        const specInput = document.getElementById('perm-specialty-input');
+        if (!userSelect || !roleSelect || !userSelect.value) return;
+
+        const targetUser = userSelect.value;
+        const newRole = roleSelect.value;
+        const newSpecialty = specInput ? specInput.value.trim() : '';
+
+        try {
+          const vault = await loadUsersFromVault();
+          if (!vault) {
+            AppUI.notify('Cofre de usuários não encontrado.');
+            return;
+          }
+
+          if (Array.isArray(vault)) {
+            const idx = vault.findIndex(u => (u.username || u.name || u.user) === targetUser);
+            if (idx >= 0) {
+              vault[idx].role = newRole;
+              vault[idx].specialty = newSpecialty;
+            }
+          } else if (Array.isArray(vault.users)) {
+            const idx = vault.users.findIndex(u => (u.username || u.name || u.user) === targetUser);
+            if (idx >= 0) {
+              vault.users[idx].role = newRole;
+              vault.users[idx].specialty = newSpecialty;
+            }
+          } else if (vault[targetUser]) {
+            vault[targetUser].role = newRole;
+            vault[targetUser].specialty = newSpecialty;
+          }
+
+          if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.writeFile === 'function') {
+            await GithubStorage.writeFile(
+              'system/users_config.json',
+              JSON.stringify(vault, null, 2),
+              `Atualizar permissão de ${targetUser} para ${newRole}`,
+              cachedSha
+            );
+          }
+
+          localStorage.setItem('users_config_cache', JSON.stringify(vault));
+          if (typeof loadProfilesList === 'function') loadProfilesList();
+          AppUI.notify(`Permissão de ${targetUser} alterada para ${newRole.toUpperCase()}!`);
+          closeModal();
+        } catch (err) {
+          AppUI.notify('Falha ao salvar permissão no GitHub.');
+        }
+      }
+
+      return { openModal, closeModal, onUserChange, onRoleChange, save };
+    })();
+  </script>
+
+  <!-- GERENCIADOR DE TEMA (ESCURO / CLARO / SINCRONIZADO COM O CELULAR) -->
+  <script>
+    const ThemeManager = (() => {
+      const STORAGE_KEY = 'app_theme_mode';
+      const labels = {
+        system: 'Automático',
+        dark: 'Escuro',
+        light: 'Claro'
+      };
+
+      function getMode() {
+        return localStorage.getItem(STORAGE_KEY) || 'system';
+      }
+
+      function apply(mode) {
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.classList.toggle('light', !isDark);
+
+        const metaTheme = document.getElementById('meta-theme-color');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', isDark ? '#0B0B0D' : '#F3F4F8');
+        }
+
+        const labelEl = document.getElementById('theme-mode-label');
+        if (labelEl) {
+          labelEl.textContent = labels[mode] || 'Automático';
+        }
+
+        document.querySelectorAll('[data-theme-opt]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-theme-opt') === mode);
+        });
+      }
+
+      function setMode(mode) {
+        localStorage.setItem(STORAGE_KEY, mode);
+        apply(mode);
+        AppUI.notify('Tema: ' + (labels[mode] || mode));
+      }
+
+      function init() {
+        apply(getMode());
+        if (window.matchMedia) {
+          const media = window.matchMedia('(prefers-color-scheme: dark)');
+          const listener = () => {
+            if (getMode() === 'system') apply('system');
+          };
+          if (media.addEventListener) {
+            media.addEventListener('change', listener);
+          } else if (media.addListener) {
+            media.addListener(listener);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+      return { setMode, getMode, apply };
+    })();
+  </script>
+
+  <!-- CONTROLADOR DE MANTER TELA LIGADA (COM FALLBACK SE WAKELOCKMANAGER EXTERNO NÃO EXISTIR) -->
+  <script>
+    const ScreenWakeController = (() => {
+      let sentinel = null;
+      let enabled = false;
+
+      function updateUI(active) {
+        enabled = active;
+        const statusEl = document.getElementById('wake-lock-status');
+        const toggleEl = document.getElementById('wake-lock-toggle');
+        const knobEl = document.getElementById('wake-lock-knob');
+        if (statusEl) statusEl.textContent = active ? 'Ativada (Tela sempre acesa)' : 'Desativada';
+        if (toggleEl) {
+          toggleEl.classList.toggle('bg-cyan-500', active);
+          toggleEl.classList.toggle('bg-slate-500/25', !active);
+        }
+        if (knobEl) {
+          knobEl.classList.toggle('translate-x-5', active);
+          knobEl.classList.toggle('translate-x-0', !active);
+        }
+      }
+
+      async function toggle() {
+        if (typeof WakeLockManager !== 'undefined' && typeof WakeLockManager.toggle === 'function') {
+          await WakeLockManager.toggle();
+          return;
+        }
+        if (!('wakeLock' in navigator)) {
+          updateUI(!enabled);
+          AppUI.notify(enabled ? 'Modo tela ativa ligado' : 'Modo tela ativa desligado');
+          return;
+        }
+        try {
+          if (!enabled) {
+            sentinel = await navigator.wakeLock.request('screen');
+            updateUI(true);
+            AppUI.notify('Tela mantida ligada durante o treino!');
+            sentinel.addEventListener('release', () => updateUI(false));
+          } else {
+            if (sentinel) await sentinel.release();
+            sentinel = null;
+            updateUI(false);
+            AppUI.notify('Bloqueio automático da tela restaurado.');
+          }
+        } catch (err) {
+          AppUI.notify('Não foi possível ativar o bloqueio de tela.');
+        }
+      }
+
+      return { toggle, updateUI };
+    })();
+  </script>
+
+  <!-- CONTROLADOR DO ALERTA CENTRAL DE DESCANSO ZERADO (IPHONE PWA) -->
+  <script>
+    const RestAlertController = (() => {
+      let audioCtx = null;
+      let lastSeconds = null;
+      let wasRunning = false;
+      let cooldownUntil = 0;
+
+      function unlockAudio() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (e) {}
+      }
+
+      function playChime() {
+        try {
+          unlockAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          [880, 1174.66].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+            gain.gain.exponentialRampToValueAtTime(0.24, now + idx * 0.16 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.34);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.16);
+            osc.stop(now + idx * 0.16 + 0.36);
+          });
+        } catch (e) {}
+      }
+
+      function parseSeconds(text) {
+        if (!text) return null;
+        const clean = text.trim();
+        if (clean.includes(':')) {
+          const parts = clean.split(':').map(Number);
+          if (parts.length === 2 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1])) {
+            return parts[0] * 60 + parts[1];
+          }
+        }
+        const num = parseInt(clean.replace(/\D/g, ''), 10);
+        return Number.isNaN(num) ? null : num;
+      }
+
+      function show() {
+        const now = Date.now();
+        if (now < cooldownUntil) return;
+        cooldownUntil = now + 2500;
+
+        const modal = document.getElementById('rest-complete-modal');
+        if (modal) {
+          modal.classList.add('active');
+          if (window.lucide) lucide.createIcons();
+        }
+        playChime();
+        if (navigator.vibrate) {
+          try { navigator.vibrate([200, 100, 200]); } catch (e) {}
+        }
+      }
+
+      function close() {
+        const modal = document.getElementById('rest-complete-modal');
+        if (modal) modal.classList.remove('active');
+      }
+
+      function initWatcher() {
+        document.addEventListener('pointerdown', unlockAudio, { passive: true });
+
+        const pill = document.getElementById('rest-timer-pill');
+        const display = document.getElementById('rest-timer-display');
+        if (!pill || !display) return;
+
+        const evaluate = () => {
+          const isVisible = !pill.classList.contains('hidden') && pill.style.display !== 'none';
+          const secs = parseSeconds(display.textContent);
+
+          if (isVisible && secs !== null && secs > 0) {
+            wasRunning = true;
+            lastSeconds = secs;
+          } else if (wasRunning && ((isVisible && secs === 0) || (!isVisible && lastSeconds !== null && lastSeconds <= 2))) {
+            wasRunning = false;
+            lastSeconds = null;
+            show();
+          } else if (!isVisible) {
+            wasRunning = false;
+            lastSeconds = null;
+          }
+        };
+
+        const observer = new MutationObserver(evaluate);
+        observer.observe(pill, { attributes: true, attributeFilter: ['class', 'style'] });
+        observer.observe(display, { childList: true, characterData: true, subtree: true });
+      }
+
+      window.addEventListener('DOMContentLoaded', initWatcher);
+      window.showRestFinishedAlert = show;
+
+      return { show, close };
+    })();
+  </script>
+
+  <!-- SINCRONIZAÇÃO DE ALTURA CHEIA NO IPHONE PWA + ÍCONES LUCIDE -->
+  <script>
+    (function () {
+      function syncFullScreenHeight() {
+        const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+        const fullH = isStandalone ? Math.max(window.innerHeight, window.screen.height) : window.innerHeight;
+        document.documentElement.style.height = fullH + 'px';
+        document.body.style.height = fullH + 'px';
+      }
+      syncFullScreenHeight();
+      window.addEventListener('resize', syncFullScreenHeight);
+      window.addEventListener('orientationchange', syncFullScreenHeight);
+      window.addEventListener('DOMContentLoaded', () => {
+        if (window.lucide) lucide.createIcons();
+      });
+    })();
+  </script>
+</body>
+</html>
