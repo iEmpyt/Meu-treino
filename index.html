@@ -11,13 +11,13 @@
   <meta id="meta-theme-color" name="theme-color" content="#0B0B0D">
 
   <!-- ÍCONE OFICIAL PARA TELA DE INÍCIO DO IPHONE (IOS) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=17">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=17">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=18">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=18">
 
   <!-- FAVICON E MANIFEST PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=17">
-  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=17">
-  <link rel="manifest" href="./manifest.json?v=17">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=18">
+  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=18">
+  <link rel="manifest" href="./manifest.json?v=18">
 
   <!-- APLICAR TEMA ANTES DA RENDERIZAÇÃO PARA EVITAR PISCAR -->
   <script>
@@ -58,7 +58,24 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="stylesheet" href="css/custom.css?v=17">
+  <link rel="stylesheet" href="css/custom.css?v=18">
+
+  <!-- PROTEÇÃO CONTRA CAMADAS INVISÍVEIS BLOQUEANDO TOQUES -->
+  <style>
+    .modal-overlay:not(.active):not([style*="display: flex"]),
+    .drawer-overlay:not(.active),
+    .rest-alert-overlay:not(.active) {
+      pointer-events: none !important;
+      visibility: hidden !important;
+    }
+    .modal-overlay.active,
+    .modal-overlay[style*="display: flex"],
+    .drawer-overlay.active,
+    .rest-alert-overlay.active {
+      pointer-events: auto !important;
+      visibility: visible !important;
+    }
+  </style>
 </head>
 <body class="app-body flex flex-col overflow-hidden antialiased selection:bg-cyan-400/30">
 
@@ -136,7 +153,7 @@
 
         <div class="flex items-center justify-center">
           <div class="glass-icon-btn w-12 h-12 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src="./assets/apple-touch-icon.png?v=17" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <img src="./assets/apple-touch-icon.png?v=18" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div style="display: none;" class="w-full h-full items-center justify-center text-brandCyan">
               <i data-lucide="activity" class="w-5 h-5"></i>
             </div>
@@ -255,7 +272,7 @@
       <div>
         <div class="flex items-center justify-between pb-3 mb-3 drawer-divider">
           <div class="flex items-center gap-2.5">
-            <img src="./assets/apple-touch-icon.png?v=17" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
+            <img src="./assets/apple-touch-icon.png?v=18" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
             <h2 class="text-sm font-black tracking-tight app-text-primary">Painel do Sistema</h2>
           </div>
           <button type="button" onclick="AppUI.toggleDrawer(false)" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center app-text-secondary cursor-pointer">
@@ -444,7 +461,7 @@
     <div class="modal-sheet max-w-lg w-full" onclick="event.stopPropagation()">
       <h3 class="text-base font-black app-text-primary mb-1">Cadastrar Exercício & Vídeo</h3>
       <p class="text-xs app-text-secondary mb-3.5 leading-relaxed">
-        Salva na biblioteca JSON do servidor e vincula o vídeo demonstrativo ao botão do exercício na ficha.
+        Salva na biblioteca do servidor e vincula o vídeo demonstrativo ao botão do exercício na ficha.
       </p>
 
       <form onsubmit="event.preventDefault(); ExerciseLibrary.saveExercise();" autocomplete="off">
@@ -486,7 +503,7 @@
           <input type="text" id="lib-ex-notes" class="field-input" placeholder="Ex: Manter escápulas retraídas e controlar a descida">
         </div>
 
-        <button type="submit" id="btn-save-lib-ex" class="modal-btn-primary cursor-pointer">Salvar Exercício no JSON</button>
+        <button type="submit" id="btn-save-lib-ex" class="modal-btn-primary cursor-pointer">Salvar Exercício</button>
         <button type="button" onclick="ExerciseLibrary.closeModal()" class="modal-btn-ghost cursor-pointer">Cancelar</button>
       </form>
 
@@ -659,14 +676,14 @@
   </div>
 
   <!-- SCRIPTS MODULARES -->
-  <script src="js/config.js?v=17"></script>
-  <script src="js/github-storage.js?v=17"></script>
-  <script src="js/auth.js?v=17"></script>
-  <script src="js/workout.js?v=17"></script>
-  <script src="js/assessment.js?v=17"></script>
-  <script src="js/app.js?v=17"></script>
+  <script src="js/config.js?v=18"></script>
+  <script src="js/github-storage.js?v=18"></script>
+  <script src="js/auth.js?v=18"></script>
+  <script src="js/workout.js?v=18"></script>
+  <script src="js/assessment.js?v=18"></script>
+  <script src="js/app.js?v=18"></script>
 
-  <!-- REPOSITÓRIO UNIFICADO DE USUÁRIOS (LÊ TODAS AS FONTES DO COFRE E GARANTE LISTA COMPLETA) -->
+  <!-- REPOSITÓRIO UNIFICADO DE USUÁRIOS -->
   <script>
     const UsersRepository = (() => {
       let lastSha = null;
@@ -708,7 +725,6 @@
       }
 
       async function fetchVault() {
-        // 1. Tentar via GithubStorage (API autenticada)
         if (typeof GithubStorage !== 'undefined') {
           const reader = GithubStorage.readFile || GithubStorage.getFile || GithubStorage.loadJson;
           if (typeof reader === 'function') {
@@ -730,7 +746,6 @@
           }
         }
 
-        // 2. Tentar fetch direto relativo (repositório público / Cloudflare Pages)
         try {
           const resp = await fetch('./system/users_config.json?t=' + Date.now(), { cache: 'no-store' });
           if (resp.ok) {
@@ -744,7 +759,6 @@
           }
         } catch (e) {}
 
-        // 3. Tentar variáveis em memória do auth.js ou perfis renderizados no DOM
         const globalCandidates = [
           window.usersConfig,
           window.USERS_CONFIG,
@@ -756,7 +770,6 @@
           if (list.length) return { raw: cand, users: list, sha: lastSha };
         }
 
-        // 4. Varrer chaves do localStorage
         const storageKeys = [
           'users_config_cache',
           'users_config',
@@ -775,7 +788,6 @@
           } catch (e) {}
         }
 
-        // 5. Extrair dos cards já renderizados em #profiles-container como último recurso
         const domUsers = [];
         document.querySelectorAll('#profiles-container [data-username], #profiles-container button, #profiles-container .profile-item').forEach(el => {
           const uname = el.getAttribute('data-username') || el.textContent.trim().split('\n')[0].trim();
@@ -828,9 +840,9 @@
       const LOCAL_KEY = 'exercises_library_cache';
       let libraryItems = [];
       let librarySha = null;
+      let isInjecting = false;
 
       async function loadLibrary() {
-        // 1. Ler do GitHub via GithubStorage
         if (typeof GithubStorage !== 'undefined') {
           const reader = GithubStorage.readFile || GithubStorage.getFile || GithubStorage.loadJson;
           if (typeof reader === 'function') {
@@ -852,7 +864,6 @@
           }
         }
 
-        // 2. Ler via fetch estático
         try {
           const resp = await fetch('./' + FILE_PATH + '?t=' + Date.now(), { cache: 'no-store' });
           if (resp.ok) {
@@ -866,7 +877,6 @@
           }
         } catch (e) {}
 
-        // 3. Fallback localStorage
         try {
           const cached = localStorage.getItem(LOCAL_KEY);
           if (cached) libraryItems = JSON.parse(cached);
@@ -934,7 +944,6 @@
           }
         }
 
-        // Fallback URL local de sessão caso não haja token configurado
         return URL.createObjectURL(file);
       }
 
@@ -1042,13 +1051,13 @@
           if (fileEl) fileEl.value = '';
           if (notesEl) notesEl.value = '';
 
-          AppUI.notify('Exercício e vídeo salvos no JSON!');
+          AppUI.notify('Exercício e vídeo salvos!');
         } catch (err) {
           AppUI.notify('Erro ao salvar exercício no servidor.');
         } finally {
           if (btn) {
             btn.disabled = false;
-            btn.textContent = 'Salvar Exercício no JSON';
+            btn.textContent = 'Salvar Exercício';
           }
         }
       }
@@ -1096,19 +1105,16 @@
       function buildEmbedHtml(url) {
         if (!url) return '<p class="text-xs text-white/70 p-4">Nenhum vídeo vinculado.</p>';
 
-        // YouTube (watch, youtu.be, shorts)
         const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
         if (ytMatch && ytMatch[1]) {
           return `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0" title="Demonstração" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
         }
 
-        // Vimeo
         const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
         if (vimeoMatch && vimeoMatch[1]) {
           return `<iframe class="w-full h-full" src="https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
         }
 
-        // Arquivo MP4 / MOV / WEBM direto no servidor
         return `<video class="w-full h-full object-contain bg-black" src="${url}" controls autoplay playsinline></video>`;
       }
 
@@ -1157,14 +1163,14 @@
         return libraryItems.find(item => item.videoUrl && item.name.trim().toLowerCase() === clean) || null;
       }
 
-      // INJETA AUTOMATICAMENTE O BOTÃO DE VÍDEO EM CADA CARD DE EXERCÍCIO NA FICHA
       function injectVideoButtonsInCards() {
         const lists = document.querySelectorAll('#list-A, #list-B, #list-C');
+        let addedAny = false;
+
         lists.forEach(list => {
           Array.from(list.children).forEach(card => {
             if (card.querySelector('.btn-ex-video-lightbox')) return;
 
-            // Localizar título do exercício dentro do card
             const heading = card.querySelector('h3, h4, .exercise-title, [data-ex-name]');
             const rawTitle = heading
               ? (heading.getAttribute('data-ex-name') || heading.textContent.trim())
@@ -1176,7 +1182,6 @@
 
             if (!inlineVideo) return;
 
-            // Inserir botão discreto com ícone de play na barra superior de ações do card
             const actionRow = card.querySelector('.flex.items-center.gap-1, .flex.items-center.gap-1\\.5, .flex.items-center.justify-end');
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -1193,10 +1198,11 @@
             } else {
               card.appendChild(btn);
             }
+            addedAny = true;
           });
         });
 
-        if (window.lucide) lucide.createIcons();
+        if (addedAny && window.lucide) lucide.createIcons();
       }
 
       async function init() {
@@ -1204,8 +1210,15 @@
         injectVideoButtonsInCards();
 
         const lists = ['list-A', 'list-B', 'list-C'].map(id => document.getElementById(id)).filter(Boolean);
-        const obs = new MutationObserver(() => injectVideoButtonsInCards());
-        lists.forEach(el => obs.observe(el, { childList: true, subtree: true }));
+        const obs = new MutationObserver(() => {
+          if (isInjecting) return;
+          isInjecting = true;
+          requestAnimationFrame(() => {
+            injectVideoButtonsInCards();
+            isInjecting = false;
+          });
+        });
+        lists.forEach(el => obs.observe(el, { childList: true }));
       }
 
       window.addEventListener('DOMContentLoaded', init);
@@ -1311,12 +1324,10 @@
         }
 
         try {
-          // 1. Se o auth.js possuir função nativa de criação com PBKDF2/AES-256, executa primeiro
           if (typeof window.confirmRegisterUser === 'function') {
             await window.confirmRegisterUser();
           }
 
-          // 2. Garantir persistência estruturada do nível e do profissional vinculado no cofre
           const { raw, users } = await UsersRepository.fetchVault();
           const existingIdx = users.findIndex(u => u.username.toLowerCase() === username.toLowerCase());
 
@@ -1432,7 +1443,10 @@
           return;
         }
         const m = document.getElementById('calendar-modal');
-        if (m) m.style.display = 'flex';
+        if (m) {
+          m.classList.add('active');
+          m.style.display = 'flex';
+        }
       }
 
       function closeCalendar() {
@@ -1441,7 +1455,10 @@
           return;
         }
         const m = document.getElementById('calendar-modal');
-        if (m) m.style.display = 'none';
+        if (m) {
+          m.classList.remove('active');
+          m.style.display = 'none';
+        }
       }
 
       async function openAddExercise() {
@@ -1453,7 +1470,10 @@
           return;
         }
         const m = document.getElementById('add-modal');
-        if (m) m.style.display = 'flex';
+        if (m) {
+          m.classList.add('active');
+          m.style.display = 'flex';
+        }
       }
 
       function closeAddExercise() {
@@ -1462,7 +1482,10 @@
           return;
         }
         const m = document.getElementById('add-modal');
-        if (m) m.style.display = 'none';
+        if (m) {
+          m.classList.remove('active');
+          m.style.display = 'none';
+        }
       }
 
       function closeSwap() {
@@ -1471,7 +1494,10 @@
           return;
         }
         const m = document.getElementById('swap-modal');
-        if (m) m.style.display = 'none';
+        if (m) {
+          m.classList.remove('active');
+          m.style.display = 'none';
+        }
       }
 
       function openNewAssessment() {
@@ -1481,7 +1507,10 @@
           return;
         }
         const m = document.getElementById('assessment-modal');
-        if (m) m.style.display = 'flex';
+        if (m) {
+          m.classList.add('active');
+          m.style.display = 'flex';
+        }
       }
 
       function closeAssessment() {
@@ -1490,7 +1519,10 @@
           return;
         }
         const m = document.getElementById('assessment-modal');
-        if (m) m.style.display = 'none';
+        if (m) {
+          m.classList.remove('active');
+          m.style.display = 'none';
+        }
       }
 
       function configureToken() {
@@ -1552,6 +1584,7 @@
   <script>
     const SessionGuard = (() => {
       let explicitLoggedOut = localStorage.getItem('user_explicit_logout') === 'true';
+      let isSyncing = false;
 
       function isUserAuthenticated() {
         if (explicitLoggedOut) return false;
@@ -1613,6 +1646,15 @@
         }
       }
 
+      function safeSync() {
+        if (isSyncing) return;
+        isSyncing = true;
+        requestAnimationFrame(() => {
+          syncVisibility();
+          isSyncing = false;
+        });
+      }
+
       function openLoginDrawer() {
         AppUI.toggleDrawer(true);
         setTimeout(() => {
@@ -1650,7 +1692,7 @@
         }
 
         setTimeout(() => {
-          syncVisibility();
+          safeSync();
           ExerciseLibrary.injectVideoButtonsInCards();
         }, 160);
       }
@@ -1661,7 +1703,7 @@
         if (typeof window.performBiometricLogin === 'function') {
           await window.performBiometricLogin();
           setTimeout(() => {
-            syncVisibility();
+            safeSync();
             ExerciseLibrary.injectVideoButtonsInCards();
           }, 180);
         } else {
@@ -1672,7 +1714,7 @@
       async function registerBiometric() {
         if (typeof window.registerBiometricDevice === 'function') {
           await window.registerBiometricDevice();
-          setTimeout(syncVisibility, 150);
+          setTimeout(safeSync, 150);
         } else {
           AppUI.notify('Recurso de Face ID indisponível neste navegador.');
         }
@@ -1707,7 +1749,7 @@
         if (adminSec) adminSec.style.display = 'none';
         if (profSec) profSec.style.display = 'none';
 
-        syncVisibility();
+        safeSync();
         AppUI.notify('Você saiu da sua conta.');
       }
 
@@ -1723,19 +1765,19 @@
           if (loginSec) loginSec.style.display = 'block';
         }
 
-        syncVisibility();
+        safeSync();
 
         const targets = ['header-role-badge', 'login-section', 'admin-actions-section', 'prof-actions-section', 'btn-faceid-login']
           .map(id => document.getElementById(id))
           .filter(Boolean);
 
-        const obs = new MutationObserver(syncVisibility);
-        targets.forEach(el => obs.observe(el, { attributes: true, childList: true, subtree: true, characterData: true }));
+        const obs = new MutationObserver(safeSync);
+        targets.forEach(el => obs.observe(el, { attributes: true, attributeFilter: ['style', 'class'], childList: true }));
       }
 
       window.addEventListener('DOMContentLoaded', init);
       return {
-        syncVisibility,
+        syncVisibility: safeSync,
         openLoginDrawer,
         submitLogin,
         biometricLogin,
@@ -1745,7 +1787,6 @@
     })();
 
     const PermissionManager = (() => {
-      let cachedVault = null;
       let cachedUsers = [];
 
       async function openModal() {
@@ -1760,8 +1801,7 @@
         modal.style.display = 'flex';
 
         try {
-          const { raw, users } = await UsersRepository.fetchVault();
-          cachedVault = raw;
+          const { users } = await UsersRepository.fetchVault();
           cachedUsers = users;
 
           if (!users.length) {
