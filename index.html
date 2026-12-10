@@ -11,13 +11,13 @@
   <meta id="meta-theme-color" name="theme-color" content="#0B0B0D">
 
   <!-- ÍCONE OFICIAL PARA TELA DE INÍCIO DO IPHONE (IOS) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=22">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=22">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=23">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=23">
 
   <!-- FAVICON E MANIFEST PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=22">
-  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=22">
-  <link rel="manifest" href="./manifest.json?v=22">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=23">
+  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=23">
+  <link rel="manifest" href="./manifest.json?v=23">
 
   <!-- APLICAR TEMA ANTES DA RENDERIZAÇÃO PARA EVITAR PISCAR -->
   <script>
@@ -58,7 +58,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="stylesheet" href="css/custom.css?v=22">
+  <link rel="stylesheet" href="css/custom.css?v=23">
 
   <!-- PROTEÇÃO CONTRA CAMADAS INVISÍVEIS E ESTILO COMPACTO DAS ABAS SEMANAIS -->
   <style>
@@ -76,8 +76,8 @@
       visibility: visible !important;
     }
     #main-nav-dock .nav-pill {
-      padding-left: 0.25rem !important;
-      padding-right: 0.25rem !important;
+      padding-left: 0.2rem !important;
+      padding-right: 0.2rem !important;
       font-size: 10px !important;
       letter-spacing: 0.02em !important;
       white-space: nowrap !important;
@@ -86,6 +86,26 @@
       #main-nav-dock .nav-pill {
         font-size: 11px !important;
       }
+    }
+    .weight-inline-input {
+      width: 64px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 12px;
+      border-radius: 0.6rem;
+      padding: 0.25rem 0.4rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: inherit;
+    }
+    html.light .weight-inline-input {
+      border-color: rgba(15, 23, 42, 0.15);
+      background: rgba(15, 23, 42, 0.05);
+    }
+    .weight-inline-input:focus {
+      outline: none;
+      border-color: #00D2FF;
+      box-shadow: 0 0 0 2px rgba(0, 210, 255, 0.25);
     }
   </style>
 </head>
@@ -165,7 +185,7 @@
 
         <div class="flex items-center justify-center">
           <div class="glass-icon-btn w-12 h-12 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src="./assets/apple-touch-icon.png?v=22" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <img src="./assets/apple-touch-icon.png?v=23" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div style="display: none;" class="w-full h-full items-center justify-center text-brandCyan">
               <i data-lucide="activity" class="w-5 h-5"></i>
             </div>
@@ -260,8 +280,8 @@
               <span id="stat-volume" class="text-xs font-black app-text-primary">0 kg</span>
             </div>
             <div class="mt-1.5 pt-1.5 kpi-divider flex items-center justify-between gap-1">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider app-text-muted">Dia</span>
-              <span id="stat-focus" class="text-[11px] font-extrabold accent-text-active truncate">Segunda-feira</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider app-text-muted">Treino</span>
+              <span id="stat-focus" class="text-[11px] font-extrabold accent-text-active truncate">Segunda • Treino A</span>
             </div>
           </div>
         </div>
@@ -308,7 +328,7 @@
       <div>
         <div class="flex items-center justify-between pb-3 mb-3 drawer-divider">
           <div class="flex items-center gap-2.5">
-            <img src="./assets/apple-touch-icon.png?v=22" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
+            <img src="./assets/apple-touch-icon.png?v=23" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
             <h2 class="text-sm font-black tracking-tight app-text-primary">Painel do Sistema</h2>
           </div>
           <button type="button" onclick="AppUI.toggleDrawer(false)" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center app-text-secondary cursor-pointer">
@@ -532,8 +552,8 @@
 
         <div class="grid grid-cols-2 gap-2.5 mb-2.5">
           <div>
-            <label class="block text-[11px] font-bold app-text-secondary mb-1">Carga Sugerida</label>
-            <input type="text" id="lib-ex-weight" class="field-input" placeholder="Ex: 40 kg">
+            <label class="block text-[11px] font-bold app-text-secondary mb-1">Carga Sugerida (kg)</label>
+            <input type="text" id="lib-ex-weight" class="field-input" placeholder="Ex: 40">
           </div>
           <div>
             <label class="block text-[11px] font-bold app-text-secondary mb-1">Meta de Repetições</label>
@@ -726,7 +746,7 @@
         <div class="grid grid-cols-3 gap-2 mb-2.5">
           <input type="number" id="new-ex-sets" class="field-input" placeholder="Séries (3)" value="3" min="1" max="10">
           <input type="text" id="new-ex-reps" class="field-input" placeholder="Reps (8-12)" value="8-12">
-          <input type="text" id="new-ex-weight" class="field-input" placeholder="Carga (kg)">
+          <input type="text" id="new-ex-weight" class="field-input" placeholder="Carga (kg)" required>
         </div>
         <input type="url" id="new-ex-video" class="field-input mb-3" placeholder="Link do Vídeo Demonstrativo (Opcional)">
         <button type="submit" id="btn-confirm-add-ex" class="modal-btn-primary cursor-pointer">Adicionar ao Dia</button>
@@ -755,12 +775,12 @@
   </div>
 
   <!-- SCRIPTS MODULARES -->
-  <script src="js/config.js?v=22"></script>
-  <script src="js/github-storage.js?v=22"></script>
-  <script src="js/auth.js?v=22"></script>
-  <script src="js/workout.js?v=22"></script>
-  <script src="js/assessment.js?v=22"></script>
-  <script src="js/app.js?v=22"></script>
+  <script src="js/config.js?v=23"></script>
+  <script src="js/github-storage.js?v=23"></script>
+  <script src="js/auth.js?v=23"></script>
+  <script src="js/workout.js?v=23"></script>
+  <script src="js/assessment.js?v=23"></script>
+  <script src="js/app.js?v=23"></script>
 
   <!-- REPOSITÓRIO UNIFICADO DE USUÁRIOS + CONTROLE DE PERFIS POR PAPEL -->
   <script>
@@ -970,17 +990,17 @@
       return { fetchVault, saveVault, normalizeList, getProfessionals, getRepoConfig };
     })();
 
-    // GERENCIADOR SEMANAL DE TREINOS (SEG A DOM) COM MIGRAÇÃO SEGURA DE A/B/C E FICHAS ZERADAS PARA NOVOS USUÁRIOS
+    // GERENCIADOR SEMANAL DE TREINOS (SEG=A, TER=B, QUA=C, QUI=A, SEX=B, SAB=C) COM EDIÇÃO DE CARGA POR SÉRIE
     const WeeklyWorkoutManager = (() => {
       const DAYS = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB', 'DOM'];
       const DAY_LABELS = {
-        SEG: 'Segunda-feira',
-        TER: 'Terça-feira',
-        QUA: 'Quarta-feira',
-        QUI: 'Quinta-feira',
-        SEX: 'Sexta-feira',
-        SAB: 'Sábado',
-        DOM: 'Domingo'
+        SEG: 'Segunda • Treino A',
+        TER: 'Terça • Treino B',
+        QUA: 'Quarta • Treino C',
+        QUI: 'Quinta • Treino A',
+        SEX: 'Sexta • Treino B',
+        SAB: 'Sábado • Treino C',
+        DOM: 'Domingo • Livre'
       };
       const PROTECTED_USERS = ['gabriel', 'leticia'];
 
@@ -1005,6 +1025,52 @@
           .replace(/[^a-z0-9_-]+/g, '_');
       }
 
+      function hasAnyExercise(planObj) {
+        if (!planObj || typeof planObj !== 'object') return false;
+        const src = planObj.workouts || planObj.plan || planObj.days || planObj;
+        const keys = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB', 'DOM', 'A', 'B', 'C'];
+        return keys.some(k => Array.isArray(src[k]) && src[k].length > 0);
+      }
+
+      function cleanWeightText(val) {
+        if (val === null || val === undefined) return '';
+        const str = String(val).trim();
+        if (!str || str.toLowerCase() === 'livre') return '';
+        return str.replace(/\s*kg$/i, '').trim();
+      }
+
+      function normalizeExerciseItem(ex) {
+        if (!ex || typeof ex !== 'object') return null;
+        const name = (ex.name || ex.nome || ex.exercise || ex.title || '').trim();
+        if (!name) return null;
+
+        const setsCount = Number(ex.sets || ex.seriesCount || (Array.isArray(ex.series) ? ex.series.length : 0)) || 3;
+        const baseWeight = cleanWeightText(ex.weight || ex.carga || ex.load || '');
+        const reps = String(ex.reps || ex.repeticoes || ex.rep || '8-12').trim();
+
+        let setWeights = [];
+        if (Array.isArray(ex.setWeights) && ex.setWeights.length) {
+          setWeights = Array.from({ length: setsCount }, (_, i) => cleanWeightText(ex.setWeights[i] ?? baseWeight));
+        } else if (Array.isArray(ex.series) && ex.series.length) {
+          setWeights = Array.from({ length: setsCount }, (_, i) => {
+            const s = ex.series[i];
+            return cleanWeightText((s && typeof s === 'object') ? (s.weight || s.carga || baseWeight) : baseWeight);
+          });
+        } else {
+          setWeights = Array.from({ length: setsCount }, () => baseWeight);
+        }
+
+        return {
+          name,
+          sets: setsCount,
+          reps,
+          weight: baseWeight,
+          setWeights,
+          videoUrl: (ex.videoUrl || ex.video || '').trim(),
+          completedSets: Array.isArray(ex.completedSets) ? ex.completedSets : []
+        };
+      }
+
       function getCandidatePaths(username) {
         const raw = String(username || '').trim();
         const lower = raw.toLowerCase();
@@ -1016,6 +1082,7 @@
           `data/workouts/${slug}.json`,
           `data/${lower}/workout.json`,
           `data/${raw}/workout.json`,
+          `data/${cap}/workout.json`,
           `workouts/${lower}.json`,
           `workouts/${raw}.json`,
           `users/${lower}/workout.json`,
@@ -1064,7 +1131,7 @@
 
         const serialized = JSON.stringify(dataObj, null, 2);
         const body = {
-          message: commitMsg || `Atualizar ficha semanal`,
+          message: commitMsg || 'Atualizar ficha semanal',
           content: btoa(unescape(encodeURIComponent(serialized))),
           branch
         };
@@ -1089,6 +1156,79 @@
         return res?.content?.sha || sha;
       }
 
+      function extractLegacyFromRuntimeAndDom() {
+        const result = { A: [], B: [], C: [] };
+
+        // 1. Tenta extrair das variáveis ou funções do js/workout.js
+        const globalCandidates = [
+          window.workoutData,
+          window.WORKOUT_DATA,
+          window.DEFAULT_WORKOUTS,
+          window.currentWorkoutData,
+          (typeof WorkoutManager !== 'undefined' && (WorkoutManager.data || WorkoutManager.workouts || WorkoutManager.currentWorkouts))
+        ];
+
+        for (const cand of globalCandidates) {
+          if (!cand || typeof cand !== 'object') continue;
+          const src = cand.workouts || cand.plan || cand;
+          if ((Array.isArray(src.A) && src.A.length) || (Array.isArray(src.B) && src.B.length) || (Array.isArray(src.C) && src.C.length)) {
+            ['A', 'B', 'C'].forEach(k => {
+              if (Array.isArray(src[k])) {
+                result[k] = src[k].map(normalizeExerciseItem).filter(Boolean);
+              }
+            });
+            return result;
+          }
+        }
+
+        // 2. Tenta extrair das chaves antigas no localStorage
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k || k.startsWith('weekly_workout_')) continue;
+          try {
+            const parsed = JSON.parse(localStorage.getItem(k));
+            if (parsed && typeof parsed === 'object') {
+              const src = parsed.workouts || parsed.plan || parsed;
+              if ((Array.isArray(src.A) && src.A.length) || (Array.isArray(src.B) && src.B.length) || (Array.isArray(src.C) && src.C.length)) {
+                ['A', 'B', 'C'].forEach(tab => {
+                  if (Array.isArray(src[tab])) {
+                    result[tab] = src[tab].map(normalizeExerciseItem).filter(Boolean);
+                  }
+                });
+                return result;
+              }
+            }
+          } catch (e) {}
+        }
+
+        // 3. Tenta extrair do DOM legado (#list-A, #list-B, #list-C) se o js/workout.js renderizou lá
+        ['A', 'B', 'C'].forEach(tab => {
+          const container = document.getElementById('list-' + tab);
+          if (!container) return;
+          Array.from(container.children).forEach(card => {
+            const titleEl = card.querySelector('h2, h3, h4, .exercise-title, [data-ex-name]');
+            const name = (card.getAttribute('data-ex-name') || titleEl?.textContent || '').trim();
+            if (!name) return;
+            const weightInputs = Array.from(card.querySelectorAll('input[type="number"], input[placeholder*="kg"], input.weight-input'));
+            const setWeights = weightInputs.map(inp => cleanWeightText(inp.value || inp.placeholder || ''));
+            const weightEl = card.querySelector('[data-weight], .weight-badge');
+            const repsEl = card.querySelector('[data-reps], .reps-badge');
+            const setEls = card.querySelectorAll('.series-row, [data-set-index], input[type="checkbox"]');
+            const baseW = setWeights[0] || cleanWeightText(weightEl?.textContent || '');
+            result[tab].push(normalizeExerciseItem({
+              name,
+              weight: baseW,
+              setWeights: setWeights.length ? setWeights : undefined,
+              reps: (repsEl?.textContent || '8-12').trim(),
+              sets: setEls.length > 0 ? Math.min(setEls.length, 6) : 3,
+              videoUrl: card.getAttribute('data-video-url') || ''
+            }));
+          });
+        });
+
+        return result;
+      }
+
       function normalizeWorkoutStructure(raw) {
         const plan = createEmptyPlan();
         if (!raw || typeof raw !== 'object') return { plan, migrated: false };
@@ -1098,19 +1238,18 @@
 
         DAYS.forEach(d => {
           if (Array.isArray(src[d])) {
-            plan[d] = src[d];
-            if (src[d].length > 0) hasWeekly = true;
+            plan[d] = src[d].map(normalizeExerciseItem).filter(Boolean);
+            if (plan[d].length > 0) hasWeekly = true;
           }
         });
 
         ['A', 'B', 'C'].forEach(k => {
           if (Array.isArray(src[k])) {
-            plan[k] = src[k];
+            plan[k] = src[k].map(normalizeExerciseItem).filter(Boolean);
           }
         });
 
-        // Se o usuário já tinha treino em A/B/C (ex.: Gabriel e Leticia) e ainda não tinha SEG..DOM,
-        // preserva 100% dos exercícios migrando A -> SEG, B -> TER, C -> QUA (e repetindo QUI/SEX/SAB se houver)
+        // Distribuição solicitada: SEG = A, TER = B, QUA = C, QUI = A, SEX = B, SAB = C, DOM = []
         let migrated = false;
         if (!hasWeekly && (plan.A.length || plan.B.length || plan.C.length)) {
           plan.SEG = JSON.parse(JSON.stringify(plan.A));
@@ -1124,30 +1263,6 @@
         }
 
         return { plan, migrated };
-      }
-
-      function extractExercisesFromLegacyDom() {
-        const legacyMap = { A: [], B: [], C: [] };
-        ['A', 'B', 'C'].forEach(tab => {
-          const container = document.getElementById('list-' + tab);
-          if (!container) return;
-          Array.from(container.children).forEach(card => {
-            const titleEl = card.querySelector('h2, h3, h4, .exercise-title, [data-ex-name]');
-            const name = (card.getAttribute('data-ex-name') || titleEl?.textContent || '').trim();
-            if (!name) return;
-            const weightEl = card.querySelector('[data-weight], .weight-badge, input[placeholder*="kg"]');
-            const repsEl = card.querySelector('[data-reps], .reps-badge');
-            const setEls = card.querySelectorAll('.series-row, [data-set-index], input[type="checkbox"]');
-            legacyMap[tab].push({
-              name,
-              weight: (weightEl?.textContent || weightEl?.value || '').trim(),
-              reps: (repsEl?.textContent || '8-12').trim(),
-              sets: setEls.length > 0 ? Math.min(setEls.length, 6) : 3,
-              videoUrl: card.getAttribute('data-video-url') || ''
-            });
-          });
-        });
-        return legacyMap;
       }
 
       async function initializeEmptyWorkoutForUser(username) {
@@ -1171,36 +1286,42 @@
         }
 
         const localKey = `weekly_workout_${slugifyUser(username)}`;
+        const isProtected = PROTECTED_USERS.includes(username.trim().toLowerCase());
         let loaded = null;
         let loadedPath = `data/workouts/${slugifyUser(username)}.json`;
 
         for (const p of getCandidatePaths(username)) {
           const found = await readGithubJson(p);
           if (found && found.json) {
-            loaded = found.json;
             currentSha = found.sha;
             loadedPath = found.path;
+            // Se o usuário é Gabriel ou Leticia e o arquivo encontrado está zerado por acidente,
+            // ignora esse arquivo vazio para buscar o treino original!
+            if (isProtected && !hasAnyExercise(found.json)) {
+              continue;
+            }
+            loaded = found.json;
             break;
           }
         }
 
         if (!loaded) {
           try {
-            const cached = localStorage.getItem(localKey);
-            if (cached) loaded = JSON.parse(cached);
+            const cached = JSON.parse(localStorage.getItem(localKey) || 'null');
+            if (cached && (!isProtected || hasAnyExercise(cached))) {
+              loaded = cached;
+            }
           } catch (e) {}
         }
 
-        const isProtected = PROTECTED_USERS.includes(username.trim().toLowerCase());
-
-        // Se ainda não existe arquivo no GitHub mas é usuário protegido (Gabriel / Leticia),
-        // captura qualquer ficha já carregada pelo js/workout.js no DOM ou variáveis globais para nunca perder nada!
-        if (!loaded && isProtected) {
-          const domLegacy = extractExercisesFromLegacyDom();
-          if (domLegacy.A.length || domLegacy.B.length || domLegacy.C.length) {
-            loaded = domLegacy;
-          } else if (window.workoutData && typeof window.workoutData === 'object') {
-            loaded = window.workoutData;
+        // Recupera o treino original A/B/C do Gabriel ou da Leticia se ainda não tiver sido migrado
+        if ((!loaded || !hasAnyExercise(loaded)) && isProtected) {
+          if (typeof WorkoutManager !== 'undefined' && typeof WorkoutManager.loadUserWorkout === 'function') {
+            try { await WorkoutManager.loadUserWorkout(username); } catch (e) {}
+          }
+          const legacyRecovered = extractLegacyFromRuntimeAndDom();
+          if (hasAnyExercise(legacyRecovered)) {
+            loaded = legacyRecovered;
           }
         }
 
@@ -1209,10 +1330,10 @@
         } else {
           const { plan, migrated } = normalizeWorkoutStructure(loaded);
           currentPlan = plan;
-          if (migrated) {
+          if (migrated && hasAnyExercise(currentPlan)) {
             localStorage.setItem(localKey, JSON.stringify(currentPlan));
             try {
-              currentSha = await writeGithubJson(loadedPath, currentPlan, `Migrar ficha de ${username} para grade semanal (SEG-DOM)`, currentSha);
+              currentSha = await writeGithubJson(loadedPath, currentPlan, `Restaurar e mapear treino semanal ABC 2x de ${username}`, currentSha);
             } catch (e) {}
           }
         }
@@ -1229,9 +1350,9 @@
         const path = `data/workouts/${slugifyUser(targetUsername)}.json`;
         try {
           currentSha = await writeGithubJson(path, currentPlan, `Salvar ficha semanal de ${targetUsername}`, currentSha);
-          AppUI.notify(`Ficha semanal de ${targetUsername} salva!`);
+          AppUI.notify(`Ficha semanal e cargas de ${targetUsername} salvas!`);
         } catch (err) {
-          AppUI.notify('Salvo localmente. Configure o Token GitHub para sincronizar na nuvem.');
+          AppUI.notify('Cargas salvas no aparelho. Configure o Token GitHub para nuvem.');
         }
       }
 
@@ -1259,26 +1380,44 @@
           }
 
           container.innerHTML = exercises.map((ex, idx) => {
-            const setsCount = Number(ex.sets) || (Array.isArray(ex.series) ? ex.series.length : 3);
-            const weightText = ex.weight || ex.carga || 'Livre';
-            const repsText = ex.reps || ex.repeticoes || '8-12';
+            const setsCount = Number(ex.sets) || 3;
+            const repsText = ex.reps || '8-12';
+            const baseWeight = cleanWeightText(ex.weight || '');
+            const setWeights = Array.isArray(ex.setWeights) && ex.setWeights.length === setsCount
+              ? ex.setWeights
+              : Array.from({ length: setsCount }, () => baseWeight);
             const completedSets = Array.isArray(ex.completedSets) ? ex.completedSets : [];
 
             const seriesHtml = Array.from({ length: setsCount }).map((_, sIdx) => {
               const done = completedSets.includes(sIdx);
+              const wVal = cleanWeightText(setWeights[sIdx] ?? baseWeight);
               return `
-                <button type="button" onclick="WeeklyWorkoutManager.toggleSet('${day}', ${idx}, ${sIdx})"
-                  class="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-extrabold transition cursor-pointer ${
+                <div onclick="WeeklyWorkoutManager.toggleSet('${day}', ${idx}, ${sIdx})"
+                  class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs font-extrabold transition cursor-pointer ${
                     done
                       ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300'
                       : 'bg-white/5 border-white/10 app-text-primary'
                   }">
-                  <span>Série ${sIdx + 1}</span>
-                  <span>${repsText} reps • ${weightText}</span>
-                  <i data-lucide="${done ? 'check-circle-2' : 'circle'}" class="w-4 h-4 ${done ? 'text-emerald-400' : 'app-text-muted'}"></i>
-                </button>
+                  <div class="flex items-center gap-2 min-w-0">
+                    <i data-lucide="${done ? 'check-circle-2' : 'circle'}" class="w-4 h-4 shrink-0 ${done ? 'text-emerald-400' : 'app-text-muted'}"></i>
+                    <span>Série ${sIdx + 1}</span>
+                    <span class="text-[11px] font-semibold app-text-secondary">(${repsText})</span>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
+                    <input type="text" inputmode="decimal"
+                      value="${wVal}"
+                      placeholder="0"
+                      aria-label="Carga série ${sIdx + 1}"
+                      onchange="WeeklyWorkoutManager.updateSetWeight('${day}', ${idx}, ${sIdx}, this.value)"
+                      oninput="WeeklyWorkoutManager.updateSetWeight('${day}', ${idx}, ${sIdx}, this.value, true)"
+                      class="weight-inline-input">
+                    <span class="text-[11px] font-bold app-text-muted">kg</span>
+                  </div>
+                </div>
               `;
             }).join('');
+
+            const displayWeightSummary = cleanWeightText(setWeights[0] || baseWeight);
 
             return `
               <article class="luminous-card rounded-3xl p-4" data-ex-name="${ex.name}" data-video-url="${ex.videoUrl || ''}">
@@ -1286,7 +1425,9 @@
                   <div class="min-w-0">
                     <span class="text-[10px] font-black uppercase tracking-wider text-brandCyan">${DAY_LABELS[day]}</span>
                     <h3 class="text-sm font-black app-text-primary leading-snug">${ex.name}</h3>
-                    <p class="text-[11px] font-semibold app-text-secondary mt-0.5">${setsCount} séries • ${repsText} reps • Carga: <strong class="app-text-primary">${weightText}</strong></p>
+                    <p class="text-[11px] font-semibold app-text-secondary mt-0.5">
+                      ${setsCount} séries • ${repsText} reps${displayWeightSummary ? ` • Carga: <strong class="app-text-primary">${displayWeightSummary} kg</strong>` : ''}
+                    </p>
                   </div>
                   <button type="button" onclick="WeeklyWorkoutManager.removeExercise('${day}', ${idx})" title="Remover exercício" class="glass-icon-btn w-8 h-8 rounded-xl flex items-center justify-center text-rose-400 shrink-0 cursor-pointer">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
@@ -1302,6 +1443,44 @@
         if (window.lucide) lucide.createIcons();
         if (typeof ExerciseLibrary !== 'undefined') {
           ExerciseLibrary.injectVideoButtonsInCards();
+        }
+      }
+
+      function updateSetWeight(day, exIdx, setIdx, newVal, skipRerender) {
+        const list = currentPlan[day];
+        if (!list || !list[exIdx]) return;
+        const ex = list[exIdx];
+        const setsCount = Number(ex.sets) || 3;
+        if (!Array.isArray(ex.setWeights) || ex.setWeights.length !== setsCount) {
+          ex.setWeights = Array.from({ length: setsCount }, () => cleanWeightText(ex.weight || ''));
+        }
+        const cleaned = cleanWeightText(newVal);
+        ex.setWeights[setIdx] = cleaned;
+        if (setIdx === 0 || !ex.weight) {
+          ex.weight = cleaned;
+        }
+
+        // Espelha a alteração de carga no dia correspondente do ciclo ABC 2x (ex.: SEG <-> QUI, TER <-> SEX, QUA <-> SAB)
+        const pairMap = { SEG: 'QUI', QUI: 'SEG', TER: 'SEX', SEX: 'TER', QUA: 'SAB', SAB: 'QUA' };
+        const mirrorDay = pairMap[day];
+        if (mirrorDay && Array.isArray(currentPlan[mirrorDay])) {
+          const mirrorEx = currentPlan[mirrorDay].find(m => m.name.toLowerCase() === ex.name.toLowerCase());
+          if (mirrorEx) {
+            if (!Array.isArray(mirrorEx.setWeights) || mirrorEx.setWeights.length !== setsCount) {
+              mirrorEx.setWeights = Array.from({ length: setsCount }, () => cleanWeightText(mirrorEx.weight || ''));
+            }
+            mirrorEx.setWeights[setIdx] = cleaned;
+            if (setIdx === 0) mirrorEx.weight = cleaned;
+          }
+        }
+
+        if (targetUsername) {
+          localStorage.setItem(`weekly_workout_${slugifyUser(targetUsername)}`, JSON.stringify(currentPlan));
+        }
+
+        updateDayKpis();
+        if (!skipRerender) {
+          renderAllDays();
         }
       }
 
@@ -1330,13 +1509,19 @@
 
         list.forEach(ex => {
           const setsCount = Number(ex.sets) || 3;
-          const doneCount = Array.isArray(ex.completedSets) ? ex.completedSets.length : 0;
-          const weightNum = parseFloat(String(ex.weight || '0').replace(',', '.').replace(/[^\d.]/g, '')) || 0;
+          const completed = Array.isArray(ex.completedSets) ? ex.completedSets : [];
           const repsNum = parseInt(String(ex.reps || '10').split('-').pop(), 10) || 10;
 
           totalSets += setsCount;
-          doneSets += doneCount;
-          totalVol += doneCount * weightNum * repsNum;
+          doneSets += completed.length;
+
+          completed.forEach(sIdx => {
+            const rawW = (Array.isArray(ex.setWeights) && ex.setWeights[sIdx] !== undefined)
+              ? ex.setWeights[sIdx]
+              : (ex.weight || '0');
+            const weightNum = parseFloat(String(rawW).replace(',', '.').replace(/[^\d.]/g, '')) || 0;
+            totalVol += weightNum * repsNum;
+          });
         });
 
         const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
@@ -1376,12 +1561,16 @@
         const name = nameEl ? nameEl.value.trim() : '';
         if (!name) return;
 
+        const setsCount = Number(setsEl?.value) || 3;
+        const cleanedWeight = cleanWeightText(weightEl?.value || '');
+
         if (!Array.isArray(currentPlan[day])) currentPlan[day] = [];
         currentPlan[day].push({
           name,
-          sets: Number(setsEl?.value) || 3,
+          sets: setsCount,
           reps: repsEl?.value.trim() || '8-12',
-          weight: weightEl?.value.trim() || 'Livre',
+          weight: cleanedWeight,
+          setWeights: Array.from({ length: setsCount }, () => cleanedWeight),
           videoUrl: videoEl?.value.trim() || '',
           completedSets: []
         });
@@ -1410,6 +1599,7 @@
         initializeEmptyWorkoutForUser,
         saveCurrentUserWorkout,
         renderAllDays,
+        updateSetWeight,
         toggleSet,
         setActiveDay,
         getActiveDay,
@@ -1553,13 +1743,12 @@
           obs.observe(container, { childList: true });
         }
 
-        // Seleciona automaticamente o dia atual da semana ao abrir o app
         const todayMap = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'];
         const todayCode = todayMap[new Date().getDay()] || 'SEG';
         AppUI.switchTab(todayCode);
 
-        setTimeout(syncNow, 500);
-        setTimeout(syncNow, 1500);
+        setTimeout(syncNow, 400);
+        setTimeout(syncNow, 1300);
       });
 
       return { syncNow, applyRoleToRuntime, renderRoleScopedSidebar, selectStudentProfile };
@@ -1781,7 +1970,7 @@
           <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 border border-white/10">
             <div class="min-w-0">
               <span class="block text-xs font-extrabold app-text-primary truncate">${item.name}</span>
-              <span class="block text-[10px] app-text-secondary truncate">${item.muscle || 'Geral'} • ${item.weight || 'Livre'} • ${item.reps || '8-12'}</span>
+              <span class="block text-[10px] app-text-secondary truncate">${item.muscle || 'Geral'}${item.weight ? ` • ${item.weight} kg` : ''} • ${item.reps || '8-12'}</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               ${item.videoUrl ? `
@@ -1829,7 +2018,7 @@
             id: 'ex_' + Date.now(),
             name,
             muscle: muscleEl ? muscleEl.value.trim() : '',
-            weight: weightEl ? weightEl.value.trim() : '',
+            weight: weightEl ? weightEl.value.trim().replace(/\s*kg$/i, '') : '',
             reps: repsEl ? repsEl.value.trim() : '8-12',
             videoUrl,
             notes: notesEl ? notesEl.value.trim() : '',
@@ -1885,7 +2074,7 @@
 
         box.style.display = 'block';
         sel.innerHTML = '<option value="">-- Selecionar exercício cadastrado --</option>' +
-          libraryItems.map((item, idx) => `<option value="${idx}">${item.name} (${item.weight || 'Livre'})</option>`).join('');
+          libraryItems.map((item, idx) => `<option value="${idx}">${item.name}${item.weight ? ` (${item.weight} kg)` : ''}</option>`).join('');
       }
 
       function fillAddModalFromLibrary() {
@@ -1963,21 +2152,6 @@
       function extractExerciseName(card) {
         const explicit = card.getAttribute('data-ex-name');
         if (explicit) return explicit.trim();
-
-        const candidates = card.querySelectorAll('h2, h3, h4, .exercise-title, [data-ex-name], span, div');
-        for (const el of candidates) {
-          if (el.closest('button') || el.closest('.series-row') || el.closest('.ex-video-footer-wrap')) continue;
-          if (el.children.length > 0) continue;
-          const txt = el.textContent.trim();
-          if (
-            txt.length >= 4 &&
-            txt.length <= 60 &&
-            !/^\d/.test(txt) &&
-            !/^(kg|reps|série|descanso|carga|meta|trocar|remover|adicionar)/i.test(txt)
-          ) {
-            return txt;
-          }
-        }
         return 'Exercício';
       }
 
@@ -2197,7 +2371,6 @@
             await UsersRepository.saveVault(container, `Cadastrar usuário ${username} (${role}) com ficha zerada`);
           }
 
-          // Garante que a ficha semanal do novo usuário comece 100% zerada (sem copiar treino de ninguém)
           await WeeklyWorkoutManager.initializeEmptyWorkoutForUser(username);
 
           if (userEl) userEl.value = '';
