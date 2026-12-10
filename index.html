@@ -158,7 +158,7 @@
       <p class="text-xs font-semibold app-text-secondary mt-1.5 mb-5 leading-relaxed">
         Tempo concluído. Prepare a postura e execute a próxima série.
       </p>
-      <button type="button" onclick="RestAlertController.close()" class="modal-btn-primary py-3.5 text-sm tracking-wide flex items-center justify-center gap-2 active:scale-[0.98] transition">
+      <button type="button" onclick="RestAlertController.close()" class="modal-btn-primary py-3.5 text-sm tracking-wide flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer">
         <i data-lucide="dumbbell" class="w-4 h-4 stroke-[2.5]"></i>
         <span>VOLTAR PARA A SÉRIE</span>
       </button>
@@ -754,32 +754,20 @@
   </div>
 
   <!-- MODAL: SUBSTITUIR EXERCÍCIO -->
-  <div id="swap-modal" class="modal-overlay" style="z-index: 115;" onclick="AppUI.closeSwap()">
-    <div class="modal-sheet max-w-lg w-full" onclick="event.stopPropagation()">
-      <span class="block text-[10px] font-black uppercase tracking-widest text-brandCyan">Substituição de Exercício</span>
-      <h3 id="swap-title" class="text-base font-black app-text-primary mb-1">Substituir Exercício</h3>
-      <p id="swap-subtitle" class="text-xs app-text-secondary mb-3">Escolha um exercício equivalente abaixo ou informe o novo movimento:</p>
-      <div id="swap-options-list" class="space-y-2 max-h-60 overflow-y-auto mb-3"></div>
-      <div class="pt-2.5 border-t border-white/10">
-        <label class="block text-[11px] font-bold app-text-secondary mb-1">Ou digite outro exercício personalizado:</label>
-        <div class="flex gap-2">
-          <input type="text" id="swap-custom-input" class="field-input flex-1" placeholder="Ex: Supino Inclinado com Halteres">
-          <button type="button" onclick="WeeklyWorkoutManager.applyCustomSwap()" class="modal-btn-primary w-auto px-4 shrink-0 cursor-pointer">Trocar</button>
-        </div>
-      </div>
-      <button type="button" onclick="AppUI.closeSwap()" class="modal-btn-ghost mt-2.5 cursor-pointer">Cancelar</button>
+  <div id="swap-modal" class="modal-overlay" style="z-index: 112;" onclick="AppUI.closeSwap()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h3 id="swap-title" class="text-base font-black app-text-primary mb-3">Substituir Exercício</h3>
+      <div id="swap-options-list" class="space-y-2 mb-3 max-h-80 overflow-y-auto pr-0.5"></div>
+      <button type="button" onclick="AppUI.closeSwap()" class="modal-btn-ghost cursor-pointer">Cancelar</button>
     </div>
   </div>
 
   <!-- MODAL: CALENDÁRIO DE HISTÓRICO -->
-  <div id="calendar-modal" class="modal-overlay" style="z-index: 115;" onclick="AppUI.closeCalendar()">
-    <div class="modal-sheet max-w-lg w-full" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <h3 class="text-base font-black app-text-primary">Histórico de Treinos</h3>
-        <span id="calendar-total-sessions" class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/40 text-emerald-400">0 treinos</span>
-      </div>
+  <div id="calendar-modal" class="modal-overlay" style="z-index: 112;" onclick="AppUI.closeCalendar()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h3 class="text-base font-black app-text-primary mb-3">Histórico de Treinos</h3>
       <div id="calendar-container"></div>
-      <div id="day-details" class="mt-3.5"></div>
+      <div id="day-details" class="mt-4"></div>
       <button type="button" onclick="AppUI.closeCalendar()" class="modal-btn-primary mt-4 cursor-pointer">Fechar</button>
     </div>
   </div>
@@ -1000,7 +988,7 @@
       return { fetchVault, saveVault, normalizeList, getProfessionals, getRepoConfig };
     })();
 
-    // GERENCIADOR SEMANAL DE TREINOS + ORDENAÇÃO + SUBSTITUIÇÕES + CALENDÁRIO INTEGRADO
+    // GERENCIADOR SEMANAL DE TREINOS (SEG=A, TER=B, QUA=C, QUI=A, SEX=B, SAB=C) + ORDENAÇÃO + SUBSTITUIÇÕES + HISTÓRICO
     const WeeklyWorkoutManager = (() => {
       const DAYS = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB', 'DOM'];
       const DAY_LABELS = {
@@ -1012,34 +1000,24 @@
         SAB: 'Sábado • Treino C',
         DOM: 'Domingo • Livre'
       };
-      const PAIR_MAP = { SEG: 'QUI', QUI: 'SEG', TER: 'SEX', SEX: 'TER', QUA: 'SAB', SAB: 'QUA' };
       const PROTECTED_USERS = ['gabriel', 'leticia'];
 
-      const BUILTIN_SUBSTITUTIONS = [
-        { keywords: ['supino reto', 'supino barra'], options: ['Supino Reto com Halteres', 'Supino Máquina Articulado', 'Flexão de Braço com Carga'] },
-        { keywords: ['supino inclinado'], options: ['Supino Inclinado com Halteres', 'Supino Inclinado na Máquina', 'Crucifixo Inclinado com Halteres'] },
-        { keywords: ['crucifixo', 'peck deck', 'voador'], options: ['Crucifixo com Halteres', 'Peck Deck (Voador)', 'Cross Over Polia Média'] },
-        { keywords: ['crucifixo invertido', 'posterior'], options: ['Crucifixo Invertido na Máquina', 'Crucifixo Invertido com Halteres', 'Face Pull na Polia'] },
-        { keywords: ['desenvolvimento'], options: ['Desenvolvimento com Halteres', 'Desenvolvimento na Máquina', 'Elevação Frontal com Barra'] },
-        { keywords: ['elevação lateral', 'elevacao lateral'], options: ['Elevação Lateral com Halteres', 'Elevação Lateral na Polia', 'Elevação Lateral na Máquina'] },
-        { keywords: ['puxada', 'pulley'], options: ['Puxada Frontal Aberta', 'Puxada Supinada', 'Puxada Triângulo', 'Barra Fixa Assistida'] },
-        { keywords: ['remada'], options: ['Remada Baixa Triângulo', 'Remada Curvada com Barra', 'Remada Unilateral (Serrote)', 'Remada Cavalinho'] },
-        { keywords: ['rosca direta', 'rosca barra'], options: ['Rosca Direta com Barra W', 'Rosca Alternada com Halteres', 'Rosca na Polia Baixa'] },
-        { keywords: ['rosca martelo', 'rosca scott'], options: ['Rosca Martelo com Halteres', 'Rosca Scott Máquina', 'Rosca Concentrada'] },
-        { keywords: ['tríceps', 'triceps', 'pulley tríceps', 'corda'], options: ['Tríceps Corda na Polia', 'Tríceps Testa com Barra W', 'Tríceps Francês com Halter', 'Mergulho no Banco'] },
-        { keywords: ['agachamento', 'hack'], options: ['Agachamento Livre', 'Agachamento Hack', 'Agachamento Smith', 'Leg Press 45°'] },
-        { keywords: ['leg press'], options: ['Leg Press 45°', 'Agachamento Hack', 'Agachamento Búlgaro'] },
-        { keywords: ['extensora'], options: ['Cadeira Extensora', 'Agachamento Sissy', 'Afundo com Halteres'] },
-        { keywords: ['flexora', 'stiff'], options: ['Mesa Flexora', 'Cadeira Flexora', 'Stiff com Barra ou Halteres'] },
-        { keywords: ['panturrilha'], options: ['Panturrilha em Pé na Máquina', 'Panturrilha Sentado (Gêmeos)', 'Panturrilha no Leg Press'] },
-        { keywords: ['abdominal', 'prancha'], options: ['Abdominal Supra no Solo', 'Abdominal Infra Paralelas', 'Prancha Isométrica', 'Abdominal na Polia'] }
-      ];
+      const DEFAULT_SUBSTITUTIONS = {
+        supino: ['Supino Reto com Halteres', 'Supino Inclinado na Máquina', 'Crucifixo na Polia', 'Flexão de Braços'],
+        puxada: ['Puxada Frontal Triângulo', 'Barra Fixa Graviton', 'Remada Curvada', 'Pulldown na Polia'],
+        remada: ['Remada Baixa com Triângulo', 'Remada Unilateral Serrote', 'Remada Cavalinho', 'Puxada Aberta'],
+        agachamento: ['Leg Press 45°', 'Agachamento Hack', 'Agachamento Búlgaro', 'Cadeira Extensora'],
+        leg: ['Agachamento Livre', 'Agachamento Smith', 'Afundo com Halteres', 'Cadeira Extensora'],
+        rosca: ['Rosca Direta Barra W', 'Rosca Alternada Halteres', 'Rosca Scott Máquina', 'Rosca Martelo'],
+        triceps: ['Tríceps Corda na Polia', 'Tríceps Testa Barra W', 'Tríceps Francês Halter', 'Mergulho Banco'],
+        desenvolvimento: ['Desenvolvimento Halteres', 'Elevação Lateral Halteres', 'Desenvolvimento Máquina', 'Elevação Frontal'],
+        crucifixo: ['Crucifixo Invertido Máquina', 'Crucifixo Invertido Halteres', 'Face Pull na Polia', 'Voador Dorsal']
+      };
 
       let activeDay = 'SEG';
       let targetUsername = '';
       let currentPlan = createEmptyPlan();
       let currentSha = null;
-      let swapContext = null;
 
       function createEmptyPlan() {
         return {
@@ -1378,70 +1356,2234 @@
           currentSha = await writeGithubJson(path, currentPlan, `Salvar ficha semanal de ${targetUsername}`, currentSha);
           if (!silent) AppUI.notify(`Ficha semanal e cargas de ${targetUsername} salvas!`);
         } catch (err) {
-          if (!silent) AppUI.notify('Alterações salvas no aparelho. Configure o Token GitHub para nuvem.');
+          if (!silent) AppUI.notify('Cargas salvas no aparelho. Configure o Token GitHub para nuvem.');
         }
       }
 
-      // REORDENAR EXERCÍCIOS PARA CIMA OU PARA BAIXO DENTRO DO DIA
+      function getActiveDayStats() {
+        const list = Array.isArray(currentPlan[activeDay]) ? currentPlan[activeDay] : [];
+        let totalSets = 0;
+        let doneSets = 0;
+        let totalVol = 0;
+        const completedExercises = [];
+
+        list.forEach(ex => {
+          const setsCount = Number(ex.sets) || 3;
+          const completed = Array.isArray(ex.completedSets) ? ex.completedSets : [];
+          const repsNum = parseInt(String(ex.reps || '10').split('-').pop(), 10) || 10;
+
+          totalSets += setsCount;
+          doneSets += completed.length;
+
+          if (completed.length > 0) {
+            const weightsUsed = completed.map(sIdx => {
+              const rawW = (Array.isArray(ex.setWeights) && ex.setWeights[sIdx] !== undefined)
+                ? ex.setWeights[sIdx]
+                : (ex.weight || '0');
+              return cleanWeightText(rawW) || '0';
+            });
+
+            completed.forEach(sIdx => {
+              const rawW = (Array.isArray(ex.setWeights) && ex.setWeights[sIdx] !== undefined)
+                ? ex.setWeights[sIdx]
+                : (ex.weight || '0');
+              const weightNum = parseFloat(String(rawW).replace(',', '.').replace(/[^\d.]/g, '')) || 0;
+              totalVol += weightNum * repsNum;
+            });
+
+            completedExercises.push({
+              name: ex.name,
+              setsCompleted: completed.length,
+              totalSets: setsCount,
+              reps: ex.reps || '8-12',
+              weights: weightsUsed
+            });
+          }
+        });
+
+        return {
+          day: activeDay,
+          label: DAY_LABELS[activeDay] || activeDay,
+          totalSets,
+          doneSets,
+          totalVolume: Math.round(totalVol),
+          completedExercises
+        };
+      }
+
+      async function registerActiveDayLog() {
+        const stats = getActiveDayStats();
+        if (stats.doneSets === 0) {
+          AppUI.notify('Marque ao menos uma série concluída antes de registrar.');
+          return;
+        }
+
+        const user = targetUsername || (document.getElementById('header-user-title')?.textContent || 'Usuario').trim();
+        const slug = slugifyUser(user);
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const dateKey = `${yyyy}-${mm}-${dd}`;
+
+        const logEntry = {
+          date: dateKey,
+          timestamp: now.toISOString(),
+          user,
+          day: stats.day,
+          workoutName: stats.label,
+          setsCompleted: stats.doneSets,
+          totalSets: stats.totalSets,
+          volumeKg: stats.totalVolume,
+          exercises: stats.completedExercises
+        };
+
+        const historyKeys = [
+          `workout_history_${slug}`,
+          `workout_history_${user.toLowerCase()}`,
+          `history_${slug}`,
+          'workout_history'
+        ];
+
+        historyKeys.forEach(hKey => {
+          try {
+            const existing = JSON.parse(localStorage.getItem(hKey) || '[]');
+            if (Array.isArray(existing)) {
+              const idx = existing.findIndex(item => item && item.date === dateKey && (item.user || user).toLowerCase() === user.toLowerCase());
+              if (idx >= 0) existing[idx] = logEntry;
+              else existing.push(logEntry);
+              localStorage.setItem(hKey, JSON.stringify(existing));
+            } else if (existing && typeof existing === 'object') {
+              existing[dateKey] = logEntry;
+              localStorage.setItem(hKey, JSON.stringify(existing));
+            }
+          } catch (e) {}
+        });
+
+        await saveCurrentUserWorkout(true);
+
+        const historyPath = `data/history/${slug}.json`;
+        try {
+          const existingRemote = await readGithubJson(historyPath);
+          let remoteList = Array.isArray(existingRemote?.json)
+            ? existingRemote.json
+            : (Array.isArray(existingRemote?.json?.logs) ? existingRemote.json.logs : []);
+          const idx = remoteList.findIndex(item => item && item.date === dateKey);
+          if (idx >= 0) remoteList[idx] = logEntry;
+          else remoteList.push(logEntry);
+          await writeGithubJson(historyPath, remoteList, `Registrar treino (${stats.label}) de ${user} em ${dateKey}`, existingRemote?.sha || null);
+        } catch (e) {}
+
+        if (Array.isArray(currentPlan[activeDay])) {
+          currentPlan[activeDay].forEach(ex => { ex.completedSets = []; });
+          localStorage.setItem(`weekly_workout_${slug}`, JSON.stringify(currentPlan));
+          renderAllDays();
+        }
+
+        AppUI.notify(`Treino registrado no calendário! (${stats.doneSets} séries • ${stats.totalVolume} kg)`);
+      }
+
+      // REORDENAR EXERCÍCIOS (SUBIR / DESCER NA LISTA DO DIA)
       async function moveExercise(day, idx, direction) {
         const list = currentPlan[day];
         if (!Array.isArray(list)) return;
         const newIdx = idx + direction;
         if (newIdx < 0 || newIdx >= list.length) return;
 
-        const [moved] = list.splice(idx, 1);
-        list.splice(newIdx, 0, moved);
-
-        // Espelha a ordem no dia correspondente do ciclo ABC 2x se tiver os mesmos exercícios
-        const mirrorDay = PAIR_MAP[day];
-        if (mirrorDay && Array.isArray(currentPlan[mirrorDay]) && currentPlan[mirrorDay].length === list.length) {
-          const mirrorIdx = currentPlan[mirrorDay].findIndex(m => m.name.toLowerCase() === moved.name.toLowerCase());
-          if (mirrorIdx >= 0 && newIdx < currentPlan[mirrorDay].length) {
-            const [mMoved] = currentPlan[mirrorDay].splice(mirrorIdx, 1);
-            currentPlan[mirrorDay].splice(newIdx, 0, mMoved);
-          }
-        }
+        const temp = list[idx];
+        list[idx] = list[newIdx];
+        list[newIdx] = temp;
 
         renderAllDays();
-        AppUI.notify(`Ordem atualizada (${newIdx + 1}º exercício)`);
         await saveCurrentUserWorkout(true);
+        AppUI.notify('Ordem dos exercícios atualizada!');
       }
 
-      // ABRIR MODAL DE SUBSTITUIÇÕES DO EXERCÍCIO
-      async function openSwapForExercise(day, idx) {
-        const list = currentPlan[day];
-        if (!Array.isArray(list) || !list[idx]) return;
-        const ex = list[idx];
-        swapContext = { day, idx, exercise: ex };
+      // BUSCAR SUGESTÕES DE SUBSTITUIÇÃO PARA O EXERCÍCIO
+      function findSubstitutesFor(ex) {
+        const lower = String(ex.name || '').toLowerCase();
+        const results = new Set(Array.isArray(ex.substitutes) ? ex.substitutes : []);
+
+        try {
+          const lib = JSON.parse(localStorage.getItem('exercises_library_cache') || '[]');
+          lib.forEach(item => {
+            if (item && item.name && item.name.toLowerCase() !== lower) {
+              results.add(item.name);
+            }
+          });
+        } catch (e) {}
+
+        Object.keys(DEFAULT_SUBSTITUTIONS).forEach(key => {
+          if (lower.includes(key)) {
+            DEFAULT_SUBSTITUTIONS[key].forEach(alt => {
+              if (alt.toLowerCase() !== lower) results.add(alt);
+            });
+          }
+        });
+
+        if (results.size === 0) {
+          ['Supino Reto Halteres', 'Puxada Frontal', 'Leg Press 45°', 'Elevação Lateral', 'Rosca Direta', 'Tríceps Pulley'].forEach(item => results.add(item));
+        }
+
+        return Array.from(results).slice(0, 8);
+      }
+
+      // ABRIR MODAL DE SUBSTITUIÇÕES
+      function openSwapForExercise(day, idx) {
+        const ex = currentPlan[day] ? currentPlan[day][idx] : null;
+        if (!ex) return;
 
         const modal = document.getElementById('swap-modal');
         const titleEl = document.getElementById('swap-title');
-        const subtitleEl = document.getElementById('swap-subtitle');
-        const optionsList = document.getElementById('swap-options-list');
-        const customInput = document.getElementById('swap-custom-input');
-        if (!modal || !optionsList) return;
+        const listEl = document.getElementById('swap-options-list');
+        if (!modal || !listEl) return;
 
         if (titleEl) titleEl.textContent = `Substituir: ${ex.name}`;
-        if (subtitleEl) subtitleEl.textContent = `${DAY_LABELS[day]} • Selecione um exercício equivalente:`;
-        if (customInput) customInput.value = '';
+        const options = findSubstitutesFor(ex);
 
-        await ExerciseLibrary.loadLibrary();
-        const libItems = ExerciseLibrary.getItems();
-        const currentLower = ex.name.toLowerCase();
+        listEl.innerHTML = options.map(optName => `
+          <button type="button"
+            onclick="WeeklyWorkoutManager.applySwap('${day}', ${idx}, '${optName.replace(/'/g, "\\'")}')"
+            class="drawer-btn justify-between cursor-pointer">
+            <span class="font-extrabold text-xs app-text-primary truncate">${optName}</span>
+            <span class="text-[10px] font-black text-brandCyan uppercase shrink-0">Trocar</span>
+          </button>
+        `).join('') + `
+          <div class="pt-2.5 mt-2 border-t border-white/10">
+            <label class="block text-[11px] font-bold app-text-secondary mb-1">Ou digite outro exercício substituto:</label>
+            <div class="flex gap-2">
+              <input type="text" id="custom-swap-name" class="field-input text-xs" placeholder="Nome do exercício substituto">
+              <button type="button" onclick="WeeklyWorkoutManager.applyCustomSwap('${day}', ${idx})" class="modal-btn-primary w-auto px-4 text-xs shrink-0 cursor-pointer">Usar</button>
+            </div>
+          </div>
+        `;
 
-        // 1. Substitutos salvos no próprio exercício
-        const candidateSet = new Map();
-        if (Array.isArray(ex.substitutes)) {
-          ex.substitutes.forEach(s => {
-            const sName = typeof s === 'string' ? s : s?.name;
-            if (sName && sName.toLowerCase() !== currentLower) {
-              candidateSet.set(sName.toLowerCase(), { name: sName, source: 'Ficha', videoUrl: s?.videoUrl || '' });
-            }
-          });
+        modal.classList.add('active');
+        modal.style.display = 'flex';
+      }
+
+      async function applySwap(day, idx, newName) {
+        if (!currentPlan[day] || !currentPlan[day][idx]) return;
+        currentPlan[day][idx].name = newName;
+        currentPlan[day][idx].completedSets = [];
+
+        AppUI.closeSwap();
+        renderAllDays();
+        await saveCurrentUserWorkout(true);
+        AppUI.notify(`Substituído por ${newName}`);
+      }
+
+      async function applyCustomSwap(day, idx) {
+        const inp = document.getElementById('custom-swap-name');
+        const val = inp ? inp.value.trim() : '';
+        if (!val) return;
+        await applySwap(day, idx, val);
+      }
+
+      function renderAllDays() {
+        const addBtn = document.getElementById('btn-add-ex');
+        if (addBtn && targetUsername) {
+          addBtn.style.display = 'flex';
         }
 
-        // 2. Equivalentes biomecânicos mapeados
-        BUILTIN_SUBSTITUTIONS.forEach(group => {
-          if (group.keywords.some(kw => currentLower.includes(kw))) {
-            group.options.forEach(opt => {
-              if (opt.toLowerCase() !== currentLower && !candidateSet.has(opt.to
+        DAYS.forEach(day => {
+          const container = document.getElementById('list-' + day);
+          if (!container) return;
+
+          const exercises = Array.isArray(currentPlan[day]) ? currentPlan[day] : [];
+          if (!exercises.length) {
+            container.innerHTML = `
+              <div class="luminous-card rounded-3xl p-6 text-center col-span-full">
+                <div class="w-12 h-12 rounded-2xl glass-icon-btn mx-auto mb-3 flex items-center justify-center text-brandCyan">
+                  <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+                </div>
+                <h4 class="text-sm font-black app-text-primary">Nenhum exercício em ${DAY_LABELS[day]}</h4>
+                <p class="text-xs app-text-secondary mt-1 mb-4">Este dia está livre ou aguardando montagem do treino.</p>
+                <button type="button" onclick="AppUI.openAddExercise('${day}')" class="modal-btn-primary max-w-xs mx-auto py-2.5 text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Adicionar Exercício em ${day}</span>
+                </button>
+              </div>
+            `;
+            return;
+          }
+
+          container.innerHTML = exercises.map((ex, idx) => {
+            const setsCount = Number(ex.sets) || 3;
+            const repsText = ex.reps || '8-12';
+            const baseWeight = cleanWeightText(ex.weight || '');
+            const setWeights = Array.isArray(ex.setWeights) && ex.setWeights.length === setsCount
+              ? ex.setWeights
+              : Array.from({ length: setsCount }, () => baseWeight);
+            const completedSets = Array.isArray(ex.completedSets) ? ex.completedSets : [];
+
+            const seriesHtml = Array.from({ length: setsCount }).map((_, sIdx) => {
+              const done = completedSets.includes(sIdx);
+              const wVal = cleanWeightText(setWeights[sIdx] ?? baseWeight);
+              return `
+                <div onclick="WeeklyWorkoutManager.toggleSet('${day}', ${idx}, ${sIdx})"
+                  class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs font-extrabold transition cursor-pointer ${
+                    done
+                      ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300'
+                      : 'bg-white/5 border-white/10 app-text-primary'
+                  }">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <i data-lucide="${done ? 'check-circle-2' : 'circle'}" class="w-4 h-4 shrink-0 ${done ? 'text-emerald-400' : 'app-text-muted'}"></i>
+                    <span>Série ${sIdx + 1}</span>
+                    <span class="text-[11px] font-semibold app-text-secondary">(${repsText})</span>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
+                    <input type="text" inputmode="decimal"
+                      value="${wVal}"
+                      placeholder="0"
+                      aria-label="Carga série ${sIdx + 1}"
+                      onchange="WeeklyWorkoutManager.updateSetWeight('${day}', ${idx}, ${sIdx}, this.value)"
+                      oninput="WeeklyWorkoutManager.updateSetWeight('${day}', ${idx}, ${sIdx}, this.value, true)"
+                      class="weight-inline-input">
+                    <span class="text-[11px] font-bold app-text-muted">kg</span>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+            const displayWeightSummary = cleanWeightText(setWeights[0] || baseWeight);
+
+            return `
+              <article class="luminous-card rounded-3xl p-4" data-ex-name="${ex.name}" data-video-url="${ex.videoUrl || ''}">
+                <div class="flex items-start justify-between gap-2 mb-2.5">
+                  <div class="min-w-0">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-brandCyan">${DAY_LABELS[day]}</span>
+                    <h3 class="text-sm font-black app-text-primary leading-snug">${ex.name}</h3>
+                    <p class="text-[11px] font-semibold app-text-secondary mt-0.5">
+                      ${setsCount} séries • ${repsText} reps${displayWeightSummary ? ` • Carga: <strong class="app-text-primary">${displayWeightSummary} kg</strong>` : ''}
+                    </p>
+                  </div>
+                  <div class="ex-controls-bar flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="WeeklyWorkoutManager.moveExercise('${day}', ${idx}, -1)" title="Mover para cima"
+                      class="glass-icon-btn w-8 h-8 rounded-xl flex items-center justify-center app-text-secondary cursor-pointer ${idx === 0 ? 'opacity-35 pointer-events-none' : ''}">
+                      <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" onclick="WeeklyWorkoutManager.moveExercise('${day}', ${idx}, 1)" title="Mover para baixo"
+                      class="glass-icon-btn w-8 h-8 rounded-xl flex items-center justify-center app-text-secondary cursor-pointer ${idx === exercises.length - 1 ? 'opacity-35 pointer-events-none' : ''}">
+                      <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" onclick="WeeklyWorkoutManager.openSwapForExercise('${day}', ${idx})" title="Ver substituições"
+                      class="glass-icon-btn w-8 h-8 rounded-xl flex items-center justify-center text-brandCyan cursor-pointer">
+                      <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" onclick="WeeklyWorkoutManager.removeExercise('${day}', ${idx})" title="Remover exercício"
+                      class="glass-icon-btn w-8 h-8 rounded-xl flex items-center justify-center text-rose-400 cursor-pointer">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="space-y-1.5">${seriesHtml}</div>
+              </article>
+            `;
+          }).join('');
+        });
+
+        updateDayKpis();
+        if (window.lucide) lucide.createIcons();
+        if (typeof ExerciseLibrary !== 'undefined') {
+          ExerciseLibrary.injectVideoButtonsInCards();
+        }
+      }
+
+      function updateSetWeight(day, exIdx, setIdx, newVal, skipRerender) {
+        const list = currentPlan[day];
+        if (!list || !list[exIdx]) return;
+        const ex = list[exIdx];
+        const setsCount = Number(ex.sets) || 3;
+        if (!Array.isArray(ex.setWeights) || ex.setWeights.length !== setsCount) {
+          ex.setWeights = Array.from({ length: setsCount }, () => cleanWeightText(ex.weight || ''));
+        }
+        const cleaned = cleanWeightText(newVal);
+        ex.setWeights[setIdx] = cleaned;
+        if (setIdx === 0 || !ex.weight) {
+          ex.weight = cleaned;
+        }
+
+        const pairMap = { SEG: 'QUI', QUI: 'SEG', TER: 'SEX', SEX: 'TER', QUA: 'SAB', SAB: 'QUA' };
+        const mirrorDay = pairMap[day];
+        if (mirrorDay && Array.isArray(currentPlan[mirrorDay])) {
+          const mirrorEx = currentPlan[mirrorDay].find(m => m.name.toLowerCase() === ex.name.toLowerCase());
+          if (mirrorEx) {
+            if (!Array.isArray(mirrorEx.setWeights) || mirrorEx.setWeights.length !== setsCount) {
+              mirrorEx.setWeights = Array.from({ length: setsCount }, () => cleanWeightText(mirrorEx.weight || ''));
+            }
+            mirrorEx.setWeights[setIdx] = cleaned;
+            if (setIdx === 0) mirrorEx.weight = cleaned;
+          }
+        }
+
+        if (targetUsername) {
+          localStorage.setItem(`weekly_workout_${slugifyUser(targetUsername)}`, JSON.stringify(currentPlan));
+        }
+
+        updateDayKpis();
+        if (!skipRerender) {
+          renderAllDays();
+        }
+      }
+
+      function toggleSet(day, exIdx, setIdx) {
+        const list = currentPlan[day];
+        if (!list || !list[exIdx]) return;
+        const ex = list[exIdx];
+        if (!Array.isArray(ex.completedSets)) ex.completedSets = [];
+        const pos = ex.completedSets.indexOf(setIdx);
+        if (pos >= 0) {
+          ex.completedSets.splice(pos, 1);
+        } else {
+          ex.completedSets.push(setIdx);
+          if (typeof WorkoutManager !== 'undefined' && typeof WorkoutManager.startRestTimer === 'function') {
+            WorkoutManager.startRestTimer(60);
+          }
+        }
+        if (targetUsername) {
+          localStorage.setItem(`weekly_workout_${slugifyUser(targetUsername)}`, JSON.stringify(currentPlan));
+        }
+        renderAllDays();
+      }
+
+      function updateDayKpis() {
+        const stats = getActiveDayStats();
+        const pct = stats.totalSets > 0 ? Math.round((stats.doneSets / stats.totalSets) * 100) : 0;
+        const circle = document.getElementById('progress-circle');
+        const pText = document.getElementById('progress-text');
+        const sText = document.getElementById('stat-sets');
+        const vText = document.getElementById('stat-volume');
+        const fText = document.getElementById('stat-focus');
+
+        if (circle) circle.style.strokeDashoffset = String(113.1 - (113.1 * pct) / 100);
+        if (pText) pText.textContent = `${pct}%`;
+        if (sText) sText.textContent = `${stats.doneSets}/${stats.totalSets} séries`;
+        if (vText) vText.textContent = `${stats.totalVolume} kg`;
+        if (fText) fText.textContent = stats.label;
+      }
+
+      function setActiveDay(day) {
+        if (DAYS.includes(day)) {
+          activeDay = day;
+          updateDayKpis();
+        }
+      }
+
+      function getActiveDay() {
+        return activeDay;
+      }
+
+      function getPlan() {
+        return currentPlan;
+      }
+
+      function getTargetUsername() {
+        return targetUsername;
+      }
+
+      async function confirmAddExercise() {
+        const dayEl = document.getElementById('new-ex-day');
+        const nameEl = document.getElementById('new-ex-name');
+        const setsEl = document.getElementById('new-ex-sets');
+        const repsEl = document.getElementById('new-ex-reps');
+        const weightEl = document.getElementById('new-ex-weight');
+        const videoEl = document.getElementById('new-ex-video');
+
+        const day = (dayEl && DAYS.includes(dayEl.value)) ? dayEl.value : activeDay;
+        const name = nameEl ? nameEl.value.trim() : '';
+        if (!name) return;
+
+        const setsCount = Number(setsEl?.value) || 3;
+        const cleanedWeight = cleanWeightText(weightEl?.value || '');
+
+        if (!Array.isArray(currentPlan[day])) currentPlan[day] = [];
+        currentPlan[day].push({
+          name,
+          sets: setsCount,
+          reps: repsEl?.value.trim() || '8-12',
+          weight: cleanedWeight,
+          setWeights: Array.from({ length: setsCount }, () => cleanedWeight),
+          videoUrl: videoEl?.value.trim() || '',
+          substitutes: [],
+          completedSets: []
+        });
+
+        if (nameEl) nameEl.value = '';
+        if (weightEl) weightEl.value = '';
+        if (videoEl) videoEl.value = '';
+
+        AppUI.closeAddExercise();
+        AppUI.switchTab(day);
+        renderAllDays();
+        await saveCurrentUserWorkout();
+      }
+
+      async function removeExercise(day, idx) {
+        if (!Array.isArray(currentPlan[day])) return;
+        currentPlan[day].splice(idx, 1);
+        renderAllDays();
+        await saveCurrentUserWorkout();
+      }
+
+      return {
+        DAYS,
+        DAY_LABELS,
+        getPlan,
+        getTargetUsername,
+        slugifyUser,
+        loadForUser,
+        initializeEmptyWorkoutForUser,
+        saveCurrentUserWorkout,
+        registerActiveDayLog,
+        moveExercise,
+        openSwapForExercise,
+        applySwap,
+        applyCustomSwap,
+        renderAllDays,
+        updateSetWeight,
+        toggleSet,
+        setActiveDay,
+        getActiveDay,
+        confirmAddExercise,
+        removeExercise
+      };
+    })();
+
+    // CONTROLE DE SESSÃO E SIDEBAR POR PAPEL
+    const AuthSyncBridge = (() => {
+      let isRenderingSidebar = false;
+
+      function getLoggedInfo() {
+        const titleEl = document.getElementById('header-user-title');
+        const badgeEl = document.getElementById('header-role-badge');
+        const username = titleEl ? titleEl.textContent.trim() : '';
+        const role = badgeEl ? badgeEl.textContent.trim().toLowerCase() : 'deslogado';
+        return { username, role };
+      }
+
+      async function renderRoleScopedSidebar(loggedUsername, loggedRole) {
+        if (isRenderingSidebar) return;
+        isRenderingSidebar = true;
+
+        try {
+          const profilesWrap = document.getElementById('profiles-wrapper-section');
+          const profilesContainer = document.getElementById('profiles-container');
+          const countEl = document.getElementById('teacher-students-count');
+          if (!profilesWrap || !profilesContainer) return;
+
+          if (loggedRole !== 'professor' && loggedRole !== 'fisioterapeuta') {
+            profilesWrap.style.display = 'none';
+            profilesContainer.innerHTML = '';
+            return;
+          }
+
+          const { users } = await UsersRepository.fetchVault();
+          const myStudents = users.filter(u =>
+            u.role === 'aluno' &&
+            (u.professional || u.assignedProfessional || '').trim().toLowerCase() === loggedUsername.toLowerCase()
+          );
+
+          profilesWrap.style.display = 'block';
+          if (countEl) {
+            countEl.textContent = `${myStudents.length} ${myStudents.length === 1 ? 'aluno' : 'alunos'}`;
+          }
+
+          if (!myStudents.length) {
+            profilesContainer.innerHTML = `
+              <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-[11px] app-text-secondary">
+                Nenhum aluno vinculado a <strong>${loggedUsername}</strong> ainda.
+              </div>
+            `;
+            return;
+          }
+
+          profilesContainer.innerHTML = myStudents.map(st => `
+            <button type="button" onclick="AuthSyncBridge.selectStudentProfile('${st.username}')" class="drawer-btn justify-between cursor-pointer">
+              <span class="font-extrabold truncate">${st.username}</span>
+              <span class="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/35 text-brandCyan shrink-0">ALUNO</span>
+            </button>
+          `).join('');
+        } finally {
+          isRenderingSidebar = false;
+        }
+      }
+
+      async function selectStudentProfile(studentUsername) {
+        await WeeklyWorkoutManager.loadForUser(studentUsername, true);
+        AppUI.toggleDrawer(false);
+        AppUI.notify(`Montando ficha semanal de ${studentUsername}`);
+      }
+
+      function applyRoleToRuntime(username, role) {
+        const cleanRole = (role || 'aluno').toLowerCase();
+
+        ['active_session', 'saved_session_user', 'current_user'].forEach(key => {
+          try {
+            const raw = localStorage.getItem(key) || sessionStorage.getItem(key);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === 'object' && (parsed.username || parsed.user || '').toLowerCase() === username.toLowerCase()) {
+                parsed.role = cleanRole;
+                if (localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(parsed));
+                if (sessionStorage.getItem(key)) sessionStorage.setItem(key, JSON.stringify(parsed));
+              }
+            }
+          } catch (e) {}
+        });
+
+        if (window.currentUser && typeof window.currentUser === 'object') {
+          if ((window.currentUser.username || window.currentUser.user || '').toLowerCase() === username.toLowerCase()) {
+            window.currentUser.role = cleanRole;
+          }
+        }
+
+        const titleEl = document.getElementById('header-user-title');
+        const badgeEl = document.getElementById('header-role-badge');
+        const adminSec = document.getElementById('admin-actions-section');
+        const profSec = document.getElementById('prof-actions-section');
+        const addBtn = document.getElementById('btn-add-ex');
+
+        if (titleEl && titleEl.textContent.trim().toLowerCase() === username.toLowerCase()) {
+          if (badgeEl) badgeEl.textContent = cleanRole.toUpperCase();
+          if (adminSec) adminSec.style.display = cleanRole === 'admin' ? 'block' : 'none';
+          if (profSec) profSec.style.display = (cleanRole === 'professor' || cleanRole === 'fisioterapeuta') ? 'block' : 'none';
+          if (addBtn) addBtn.style.display = 'flex';
+          renderRoleScopedSidebar(username, cleanRole);
+          if (typeof SessionGuard !== 'undefined') SessionGuard.syncVisibility();
+        }
+      }
+
+      async function syncNow() {
+        const { username } = getLoggedInfo();
+        if (!username || username.toLowerCase() === 'visitante') return;
+
+        const { users } = await UsersRepository.fetchVault();
+        const found = users.find(u => u.username.toLowerCase() === username.toLowerCase());
+        if (found && found.role) {
+          applyRoleToRuntime(found.username, found.role);
+        } else {
+          const { role } = getLoggedInfo();
+          renderRoleScopedSidebar(username, role);
+        }
+
+        await WeeklyWorkoutManager.loadForUser(username, false);
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const container = document.getElementById('profiles-container');
+        if (container) {
+          const obs = new MutationObserver(() => {
+            const { username, role } = getLoggedInfo();
+            if (!username || username.toLowerCase() === 'visitante') return;
+            if (role !== 'professor' && role !== 'fisioterapeuta') {
+              const wrap = document.getElementById('profiles-wrapper-section');
+              if (wrap) wrap.style.display = 'none';
+              if (container.innerHTML !== '') container.innerHTML = '';
+            }
+          });
+          obs.observe(container, { childList: true });
+        }
+
+        const todayMap = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'];
+        const todayCode = todayMap[new Date().getDay()] || 'SEG';
+        AppUI.switchTab(todayCode);
+
+        setTimeout(syncNow, 400);
+        setTimeout(syncNow, 1300);
+      });
+
+      return { syncNow, applyRoleToRuntime, renderRoleScopedSidebar, selectStudentProfile };
+    })();
+
+    // MODAL DE CONSULTA DE CADASTROS DO SISTEMA (PARA O ADMIN)
+    const SystemDirectory = (() => {
+      async function openModal() {
+        AppUI.toggleDrawer(false);
+        const modal = document.getElementById('system-directory-modal');
+        const listEl = document.getElementById('system-directory-list');
+        const badgeEl = document.getElementById('directory-total-badge');
+        if (!modal || !listEl) return;
+
+        listEl.innerHTML = '<p class="text-xs app-text-secondary">Carregando cadastros...</p>';
+        modal.classList.add('active');
+        modal.style.display = 'flex';
+
+        const { users } = await UsersRepository.fetchVault();
+        if (badgeEl) {
+          badgeEl.textContent = `${users.length} ${users.length === 1 ? 'usuário' : 'usuários'}`;
+        }
+
+        if (!users.length) {
+          listEl.innerHTML = '<p class="text-xs app-text-muted">Nenhum cadastro encontrado no sistema.</p>';
+          return;
+        }
+
+        listEl.innerHTML = users.map(u => {
+          const roleUpper = (u.role || 'aluno').toUpperCase();
+          const roleColor = u.role === 'admin'
+            ? 'text-brandCyan border-cyan-500/40 bg-cyan-500/15'
+            : (u.role === 'professor' || u.role === 'fisioterapeuta'
+              ? 'text-brandLime border-lime-500/40 bg-lime-500/15'
+              : 'app-text-secondary border-white/15 bg-white/5');
+
+          const subLine = u.role === 'aluno'
+            ? `Profissional: ${u.professional || 'Não vinculado'}`
+            : (u.specialty ? `Especialidade: ${u.specialty}` : 'Acesso individual');
+
+          return `
+            <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="block text-xs font-black app-text-primary truncate">${u.username}</span>
+                <span class="block text-[10px] font-semibold app-text-secondary truncate mt-0.5">${subLine}</span>
+              </div>
+              <span class="shrink-0 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md border ${roleColor}">
+                ${roleUpper}
+              </span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('system-directory-modal');
+        if (modal) {
+          modal.classList.remove('active');
+          modal.style.display = 'none';
+        }
+      }
+
+      function openPermissionsFromDirectory() {
+        closeModal();
+        PermissionManager.openModal();
+      }
+
+      return { openModal, closeModal, openPermissionsFromDirectory };
+    })();
+  </script>
+
+  <!-- BIBLIOTECA DE EXERCÍCIOS EM JSON + LIGHTBOX DE VÍDEO + BOTÃO NO FINAL DAS SÉRIES -->
+  <script>
+    const ExerciseLibrary = (() => {
+      const FILE_PATH = 'system/exercises_library.json';
+      const LOCAL_KEY = 'exercises_library_cache';
+      let libraryItems = [];
+      let librarySha = null;
+      let isInjecting = false;
+
+      async function loadLibrary() {
+        if (typeof GithubStorage !== 'undefined') {
+          const reader = GithubStorage.readFile || GithubStorage.getFile || GithubStorage.loadJson;
+          if (typeof reader === 'function') {
+            try {
+              const res = await reader.call(GithubStorage, FILE_PATH);
+              if (res) {
+                librarySha = res.sha || librarySha;
+                const parsed = typeof res.content === 'string'
+                  ? JSON.parse(res.content)
+                  : (res.content || res);
+                const list = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
+                if (Array.isArray(list)) {
+                  libraryItems = list;
+                  localStorage.setItem(LOCAL_KEY, JSON.stringify(libraryItems));
+                  return libraryItems;
+                }
+              }
+            } catch (e) {}
+          }
+        }
+
+        try {
+          const resp = await fetch('./' + FILE_PATH + '?t=' + Date.now(), { cache: 'no-store' });
+          if (resp.ok) {
+            const parsed = await resp.json();
+            const list = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
+            if (Array.isArray(list)) {
+              libraryItems = list;
+              localStorage.setItem(LOCAL_KEY, JSON.stringify(libraryItems));
+              return libraryItems;
+            }
+          }
+        } catch (e) {}
+
+        try {
+          const cached = localStorage.getItem(LOCAL_KEY);
+          if (cached) libraryItems = JSON.parse(cached);
+        } catch (e) {}
+
+        return libraryItems;
+      }
+
+      async function persistLibrary() {
+        const payload = {
+          updatedAt: new Date().toISOString(),
+          exercises: libraryItems
+        };
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(libraryItems));
+
+        if (typeof GithubStorage !== 'undefined') {
+          const writer = GithubStorage.writeFile || GithubStorage.saveFile || GithubStorage.saveJson;
+          if (typeof writer === 'function') {
+            const res = await writer.call(
+              GithubStorage,
+              FILE_PATH,
+              JSON.stringify(payload, null, 2),
+              'Atualizar biblioteca de exercícios e vídeos',
+              librarySha
+            );
+            if (res && res.content && res.content.sha) {
+              librarySha = res.content.sha;
+            }
+          }
+        }
+      }
+
+      function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const result = String(reader.result || '');
+            const base64 = result.includes(',') ? result.split(',')[1] : result;
+            resolve(base64);
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function uploadVideoToServer(file, exerciseName) {
+        const safeSlug = exerciseName
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '') || 'exercicio';
+        const ext = (file.name.split('.').pop() || 'mp4').toLowerCase();
+        const remotePath = `assets/videos/${safeSlug}-${Date.now()}.${ext}`;
+
+        if (typeof GithubStorage !== 'undefined') {
+          const base64Content = await fileToBase64(file);
+          if (typeof GithubStorage.uploadBinary === 'function') {
+            await GithubStorage.uploadBinary(remotePath, base64Content, `Upload vídeo ${exerciseName}`);
+            return './' + remotePath;
+          }
+          if (typeof GithubStorage.writeFile === 'function') {
+            await GithubStorage.writeFile(remotePath, base64Content, `Upload vídeo ${exerciseName}`, null, true);
+            return './' + remotePath;
+          }
+        }
+
+        return URL.createObjectURL(file);
+      }
+
+      async function openModal(prefillName) {
+        AppUI.toggleDrawer(false);
+        const modal = document.getElementById('exercise-library-modal');
+        if (!modal) return;
+        modal.classList.add('active');
+        modal.style.display = 'flex';
+        await loadLibrary();
+        renderLibraryList();
+
+        const nameEl = document.getElementById('lib-ex-name');
+        if (nameEl && typeof prefillName === 'string' && prefillName.trim()) {
+          nameEl.value = prefillName.trim();
+        }
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('exercise-library-modal');
+        if (modal) {
+          modal.classList.remove('active');
+          modal.style.display = 'none';
+        }
+      }
+
+      function renderLibraryList() {
+        const container = document.getElementById('lib-exercises-list');
+        if (!container) return;
+
+        if (!libraryItems.length) {
+          container.innerHTML = '<p class="text-[11px] app-text-muted">Nenhum exercício cadastrado ainda.</p>';
+          return;
+        }
+
+        container.innerHTML = libraryItems.map((item, idx) => `
+          <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 border border-white/10">
+            <div class="min-w-0">
+              <span class="block text-xs font-extrabold app-text-primary truncate">${item.name}</span>
+              <span class="block text-[10px] app-text-secondary truncate">${item.muscle || 'Geral'}${item.weight ? ` • ${item.weight} kg` : ''} • ${item.reps || '8-12'}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${item.videoUrl ? `
+                <button type="button" onclick="ExerciseLibrary.openVideoByIndex(${idx})" title="Assistir vídeo" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center text-brandCyan cursor-pointer">
+                  <i data-lucide="play-circle" class="w-4 h-4"></i>
+                </button>
+              ` : ''}
+              <button type="button" onclick="ExerciseLibrary.removeExercise(${idx})" title="Remover" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center text-rose-400 cursor-pointer">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      async function saveExercise() {
+        const nameEl = document.getElementById('lib-ex-name');
+        const muscleEl = document.getElementById('lib-ex-muscle');
+        const weightEl = document.getElementById('lib-ex-weight');
+        const repsEl = document.getElementById('lib-ex-reps');
+        const urlEl = document.getElementById('lib-ex-video-url');
+        const fileEl = document.getElementById('lib-ex-video-file');
+        const notesEl = document.getElementById('lib-ex-notes');
+        const btn = document.getElementById('btn-save-lib-ex');
+
+        const name = nameEl ? nameEl.value.trim() : '';
+        if (!name) return;
+
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Salvando no servidor...';
+        }
+
+        try {
+          let videoUrl = urlEl ? urlEl.value.trim() : '';
+          if (fileEl && fileEl.files && fileEl.files[0]) {
+            videoUrl = await uploadVideoToServer(fileEl.files[0], name);
+          }
+
+          await loadLibrary();
+
+          const record = {
+            id: 'ex_' + Date.now(),
+            name,
+            muscle: muscleEl ? muscleEl.value.trim() : '',
+            weight: weightEl ? weightEl.value.trim().replace(/\s*kg$/i, '') : '',
+            reps: repsEl ? repsEl.value.trim() : '8-12',
+            videoUrl,
+            notes: notesEl ? notesEl.value.trim() : '',
+            updatedAt: new Date().toISOString()
+          };
+
+          const existingIdx = libraryItems.findIndex(x => x.name.toLowerCase() === name.toLowerCase());
+          if (existingIdx >= 0) {
+            libraryItems[existingIdx] = { ...libraryItems[existingIdx], ...record };
+          } else {
+            libraryItems.push(record);
+          }
+
+          await persistLibrary();
+          renderLibraryList();
+          refreshAllCardVideoButtons();
+
+          if (nameEl) nameEl.value = '';
+          if (muscleEl) muscleEl.value = '';
+          if (weightEl) weightEl.value = '';
+          if (urlEl) urlEl.value = '';
+          if (fileEl) fileEl.value = '';
+          if (notesEl) notesEl.value = '';
+
+          AppUI.notify('Exercício e vídeo salvos!');
+        } catch (err) {
+          AppUI.notify('Erro ao salvar exercício no servidor.');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Salvar Exercício';
+          }
+        }
+      }
+
+      async function removeExercise(idx) {
+        libraryItems.splice(idx, 1);
+        await persistLibrary();
+        renderLibraryList();
+        refreshAllCardVideoButtons();
+        AppUI.notify('Exercício removido da biblioteca.');
+      }
+
+      function populateAddModalDropdown() {
+        const box = document.getElementById('library-quick-pick-box');
+        const sel = document.getElementById('library-quick-pick');
+        if (!box || !sel) return;
+
+        if (!libraryItems.length) {
+          box.style.display = 'none';
+          return;
+        }
+
+        box.style.display = 'block';
+        sel.innerHTML = '<option value="">-- Selecionar exercício cadastrado --</option>' +
+          libraryItems.map((item, idx) => `<option value="${idx}">${item.name}${item.weight ? ` (${item.weight} kg)` : ''}</option>`).join('');
+      }
+
+      function fillAddModalFromLibrary() {
+        const sel = document.getElementById('library-quick-pick');
+        if (!sel || sel.value === '') return;
+        const item = libraryItems[Number(sel.value)];
+        if (!item) return;
+
+        const nameEl = document.getElementById('new-ex-name');
+        const weightEl = document.getElementById('new-ex-weight');
+        const repsEl = document.getElementById('new-ex-reps');
+        const videoEl = document.getElementById('new-ex-video');
+
+        if (nameEl) nameEl.value = item.name || '';
+        if (weightEl) weightEl.value = item.weight || '';
+        if (repsEl) repsEl.value = item.reps || '8-12';
+        if (videoEl) videoEl.value = item.videoUrl || '';
+      }
+
+      function buildEmbedHtml(url) {
+        if (!url) return '<p class="text-xs text-white/70 p-4">Nenhum vídeo vinculado.</p>';
+
+        const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+        if (ytMatch && ytMatch[1]) {
+          return `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0" title="Demonstração" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        }
+
+        const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+        if (vimeoMatch && vimeoMatch[1]) {
+          return `<iframe class="w-full h-full" src="https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+        }
+
+        return `<video class="w-full h-full object-contain bg-black" src="${url}" controls autoplay playsinline></video>`;
+      }
+
+      function openVideo(title, url, notes) {
+        const modal = document.getElementById('video-lightbox-modal');
+        const titleEl = document.getElementById('video-lightbox-title');
+        const stageEl = document.getElementById('video-lightbox-stage');
+        const notesEl = document.getElementById('video-lightbox-notes');
+        if (!modal || !stageEl) return;
+
+        if (titleEl) titleEl.textContent = title || 'Demonstração do Exercício';
+        stageEl.innerHTML = buildEmbedHtml(url);
+
+        if (notesEl) {
+          if (notes) {
+            notesEl.textContent = notes;
+            notesEl.classList.remove('hidden');
+          } else {
+            notesEl.classList.add('hidden');
+          }
+        }
+
+        modal.classList.add('active');
+        modal.style.display = 'flex';
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function openVideoByIndex(idx) {
+        const item = libraryItems[idx];
+        if (item) openVideo(item.name, item.videoUrl, item.notes);
+      }
+
+      function closeVideo() {
+        const modal = document.getElementById('video-lightbox-modal');
+        const stageEl = document.getElementById('video-lightbox-stage');
+        if (stageEl) stageEl.innerHTML = '';
+        if (modal) {
+          modal.classList.remove('active');
+          modal.style.display = 'none';
+        }
+      }
+
+      function extractExerciseName(card) {
+        const explicit = card.getAttribute('data-ex-name');
+        if (explicit) return explicit.trim();
+        return 'Exercício';
+      }
+
+      function findVideoForExerciseName(name) {
+        if (!name) return null;
+        const clean = name.trim().toLowerCase();
+        return libraryItems.find(item => item.videoUrl && item.name.trim().toLowerCase() === clean) || null;
+      }
+
+      function refreshAllCardVideoButtons() {
+        document.querySelectorAll('.ex-video-footer-wrap').forEach(el => el.remove());
+        injectVideoButtonsInCards();
+      }
+
+      function injectVideoButtonsInCards() {
+        const lists = document.querySelectorAll('#list-SEG, #list-TER, #list-QUA, #list-QUI, #list-SEX, #list-SAB, #list-DOM');
+        let addedAny = false;
+
+        lists.forEach(list => {
+          Array.from(list.children).forEach(card => {
+            if (card.querySelector('.ex-video-footer-wrap')) return;
+            if (!card.getAttribute('data-ex-name')) return;
+
+            const rawTitle = extractExerciseName(card);
+            const matched = findVideoForExerciseName(rawTitle);
+            const inlineVideo = card.getAttribute('data-video-url') || (matched && matched.videoUrl) || '';
+            const notes = (matched && matched.notes) || '';
+            const hasVideo = Boolean(inlineVideo);
+
+            const footerWrap = document.createElement('div');
+            footerWrap.className = 'ex-video-footer-wrap mt-2.5 pt-2 border-t border-white/10 flex items-center justify-end';
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = hasVideo
+              ? 'btn-ex-video-lightbox glass-icon-btn px-3 h-8 rounded-xl inline-flex items-center gap-1.5 text-[11px] font-extrabold text-brandCyan border-cyan-400/40 active:scale-95 cursor-pointer'
+              : 'btn-ex-video-lightbox glass-icon-btn px-3 h-8 rounded-xl inline-flex items-center gap-1.5 text-[11px] font-bold app-text-muted opacity-75 hover:opacity-100 active:scale-95 cursor-pointer';
+
+            btn.innerHTML = hasVideo
+              ? '<i data-lucide="play-circle" class="w-3.5 h-3.5 stroke-[2.25]"></i><span>Ver Execução</span>'
+              : '<i data-lucide="video" class="w-3.5 h-3.5 stroke-[2]"></i><span>Sem Vídeo</span>';
+
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (hasVideo) {
+                openVideo(rawTitle, inlineVideo, notes);
+              } else {
+                const adminSec = document.getElementById('admin-actions-section');
+                const profSec = document.getElementById('prof-actions-section');
+                const canEdit = (adminSec && adminSec.style.display !== 'none') || (profSec && profSec.style.display !== 'none');
+                if (canEdit) {
+                  openModal(rawTitle);
+                } else {
+                  AppUI.notify('Este exercício ainda não possui vídeo cadastrado.');
+                }
+              }
+            });
+
+            footerWrap.appendChild(btn);
+            card.appendChild(footerWrap);
+            addedAny = true;
+          });
+        });
+
+        if (addedAny && window.lucide) lucide.createIcons();
+      }
+
+      async function init() {
+        await loadLibrary();
+        injectVideoButtonsInCards();
+
+        const lists = ['list-SEG', 'list-TER', 'list-QUA', 'list-QUI', 'list-SEX', 'list-SAB', 'list-DOM']
+          .map(id => document.getElementById(id))
+          .filter(Boolean);
+        const obs = new MutationObserver(() => {
+          if (isInjecting) return;
+          isInjecting = true;
+          requestAnimationFrame(() => {
+            injectVideoButtonsInCards();
+            isInjecting = false;
+          });
+        });
+        lists.forEach(el => obs.observe(el, { childList: true }));
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+
+      return {
+        loadLibrary,
+        openModal,
+        closeModal,
+        saveExercise,
+        removeExercise,
+        populateAddModalDropdown,
+        fillAddModalFromLibrary,
+        openVideo,
+        openVideoByIndex,
+        closeVideo,
+        injectVideoButtonsInCards,
+        refreshAllCardVideoButtons
+      };
+    })();
+  </script>
+
+  <!-- CADASTRO DE USUÁRIO (COM FICHA SEMANAL ZERADA PARA O PROFISSIONAL MONTAR) -->
+  <script>
+    const UserRegistration = (() => {
+      async function populateProfessionalsSelect() {
+        const selectEl = document.getElementById('reg-professional-select');
+        if (!selectEl) return;
+
+        selectEl.innerHTML = '<option value="">Carregando profissionais...</option>';
+        const { users } = await UsersRepository.fetchVault();
+        const profs = UsersRepository.getProfessionals(users);
+
+        if (!profs.length) {
+          selectEl.innerHTML = '<option value="">Nenhum professor/fisio cadastrado</option>';
+          return;
+        }
+
+        selectEl.innerHTML = profs.map(p => {
+          const roleName = p.role === 'fisioterapeuta' ? 'Fisioterapeuta' : 'Personal / Professor';
+          return `<option value="${p.username}">${p.username} — ${roleName}</option>`;
+        }).join('');
+      }
+
+      async function openModal(defaultType) {
+        AppUI.toggleDrawer(false);
+        const modal = document.getElementById('register-user-modal');
+        const roleSelect = document.getElementById('reg-role');
+        if (!modal) return;
+
+        if (roleSelect) {
+          roleSelect.value = defaultType === 'prof' ? 'professor' : 'aluno';
+        }
+
+        await populateProfessionalsSelect();
+        onRoleChange();
+
+        modal.classList.add('active');
+        modal.style.display = 'flex';
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('register-user-modal');
+        if (modal) {
+          modal.classList.remove('active');
+          modal.style.display = 'none';
+        }
+      }
+
+      function onRoleChange() {
+        const roleSelect = document.getElementById('reg-role');
+        const profBox = document.getElementById('reg-professional-container');
+        const specBox = document.getElementById('reg-specialty-container');
+        if (!roleSelect) return;
+
+        const role = roleSelect.value;
+        if (profBox) profBox.style.display = role === 'aluno' ? 'block' : 'none';
+        if (specBox) specBox.style.display = (role === 'professor' || role === 'fisioterapeuta') ? 'block' : 'none';
+      }
+
+      async function submit() {
+        const userEl = document.getElementById('reg-username');
+        const passEl = document.getElementById('reg-password');
+        const roleEl = document.getElementById('reg-role');
+        const profEl = document.getElementById('reg-professional-select');
+        const specEl = document.getElementById('reg-specialty');
+        const btn = document.getElementById('btn-confirm-reg-user');
+
+        const username = userEl ? userEl.value.trim() : '';
+        const password = passEl ? passEl.value : '';
+        const role = roleEl ? roleEl.value : 'aluno';
+        const professional = (role === 'aluno' && profEl) ? profEl.value : '';
+        const specialty = specEl ? specEl.value.trim() : '';
+
+        if (!username || !password) {
+          AppUI.notify('Preencha usuário e senha.');
+          return;
+        }
+
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Criando conta zerada...';
+        }
+
+        try {
+          if (typeof window.confirmRegisterUser === 'function') {
+            await window.confirmRegisterUser();
+          }
+
+          const { raw, users } = await UsersRepository.fetchVault();
+          const existingIdx = users.findIndex(u => u.username.toLowerCase() === username.toLowerCase());
+
+          const userRecord = {
+            ...(existingIdx >= 0 ? users[existingIdx] : {}),
+            username,
+            role,
+            professional,
+            assignedProfessional: professional,
+            specialty,
+            emptyInitialWorkout: true,
+            updatedAt: new Date().toISOString()
+          };
+
+          if (Array.isArray(raw)) {
+            if (existingIdx >= 0) raw[existingIdx] = userRecord;
+            else raw.push(userRecord);
+            await UsersRepository.saveVault(raw, `Cadastrar usuário ${username} (${role}) com ficha zerada`);
+          } else if (raw && Array.isArray(raw.users)) {
+            if (existingIdx >= 0) raw.users[existingIdx] = userRecord;
+            else raw.users.push(userRecord);
+            await UsersRepository.saveVault(raw, `Cadastrar usuário ${username} (${role}) com ficha zerada`);
+          } else {
+            const container = (raw && typeof raw === 'object') ? JSON.parse(JSON.stringify(raw)) : {};
+            container[username] = userRecord;
+            await UsersRepository.saveVault(container, `Cadastrar usuário ${username} (${role}) com ficha zerada`);
+          }
+
+          await WeeklyWorkoutManager.initializeEmptyWorkoutForUser(username);
+
+          if (userEl) userEl.value = '';
+          if (passEl) passEl.value = '';
+          if (specEl) specEl.value = '';
+          await AuthSyncBridge.syncNow();
+          closeModal();
+
+          const extra = (role === 'aluno' && professional) ? ` • Prof: ${professional}` : '';
+          AppUI.notify(`Usuário ${username} (${role.toUpperCase()}${extra}) criado com ficha zerada!`);
+        } catch (err) {
+          AppUI.notify('Erro ao salvar usuário: ' + (err && err.message ? err.message : 'Verifique o Token GitHub'));
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Cadastrar com Ficha Zerada';
+          }
+        }
+      }
+
+      return { openModal, closeModal, onRoleChange, submit };
+    })();
+  </script>
+
+  <!-- CAMADA RESILIENTE DE UI + CALENDÁRIO INTEGRADO -->
+  <script>
+    const AppUI = (() => {
+      function notify(msg) {
+        if (typeof showToast === 'function') {
+          showToast(msg);
+          return;
+        }
+        const banner = document.getElementById('toast-banner');
+        const text = document.getElementById('toast-message');
+        if (!banner || !text) return;
+        text.textContent = msg;
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+        clearTimeout(banner._timer);
+        banner._timer = setTimeout(() => {
+          banner.classList.add('hidden');
+          banner.classList.remove('flex');
+        }, 2800);
+      }
+
+      function toggleDrawer(forceState) {
+        const overlay = document.getElementById('drawer-overlay');
+        if (!overlay) return;
+        const willOpen = typeof forceState === 'boolean'
+          ? forceState
+          : !overlay.classList.contains('active');
+        overlay.classList.toggle('active', willOpen);
+        if (willOpen) AuthSyncBridge.syncNow();
+      }
+
+      function switchTab(tab) {
+        document.querySelectorAll('.nav-pill').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-target') === tab);
+        });
+        const workoutView = document.getElementById('view-workout');
+        const evalView = document.getElementById('view-assessment');
+        const kpiStrip = document.getElementById('workout-kpi-strip');
+
+        if (tab === 'EVAL') {
+          if (workoutView) workoutView.style.display = 'none';
+          if (kpiStrip) kpiStrip.style.display = 'none';
+          if (evalView) evalView.classList.add('active');
+        } else {
+          if (evalView) evalView.classList.remove('active');
+          if (workoutView) workoutView.style.display = 'block';
+          if (kpiStrip) kpiStrip.style.display = 'grid';
+
+          WeeklyWorkoutManager.DAYS.forEach(d => {
+            const sec = document.getElementById('tab-' + d);
+            if (sec) sec.classList.toggle('active', d === tab);
+          });
+          WeeklyWorkoutManager.setActiveDay(tab);
+        }
+      }
+
+      async function openCalendar() {
+        const modal = document.getElementById('calendar-modal');
+        const calContainer = document.getElementById('calendar-container');
+        const detailsEl = document.getElementById('day-details');
+        if (!modal || !calContainer) return;
+
+        modal.classList.add('active');
+        modal.style.display = 'flex';
+        calContainer.innerHTML = '<p class="text-xs app-text-secondary">Carregando histórico...</p>';
+        if (detailsEl) detailsEl.innerHTML = '';
+
+        const user = WeeklyWorkoutManager.getTargetUsername() || (document.getElementById('header-user-title')?.textContent || 'Usuario').trim();
+        const slug = WeeklyWorkoutManager.slugifyUser(user);
+
+        const allLogsMap = new Map();
+        const candidateKeys = [
+          `workout_history_${slug}`,
+          `workout_history_${user.toLowerCase()}`,
+          `history_${slug}`,
+          'workout_history'
+        ];
+
+        candidateKeys.forEach(k => {
+          try {
+            const parsed = JSON.parse(localStorage.getItem(k) || '[]');
+            const arr = Array.isArray(parsed) ? parsed : Object.values(parsed || {});
+            arr.forEach(item => {
+              if (item && item.date) allLogsMap.set(item.date, item);
+            });
+          } catch (e) {}
+        });
+
+        try {
+          const cfg = UsersRepository.getRepoConfig();
+          if (cfg.token) {
+            const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/data/history/${slug}.json?ref=${cfg.branch}&t=${Date.now()}`;
+            const resp = await fetch(url, { headers: { Authorization: `token ${cfg.token}` }, cache: 'no-store' });
+            if (resp.ok) {
+              const fileData = await resp.json();
+              const decoded = JSON.parse(decodeURIComponent(escape(atob(fileData.content.replace(/\n/g, '')))));
+              const arr = Array.isArray(decoded) ? decoded : (decoded.logs || []);
+              arr.forEach(item => {
+                if (item && item.date) allLogsMap.set(item.date, item);
+              });
+            }
+          }
+        } catch (e) {}
+
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth();
+        const monthName = now.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+        const firstDayWeek = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        let gridHtml = `
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-black uppercase tracking-wider text-brandCyan capitalize">${monthName}</span>
+            <span class="text-[11px] font-bold app-text-secondary">${allLogsMap.size} treino(s) registrado(s)</span>
+          </div>
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-black app-text-muted mb-1">
+            <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+          </div>
+          <div class="grid grid-cols-7 gap-1">
+        `;
+
+        for (let i = 0; i < firstDayWeek; i++) {
+          gridHtml += '<div></div>';
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const log = allLogsMap.get(dateStr);
+          const isToday = d === now.getDate();
+
+          gridHtml += `
+            <button type="button"
+              data-cal-date="${dateStr}"
+              class="cal-day-btn h-9 rounded-xl text-xs font-black flex items-center justify-center border transition cursor-pointer ${
+                log
+                  ? 'bg-emerald-500/25 border-emerald-400 text-emerald-300'
+                  : (isToday ? 'border-cyan-400/60 app-text-primary bg-white/5' : 'border-white/10 app-text-secondary bg-white/[0.02]')
+              }">
+              ${d}
+            </button>
+          `;
+        }
+        gridHtml += '</div>';
+        calContainer.innerHTML = gridHtml;
+
+        function renderDayDetail(dateStr) {
+          if (!detailsEl) return;
+          const log = allLogsMap.get(dateStr);
+          if (!log || !Array.isArray(log.exercises)) {
+            detailsEl.innerHTML = `<p class="text-xs app-text-muted text-center">Nenhum treino registrado em ${dateStr}.</p>`;
+            return;
+          }
+          detailsEl.innerHTML = `
+            <div class="p-3 rounded-2xl bg-white/5 border border-emerald-500/30 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black text-emerald-400">${log.workoutName || 'Treino Concluído'}</span>
+                <span class="text-[11px] font-bold app-text-secondary">${log.date} • ${log.volumeKg || 0} kg</span>
+              </div>
+              <div class="space-y-1 max-h-44 overflow-y-auto pr-0.5">
+                ${log.exercises.map(ex => `
+                  <div class="text-[11px] flex items-center justify-between gap-2 app-text-primary">
+                    <span class="truncate font-bold">• ${ex.name}</span>
+                    <span class="shrink-0 app-text-secondary">${ex.setsCompleted}/${ex.totalSets} séries (${(ex.weights || []).join('/')} kg)</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        calContainer.querySelectorAll('.cal-day-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            renderDayDetail(btn.getAttribute('data-cal-date'));
+          });
+        });
+
+        const todayStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        renderDayDetail(todayStr);
+      }
+
+      function closeCalendar() {
+        const m = document.getElementById('calendar-modal');
+        if (m) {
+          m.classList.remove('active');
+          m.style.display = 'none';
+        }
+      }
+
+      async function openAddExercise(forcedDay) {
+        await ExerciseLibrary.loadLibrary();
+        ExerciseLibrary.populateAddModalDropdown();
+
+        const daySelect = document.getElementById('new-ex-day');
+        if (daySelect) {
+          daySelect.value = forcedDay || WeeklyWorkoutManager.getActiveDay() || 'SEG';
+        }
+
+        const m = document.getElementById('add-modal');
+        if (m) {
+          m.classList.add('active');
+          m.style.display = 'flex';
+        }
+      }
+
+      function closeAddExercise() {
+        const m = document.getElementById('add-modal');
+        if (m) {
+          m.classList.remove('active');
+          m.style.display = 'none';
+        }
+      }
+
+      function closeSwap() {
+        const m = document.getElementById('swap-modal');
+        if (m) {
+          m.classList.remove('active');
+          m.style.display = 'none';
+        }
+      }
+
+      function openNewAssessment() {
+        toggleDrawer(false);
+        if (typeof window.openNewAssessmentModal === 'function') {
+          window.openNewAssessmentModal();
+          return;
+        }
+        const m = document.getElementById('assessment-modal');
+        if (m) {
+          m.classList.add('active');
+          m.style.display = 'flex';
+        }
+      }
+
+      function closeAssessment() {
+        if (typeof window.closeAssessmentModal === 'function') {
+          window.closeAssessmentModal();
+          return;
+        }
+        const m = document.getElementById('assessment-modal');
+        if (m) {
+          m.classList.remove('active');
+          m.style.display = 'none';
+        }
+      }
+
+      function configureToken() {
+        if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.configureTokenManually === 'function') {
+          GithubStorage.configureTokenManually();
+          return;
+        }
+        const current = localStorage.getItem('github_pat') || localStorage.getItem('gh_token') || '';
+        const token = prompt('Cole seu Personal Access Token do GitHub (repo):', current);
+        if (token !== null) {
+          localStorage.setItem('github_pat', token.trim());
+          localStorage.setItem('gh_token', token.trim());
+          notify('Token GitHub salvo com sucesso!');
+        }
+      }
+
+      async function saveTemplate() {
+        await WeeklyWorkoutManager.saveCurrentUserWorkout();
+      }
+
+      async function saveWorkout() {
+        const btn = document.getElementById('btn-register-daily-workout');
+        if (btn) btn.disabled = true;
+        try {
+          await WeeklyWorkoutManager.registerActiveDayLog();
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      }
+
+      function addRestTime(sec) {
+        if (typeof WorkoutManager !== 'undefined' && typeof WorkoutManager.addRestTime === 'function') {
+          WorkoutManager.addRestTime(sec);
+        }
+      }
+
+      return {
+        notify,
+        toggleDrawer,
+        switchTab,
+        openCalendar,
+        closeCalendar,
+        openAddExercise,
+        closeAddExercise,
+        closeSwap,
+        openNewAssessment,
+        closeAssessment,
+        configureToken,
+        saveTemplate,
+        saveWorkout,
+        addRestTime
+      };
+    })();
+  </script>
+
+  <!-- CONTROLE DE BLOQUEIO SEM LOGIN, LOGOUT E EDIÇÃO DE PERMISSÕES -->
+  <script>
+    const SessionGuard = (() => {
+      let explicitLoggedOut = localStorage.getItem('user_explicit_logout') === 'true';
+      let isSyncing = false;
+
+      function isUserAuthenticated() {
+        if (explicitLoggedOut) return false;
+        const badgeEl = document.getElementById('header-role-badge');
+        const loginSection = document.getElementById('login-section');
+        const badgeText = badgeEl ? badgeEl.textContent.trim().toUpperCase() : '';
+
+        if (badgeText === 'DESLOGADO' || badgeText === 'VISITANTE' || badgeText === '') {
+          return false;
+        }
+        if (loginSection && loginSection.style.display !== 'none') {
+          return false;
+        }
+        return true;
+      }
+
+      function syncVisibility() {
+        const loggedIn = isUserAuthenticated();
+        const lockedScreen = document.getElementById('auth-locked-screen');
+        const workspace = document.getElementById('authenticated-workspace');
+        const saveBar = document.getElementById('bottom-save-bar');
+        const navDock = document.getElementById('main-nav-dock');
+        const calBtn = document.getElementById('btn-header-calendar');
+        const addBtn = document.getElementById('btn-add-ex');
+        const accountSection = document.getElementById('account-session-section');
+        const profilesWrap = document.getElementById('profiles-wrapper-section');
+        const dot = document.getElementById('status-dot-indicator');
+        const adminSec = document.getElementById('admin-actions-section');
+        const profSec = document.getElementById('prof-actions-section');
+        const studentFaceBtn = document.getElementById('btn-student-faceid');
+        const badgeText = (document.getElementById('header-role-badge')?.textContent || '').trim().toLowerCase();
+
+        if (lockedScreen) lockedScreen.style.display = loggedIn ? 'none' : 'flex';
+        if (workspace) workspace.style.display = loggedIn ? 'block' : 'none';
+        if (saveBar) saveBar.style.display = loggedIn ? 'block' : 'none';
+        if (addBtn) addBtn.style.display = loggedIn ? 'flex' : 'none';
+        if (navDock) {
+          navDock.style.opacity = loggedIn ? '1' : '0.45';
+          navDock.style.pointerEvents = loggedIn ? 'auto' : 'none';
+        }
+        if (calBtn) {
+          calBtn.style.opacity = loggedIn ? '1' : '0.45';
+          calBtn.style.pointerEvents = loggedIn ? 'auto' : 'none';
+        }
+        if (accountSection) accountSection.style.display = loggedIn ? 'block' : 'none';
+
+        const isTeacherOrPhysio = loggedIn && (badgeText === 'professor' || badgeText === 'fisioterapeuta');
+        const isStaff = (adminSec && adminSec.style.display !== 'none') || (profSec && profSec.style.display !== 'none');
+
+        if (profilesWrap) profilesWrap.style.display = isTeacherOrPhysio ? 'block' : 'none';
+        if (studentFaceBtn) studentFaceBtn.style.display = isStaff ? 'none' : 'flex';
+
+        if (dot) {
+          dot.classList.toggle('bg-emerald-400', loggedIn);
+          dot.classList.toggle('bg-amber-400', !loggedIn);
+        }
+
+        const drawerFaceBtn = document.getElementById('btn-faceid-login');
+        const lockedFaceBtn = document.getElementById('btn-locked-faceid');
+        const hasBiometric = !!localStorage.getItem('biometric_credential_id') || !!localStorage.getItem('webauthn_cred_id');
+        if (lockedFaceBtn) {
+          const showFace = (drawerFaceBtn && drawerFaceBtn.style.display !== 'none') || hasBiometric;
+          lockedFaceBtn.style.display = showFace ? 'flex' : 'none';
+        }
+      }
+
+      function safeSync() {
+        if (isSyncing) return;
+        isSyncing = true;
+        requestAnimationFrame(() => {
+          syncVisibility();
+          isSyncing = false;
+        });
+      }
+
+      function openLoginDrawer() {
+        AppUI.toggleDrawer(true);
+        setTimeout(() => {
+          const userInput = document.getElementById('login-username');
+          if (userInput) userInput.focus();
+        }, 280);
+      }
+
+      async function submitLogin() {
+        const userEl = document.getElementById('login-username');
+        const passEl = document.getElementById('login-password');
+        const username = userEl ? userEl.value.trim() : '';
+        const password = passEl ? passEl.value : '';
+
+        if (!username || !password) {
+          AppUI.notify('Preencha usuário e senha.');
+          return;
+        }
+
+        explicitLoggedOut = false;
+        localStorage.removeItem('user_explicit_logout');
+
+        if (typeof window.performLogin === 'function') {
+          await window.performLogin();
+        } else {
+          const badgeEl = document.getElementById('header-role-badge');
+          const titleEl = document.getElementById('header-user-title');
+          const statusEl = document.getElementById('github-status');
+          const loginSec = document.getElementById('login-section');
+          if (titleEl) titleEl.textContent = username;
+          if (badgeEl) badgeEl.textContent = 'ALUNO';
+          if (statusEl) statusEl.textContent = 'Conectado';
+          if (loginSec) loginSec.style.display = 'none';
+          AppUI.notify('Bem-vindo, ' + username + '!');
+        }
+
+        setTimeout(async () => {
+          await AuthSyncBridge.syncNow();
+          safeSync();
+        }, 220);
+      }
+
+      async function biometricLogin() {
+        explicitLoggedOut = false;
+        localStorage.removeItem('user_explicit_logout');
+        if (typeof window.performBiometricLogin === 'function') {
+          await window.performBiometricLogin();
+          setTimeout(async () => {
+            await AuthSyncBridge.syncNow();
+            safeSync();
+          }, 240);
+        } else {
+          AppUI.notify('Face ID não configurado neste dispositivo.');
+        }
+      }
+
+      async function registerBiometric() {
+        if (typeof window.registerBiometricDevice === 'function') {
+          await window.registerBiometricDevice();
+          setTimeout(safeSync, 150);
+        } else {
+          AppUI.notify('Recurso de Face ID indisponível neste navegador.');
+        }
+      }
+
+      function logout() {
+        explicitLoggedOut = true;
+        localStorage.setItem('user_explicit_logout', 'true');
+
+        try {
+          sessionStorage.removeItem('active_session');
+          sessionStorage.removeItem('current_user');
+          localStorage.removeItem('active_session');
+          localStorage.removeItem('saved_session_user');
+        } catch (e) {}
+
+        if (typeof window.lockSession === 'function') {
+          try { window.lockSession(); } catch (e) {}
+        }
+
+        const badgeEl = document.getElementById('header-role-badge');
+        const titleEl = document.getElementById('header-user-title');
+        const statusEl = document.getElementById('github-status');
+        const loginSec = document.getElementById('login-section');
+        const adminSec = document.getElementById('admin-actions-section');
+        const profSec = document.getElementById('prof-actions-section');
+
+        if (badgeEl) badgeEl.textContent = 'DESLOGADO';
+        if (titleEl) titleEl.textContent = 'Visitante';
+        if (statusEl) statusEl.textContent = 'Sessão encerrada';
+        if (loginSec) loginSec.style.display = 'block';
+        if (adminSec) adminSec.style.display = 'none';
+        if (profSec) profSec.style.display = 'none';
+
+        safeSync();
+        AppUI.notify('Você saiu da sua conta.');
+      }
+
+      function init() {
+        if (explicitLoggedOut) {
+          const badgeEl = document.getElementById('header-role-badge');
+          const titleEl = document.getElementById('header-user-title');
+          const statusEl = document.getElementById('github-status');
+          const loginSec = document.getElementById('login-section');
+          if (badgeEl) badgeEl.textContent = 'DESLOGADO';
+          if (titleEl) titleEl.textContent = 'Visitante';
+          if (statusEl) statusEl.textContent = 'Aguardando login...';
+          if (loginSec) loginSec.style.display = 'block';
+        }
+
+        safeSync();
+
+        const targets = ['header-role-badge', 'login-section', 'admin-actions-section', 'prof-actions-section', 'btn-faceid-login']
+          .map(id => document.getElementById(id))
+          .filter(Boolean);
+
+        const obs = new MutationObserver(safeSync);
+        targets.forEach(el => obs.observe(el, { attributes: true, attributeFilter: ['style', 'class'], childList: true }));
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+      return {
+        syncVisibility: safeSync,
+        openLoginDrawer,
+        submitLogin,
+        biometricLogin,
+        registerBiometric,
+        logout
+      };
+    })();
+
+    const PermissionManager = (() => {
+      let cachedUsers = [];
+
+      async function openModal() {
+        AppUI.toggleDrawer(false);
+        const modal = document.getElementById('edit-role-modal');
+        const userSelect = document.getElementById('perm-user-select');
+        const profSelect = document.getElementById('perm-professional-select');
+        if (!modal || !userSelect) return;
+
+        userSelect.innerHTML = '<option value="">Carregando usuários...</option>';
+        modal.classList.add('active');
+        modal.style.display = 'flex';
+        if (window.lucide) lucide.createIcons();
+
+        try {
+          const { users } = await UsersRepository.fetchVault();
+          cachedUsers = users;
+
+          if (!users.length) {
+            userSelect.innerHTML = '<option value="">Nenhum usuário cadastrado encontrado</option>';
+            return;
+          }
+
+          userSelect.innerHTML = users.map(u => {
+            const roleLabel = (u.role || 'aluno').toUpperCase();
+            return `<option value="${u.username}">${u.username} (${roleLabel})</option>`;
+          }).join('');
+
+          if (profSelect) {
+            const profs = UsersRepository.getProfessionals(users);
+            profSelect.innerHTML = '<option value="">Sem vínculo definido</option>' +
+              profs.map(p => `<option value="${p.username}">${p.username} (${p.role.toUpperCase()})</option>`).join('');
+          }
+
+          onUserChange();
+        } catch (err) {
+          userSelect.innerHTML = '<option value="">Erro ao carregar usuários</option>';
+        }
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('edit-role-modal');
+        if (modal) {
+          modal.classList.remove('active');
+          modal.style.display = 'none';
+        }
+      }
+
+      function onUserChange() {
+        const userSelect = document.getElementById('perm-user-select');
+        const roleSelect = document.getElementById('perm-role-select');
+        const profSelect = document.getElementById('perm-professional-select');
+        const specInput = document.getElementById('perm-specialty-input');
+        if (!userSelect || !roleSelect) return;
+
+        const selectedName = userSelect.value;
+        const found = cachedUsers.find(u => u.username === selectedName);
+        if (found) {
+          roleSelect.value = found.role || 'aluno';
+          if (profSelect) profSelect.value = found.professional || '';
+          if (specInput) specInput.value = found.specialty || '';
+          onRoleChange();
+        }
+      }
+
+      function onRoleChange() {
+        const roleSelect = document.getElementById('perm-role-select');
+        const profBox = document.getElementById('perm-professional-box');
+        const specBox = document.getElementById('perm-specialty-box');
+        if (!roleSelect) return;
+
+        const role = roleSelect.value;
+        if (profBox) profBox.style.display = role === 'aluno' ? 'block' : 'none';
+        if (specBox) specBox.style.display = (role === 'professor' || role === 'fisioterapeuta') ? 'block' : 'none';
+      }
+
+      async function save() {
+        const userSelect = document.getElementById('perm-user-select');
+        const roleSelect = document.getElementById('perm-role-select');
+        const profSelect = document.getElementById('perm-professional-select');
+        const specInput = document.getElementById('perm-specialty-input');
+        const saveBtn = document.getElementById('btn-save-perm');
+        if (!userSelect || !roleSelect || !userSelect.value) return;
+
+        const targetUser = userSelect.value.trim();
+        const newRole = roleSelect.value;
+        const newProf = (newRole === 'aluno' && profSelect) ? profSelect.value : '';
+        const newSpecialty = specInput ? specInput.value.trim() : '';
+
+        if (saveBtn) {
+          saveBtn.disabled = true;
+          saveBtn.textContent = 'Salvando no GitHub...';
+        }
+
+        try {
+          const { raw } = await UsersRepository.fetchVault();
+          let updatedVault = raw && typeof raw === 'object' ? JSON.parse(JSON.stringify(raw)) : { users: [] };
+
+          if (Array.isArray(updatedVault)) {
+            const idx = updatedVault.findIndex(u => (u.username || u.name || u.user || '').toLowerCase() === targetUser.toLowerCase());
+            if (idx >= 0) {
+              updatedVault[idx] = { ...updatedVault[idx], role: newRole, professional: newProf, assignedProfessional: newProf, specialty: newSpecialty };
+            } else {
+              updatedVault.push({ username: targetUser, role: newRole, professional: newProf, assignedProfessional: newProf, specialty: newSpecialty });
+            }
+          } else if (Array.isArray(updatedVault.users)) {
+            const idx = updatedVault.users.findIndex(u => (u.username || u.name || u.user || '').toLowerCase() === targetUser.toLowerCase());
+            if (idx >= 0) {
+              updatedVault.users[idx] = { ...updatedVault.users[idx], role: newRole, professional: newProf, assignedProfessional: newProf, specialty: newSpecialty };
+            } else {
+              updatedVault.users.push({ username: targetUser, role: newRole, professional: newProf, assignedProfessional: newProf, specialty: newSpecialty });
+            }
+          } else {
+            const matchKey = Object.keys(updatedVault).find(k => k.toLowerCase() === targetUser.toLowerCase()) || targetUser;
+            const prev = (updatedVault[matchKey] && typeof updatedVault[matchKey] === 'object') ? updatedVault[matchKey] : { username: targetUser };
+            updatedVault[matchKey] = {
+              ...prev,
+              username: prev.username || targetUser,
+              role: newRole,
+              professional: newProf,
+              assignedProfessional: newProf,
+              specialty: newSpecialty
+            };
+          }
+
+          await UsersRepository.saveVault(updatedVault, `Atualizar permissão de ${targetUser} para ${newRole}`);
+          AuthSyncBridge.applyRoleToRuntime(targetUser, newRole);
+          await AuthSyncBridge.syncNow();
+
+          AppUI.notify(`Permissão de ${targetUser} salva como ${newRole.toUpperCase()}!`);
+          closeModal();
+        } catch (err) {
+          AppUI.notify('Erro ao salvar: ' + (err && err.message ? err.message : 'Verifique o Token GitHub'));
+        } finally {
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'Salvar Alterações';
+          }
+        }
+      }
+
+      async function deleteUser() {
+        const userSelect = document.getElementById('perm-user-select');
+        const delBtn = document.getElementById('btn-delete-user');
+        if (!userSelect || !userSelect.value) return;
+
+        const targetUser = userSelect.value.trim();
+        const activeUser = (document.getElementById('header-user-title')?.textContent || '').trim();
+
+        if (activeUser && activeUser.toLowerCase() === targetUser.toLowerCase()) {
+          AppUI.notify('Você não pode excluir o próprio usuário logado.');
+          return;
+        }
+
+        const confirmed = window.confirm(`Tem certeza que deseja excluir permanentemente o usuário "${targetUser}"?`);
+        if (!confirmed) return;
+
+        if (delBtn) {
+          delBtn.disabled = true;
+          delBtn.querySelector('span').textContent = 'Excluindo...';
+        }
+
+        try {
+          const { raw } = await UsersRepository.fetchVault();
+          let updatedVault = raw && typeof raw === 'object' ? JSON.parse(JSON.stringify(raw)) : { users: [] };
+
+          if (Array.isArray(updatedVault)) {
+            updatedVault = updatedVault.filter(u => (u.username || u.name || u.user || '').toLowerCase() !== targetUser.toLowerCase());
+          } else if (Array.isArray(updatedVault.users)) {
+            updatedVault.users = updatedVault.users.filter(u => (u.username || u.name || u.user || '').toLowerCase() !== targetUser.toLowerCase());
+          } else {
+            Object.keys(updatedVault).forEach(k => {
+              if (k.toLowerCase() === targetUser.toLowerCase()) {
+                delete updatedVault[k];
+              }
+            });
+          }
+
+          await UsersRepository.saveVault(updatedVault, `Excluir usuário ${targetUser}`);
+          await AuthSyncBridge.syncNow();
+
+          AppUI.notify(`Usuário ${targetUser} excluído com sucesso!`);
+          closeModal();
+        } catch (err) {
+          AppUI.notify('Erro ao excluir: ' + (err && err.message ? err.message : 'Verifique o Token GitHub'));
+        } finally {
+          if (delBtn) {
+            delBtn.disabled = false;
+            delBtn.querySelector('span').textContent = 'Excluir Usuário Selecionado';
+          }
+        }
+      }
+
+      return { openModal, closeModal, onUserChange, onRoleChange, save, deleteUser };
+    })();
+  </script>
+
+  <!-- GERENCIADOR DE TEMA (ESCURO / CLARO / SINCRONIZADO COM O CELULAR) -->
+  <script>
+    const ThemeManager = (() => {
+      const STORAGE_KEY = 'app_theme_mode';
+      const labels = {
+        system: 'Automático',
+        dark: 'Escuro',
+        light: 'Claro'
+      };
+
+      function getMode() {
+        return localStorage.getItem(STORAGE_KEY) || 'system';
+      }
+
+      function apply(mode) {
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.classList.toggle('light', !isDark);
+
+        const metaTheme = document.getElementById('meta-theme-color');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', isDark ? '#0B0B0D' : '#F3F4F8');
+        }
+
+        const labelEl = document.getElementById('theme-mode-label');
+        if (labelEl) {
+          labelEl.textContent = labels[mode] || 'Automático';
+        }
+
+        document.querySelectorAll('[data-theme-opt]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-theme-opt') === mode);
+        });
+      }
+
+      function setMode(mode) {
+        localStorage.setItem(STORAGE_KEY, mode);
+        apply(mode);
+        AppUI.notify('Tema: ' + (labels[mode] || mode));
+      }
+
+      function init() {
+        apply(getMode());
+        if (window.matchMedia) {
+          const media = window.matchMedia('(prefers-color-scheme: dark)');
+          const listener = () => {
+            if (getMode() === 'system') apply('system');
+          };
+          if (media.addEventListener) {
+            media.addEventListener('change', listener);
+          } else if (media.addListener) {
+            media.addListener(listener);
+          }
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+      return { setMode, getMode, apply };
+    })();
+  </script>
+
+  <!-- CONTROLADOR DE MANTER TELA LIGADA -->
+  <script>
+    const ScreenWakeController = (() => {
+      let sentinel = null;
+      let enabled = false;
+
+      function updateUI(active) {
+        enabled = active;
+        const statusEl = document.getElementById('wake-lock-status');
+        const toggleEl = document.getElementById('wake-lock-toggle');
+        const knobEl = document.getElementById('wake-lock-knob');
+        if (statusEl) statusEl.textContent = active ? 'Ativada (Tela sempre acesa)' : 'Desativada';
+        if (toggleEl) {
+          toggleEl.classList.toggle('bg-cyan-500', active);
+          toggleEl.classList.toggle('bg-slate-500/25', !active);
+        }
+        if (knobEl) {
+          knobEl.classList.toggle('translate-x-5', active);
+          knobEl.classList.toggle('translate-x-0', !active);
+        }
+      }
+
+      async function toggle() {
+        if (typeof WakeLockManager !== 'undefined' && typeof WakeLockManager.toggle === 'function') {
+          await WakeLockManager.toggle();
+          return;
+        }
+        if (!('wakeLock' in navigator)) {
+          updateUI(!enabled);
+          AppUI.notify(enabled ? 'Modo tela ativa ligado' : 'Modo tela ativa desligado');
+          return;
+        }
+        try {
+          if (!enabled) {
+            sentinel = await navigator.wakeLock.request('screen');
+            updateUI(true);
+            AppUI.notify('Tela mantida ligada durante o treino!');
+            sentinel.addEventListener('release', () => updateUI(false));
+          } else {
+            if (sentinel) await sentinel.release();
+            sentinel = null;
+            updateUI(false);
+            AppUI.notify('Bloqueio automático da tela restaurado.');
+          }
+        } catch (err) {
+          AppUI.notify('Não foi possível ativar o bloqueio de tela.');
+        }
+      }
+
+      return { toggle, updateUI };
+    })();
+  </script>
+
+  <!-- CONTROLADOR DO ALERTA CENTRAL DE DESCANSO ZERADO (IPHONE PWA) -->
+  <script>
+    const RestAlertController = (() => {
+      let audioCtx = null;
+      let lastSeconds = null;
+      let wasRunning = false;
+      let cooldownUntil = 0;
+
+      function unlockAudio() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (e) {}
+      }
+
+      function playChime() {
+        try {
+          unlockAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          [880, 1174.66].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+            gain.gain.exponentialRampToValueAtTime(0.24, now + idx * 0.16 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.34);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.16);
+            osc.stop(now + idx * 0.16 + 0.36);
+          });
+        } catch (e) {}
+      }
+
+      function parseSeconds(text) {
+        if (!text) return null;
+        const clean = text.trim();
+        if (clean.includes(':')) {
+          const parts = clean.split(':').map(Number);
+          if (parts.length === 2 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1])) {
+            return parts[0] * 60 + parts[1];
+          }
+        }
+        const num = parseInt(clean.replace(/\D/g, ''), 10);
+        return Number.isNaN(num) ? null : num;
+      }
+
+      function show() {
+        const now = Date.now();
+        if (now < cooldownUntil) return;
+        cooldownUntil = now + 2500;
+
+        const modal = document.getElementById('rest-complete-modal');
+        if (modal) {
+          modal.classList.add('active');
+          if (window.lucide) lucide.createIcons();
+        }
+        playChime();
+        if (navigator.vibrate) {
+          try { navigator.vibrate([200, 100, 200]); } catch (e) {}
+        }
+      }
+
+      function close() {
+        const modal = document.getElementById('rest-complete-modal');
+        if (modal) modal.classList.remove('active');
+      }
+
+      function initWatcher() {
+        document.addEventListener('pointerdown', unlockAudio, { passive: true });
+
+        const pill = document.getElementById('rest-timer-pill');
+        const display = document.getElementById('rest-timer-display');
+        if (!pill || !display) return;
+
+        const evaluate = () => {
+          const isVisible = !pill.classList.contains('hidden') && pill.style.display !== 'none';
+          const secs = parseSeconds(display.textContent);
+
+          if (isVisible && secs !== null && secs > 0) {
+            wasRunning = true;
+            lastSeconds = secs;
+          } else if (wasRunning && ((isVisible && secs === 0) || (!isVisible && lastSeconds !== null && lastSeconds <= 2))) {
+            wasRunning = false;
+            lastSeconds = null;
+            show();
+          } else if (!isVisible) {
+            wasRunning = false;
+            lastSeconds = null;
+          }
+        };
+
+        const observer = new MutationObserver(evaluate);
+        observer.observe(pill, { attributes: true, attributeFilter: ['class', 'style'] });
+        observer.observe(display, { childList: true, characterData: true, subtree: true });
+      }
+
+      window.addEventListener('DOMContentLoaded', initWatcher);
+      window.showRestFinishedAlert = show;
+
+      return { show, close };
+    })();
+  </script>
+
+  <!-- SINCRONIZAÇÃO DE ALTURA CHEIA NO IPHONE PWA + ÍCONES LUCIDE -->
+  <script>
+    (function () {
+      function syncFullScreenHeight() {
+        const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+        const fullH = isStandalone ? Math.max(window.innerHeight, window.screen.height) : window.innerHeight;
+        document.documentElement.style.height = fullH + 'px';
+        document.body.style.height = fullH + 'px';
+      }
+      syncFullScreenHeight();
+      window.addEventListener('resize', syncFullScreenHeight);
+      window.addEventListener('orientationchange', syncFullScreenHeight);
+      window.addEventListener('DOMContentLoaded', () => {
+        if (window.lucide) lucide.createIcons();
+      });
+    })();
+  </script>
+</body>
+</html>
