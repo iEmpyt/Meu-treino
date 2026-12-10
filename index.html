@@ -11,13 +11,13 @@
   <meta id="meta-theme-color" name="theme-color" content="#0B0B0D">
 
   <!-- ÍCONE OFICIAL PARA TELA DE INÍCIO DO IPHONE (IOS) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=16">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=16">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=17">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=17">
 
   <!-- FAVICON E MANIFEST PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=16">
-  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=16">
-  <link rel="manifest" href="./manifest.json?v=16">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=17">
+  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=17">
+  <link rel="manifest" href="./manifest.json?v=17">
 
   <!-- APLICAR TEMA ANTES DA RENDERIZAÇÃO PARA EVITAR PISCAR -->
   <script>
@@ -58,7 +58,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="stylesheet" href="css/custom.css?v=16">
+  <link rel="stylesheet" href="css/custom.css?v=17">
 </head>
 <body class="app-body flex flex-col overflow-hidden antialiased selection:bg-cyan-400/30">
 
@@ -71,6 +71,27 @@
   <div id="toast-banner" class="toast-safe glass-toast fixed left-1/2 -translate-x-1/2 z-[140] hidden items-center gap-2 px-4 py-2.5 rounded-full text-xs font-extrabold max-w-[90vw] pointer-events-none">
     <i data-lucide="sparkles" class="w-4 h-4 text-brandCyan shrink-0"></i>
     <span id="toast-message" class="truncate">Operação concluída</span>
+  </div>
+
+  <!-- LIGHTBOX DE VÍDEO DEMONSTRATIVO DO EXERCÍCIO -->
+  <div id="video-lightbox-modal" class="modal-overlay" style="z-index: 150;" onclick="ExerciseLibrary.closeVideo()">
+    <div class="modal-sheet max-w-lg w-full" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="min-w-0">
+          <span class="block text-[10px] font-black uppercase tracking-widest text-brandCyan">Execução do Movimento</span>
+          <h3 id="video-lightbox-title" class="text-base font-black app-text-primary truncate">Demonstração</h3>
+        </div>
+        <button type="button" onclick="ExerciseLibrary.closeVideo()" class="glass-icon-btn w-9 h-9 rounded-xl flex items-center justify-center app-text-secondary shrink-0 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="video-lightbox-stage" class="w-full aspect-video rounded-2xl overflow-hidden bg-black/80 border border-white/10 flex items-center justify-center"></div>
+
+      <p id="video-lightbox-notes" class="text-xs font-semibold app-text-secondary mt-3 leading-relaxed hidden"></p>
+
+      <button type="button" onclick="ExerciseLibrary.closeVideo()" class="modal-btn-ghost mt-3 cursor-pointer">Fechar Vídeo</button>
+    </div>
   </div>
 
   <!-- ALERTA CENTRALIZADO NO IPHONE QUANDO O DESCANSO ZERAR -->
@@ -115,7 +136,7 @@
 
         <div class="flex items-center justify-center">
           <div class="glass-icon-btn w-12 h-12 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src="./assets/apple-touch-icon.png?v=16" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <img src="./assets/apple-touch-icon.png?v=17" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div style="display: none;" class="w-full h-full items-center justify-center text-brandCyan">
               <i data-lucide="activity" class="w-5 h-5"></i>
             </div>
@@ -228,13 +249,13 @@
     </div>
   </div>
 
-  <!-- MENU LATERAL (DRAWER) COM LOGIN, EDIÇÃO DE PERMISSÕES, TEMA, TELA LIGADA E LOGOUT -->
+  <!-- MENU LATERAL (DRAWER) -->
   <div id="drawer-overlay" class="drawer-overlay" onclick="AppUI.toggleDrawer(false)">
     <div class="drawer-panel" onclick="event.stopPropagation()">
       <div>
         <div class="flex items-center justify-between pb-3 mb-3 drawer-divider">
           <div class="flex items-center gap-2.5">
-            <img src="./assets/apple-touch-icon.png?v=16" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
+            <img src="./assets/apple-touch-icon.png?v=17" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
             <h2 class="text-sm font-black tracking-tight app-text-primary">Painel do Sistema</h2>
           </div>
           <button type="button" onclick="AppUI.toggleDrawer(false)" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center app-text-secondary cursor-pointer">
@@ -259,7 +280,7 @@
           <div class="flex items-center justify-between mb-2">
             <span class="text-[10px] font-black uppercase tracking-widest app-text-muted">Entrar na Conta</span>
             <span class="text-[10px] font-bold text-emerald-500 flex items-center gap-1">
-              <i data-lucide="shield-check" class="w-3 h-3"></i> AES-256
+              <i data-lucide="shield-check" class="w-3 h-3"></i> Protegido
             </span>
           </div>
 
@@ -344,21 +365,21 @@
               <i data-lucide="scan-face" class="w-4 h-4 text-brandCyan shrink-0"></i>
               <span>Ativar Face ID neste iPhone</span>
             </button>
+            <button type="button" onclick="UserRegistration.openModal('prof')" class="drawer-btn border-lime-400/40 cursor-pointer">
+              <i data-lucide="user-plus" class="w-4 h-4 text-brandLime shrink-0"></i>
+              <span>Cadastrar Usuário / Aluno</span>
+            </button>
             <button type="button" onclick="PermissionManager.openModal()" class="drawer-btn border-violet-400/40 cursor-pointer">
               <i data-lucide="user-cog" class="w-4 h-4 text-brandViolet shrink-0"></i>
               <span>Editar Permissão de Usuários</span>
             </button>
+            <button type="button" onclick="ExerciseLibrary.openModal()" class="drawer-btn border-cyan-400/40 cursor-pointer">
+              <i data-lucide="dumbbell" class="w-4 h-4 text-brandCyan shrink-0"></i>
+              <span>Cadastrar Exercícios & Vídeos</span>
+            </button>
             <button type="button" onclick="AppUI.configureToken()" class="drawer-btn cursor-pointer">
               <i data-lucide="key-round" class="w-4 h-4 text-amber-400 shrink-0"></i>
               <span>Configurar Token GitHub</span>
-            </button>
-            <button type="button" onclick="AppUI.openRegisterUser('prof')" class="drawer-btn cursor-pointer">
-              <i data-lucide="user-plus" class="w-4 h-4 text-brandCyan shrink-0"></i>
-              <span>Cadastrar Profissional</span>
-            </button>
-            <button type="button" onclick="AppUI.openRegisterUser('aluno')" class="drawer-btn cursor-pointer">
-              <i data-lucide="users" class="w-4 h-4 text-brandLime shrink-0"></i>
-              <span>Cadastrar Novo Aluno</span>
             </button>
             <button type="button" onclick="AppUI.saveTemplate()" class="drawer-btn cursor-pointer">
               <i data-lucide="bookmark-check" class="w-4 h-4 text-brandMagenta shrink-0"></i>
@@ -379,13 +400,17 @@
               <i data-lucide="scan-face" class="w-4 h-4 text-brandCyan shrink-0"></i>
               <span>Ativar Face ID neste iPhone</span>
             </button>
+            <button type="button" onclick="UserRegistration.openModal('aluno')" class="drawer-btn border-lime-400/40 cursor-pointer">
+              <i data-lucide="user-plus" class="w-4 h-4 text-brandLime shrink-0"></i>
+              <span>Cadastrar Novo Aluno</span>
+            </button>
             <button type="button" onclick="PermissionManager.openModal()" class="drawer-btn border-violet-400/40 cursor-pointer">
               <i data-lucide="user-cog" class="w-4 h-4 text-brandViolet shrink-0"></i>
               <span>Editar Permissão de Usuários</span>
             </button>
-            <button type="button" onclick="AppUI.openRegisterUser('aluno')" class="drawer-btn cursor-pointer">
-              <i data-lucide="users" class="w-4 h-4 text-brandLime shrink-0"></i>
-              <span>Cadastrar Novo Aluno</span>
+            <button type="button" onclick="ExerciseLibrary.openModal()" class="drawer-btn border-cyan-400/40 cursor-pointer">
+              <i data-lucide="dumbbell" class="w-4 h-4 text-brandCyan shrink-0"></i>
+              <span>Cadastrar Exercícios & Vídeos</span>
             </button>
             <button type="button" onclick="AppUI.saveTemplate()" class="drawer-btn cursor-pointer">
               <i data-lucide="bookmark-check" class="w-4 h-4 text-brandMagenta shrink-0"></i>
@@ -398,7 +423,7 @@
           </div>
         </div>
 
-        <!-- AÇÕES DA CONTA LOGADA (FACE ID PARA ALUNOS + BOTÃO DE DESLOGAR PARA TODOS) -->
+        <!-- AÇÕES DA CONTA LOGADA -->
         <div id="account-session-section" style="display: none;" class="mt-4 pt-3.5 drawer-top-divider space-y-2">
           <div class="text-[10px] font-black uppercase tracking-widest app-text-muted mb-1">Sessão Ativa</div>
           <button type="button" id="btn-student-faceid" onclick="SessionGuard.registerBiometric()" class="drawer-btn border-cyan-400/40 cursor-pointer">
@@ -411,38 +436,98 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
 
-      <div class="text-[10px] app-text-muted font-semibold text-center pt-3 drawer-top-divider mt-4">
-        Cofre: system/users_config.json • PBKDF2 + AES-256
+  <!-- MODAL: CADASTRAR EXERCÍCIOS E VÍDEOS DEMONSTRATIVOS (JSON NO SERVIDOR) -->
+  <div id="exercise-library-modal" class="modal-overlay" style="z-index: 115;" onclick="ExerciseLibrary.closeModal()">
+    <div class="modal-sheet max-w-lg w-full" onclick="event.stopPropagation()">
+      <h3 class="text-base font-black app-text-primary mb-1">Cadastrar Exercício & Vídeo</h3>
+      <p class="text-xs app-text-secondary mb-3.5 leading-relaxed">
+        Salva na biblioteca JSON do servidor e vincula o vídeo demonstrativo ao botão do exercício na ficha.
+      </p>
+
+      <form onsubmit="event.preventDefault(); ExerciseLibrary.saveExercise();" autocomplete="off">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-2.5">
+          <div>
+            <label class="block text-[11px] font-bold app-text-secondary mb-1">Nome do Exercício *</label>
+            <input type="text" id="lib-ex-name" class="field-input" placeholder="Ex: Puxada Frontal Aberta" required>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold app-text-secondary mb-1">Grupo Muscular</label>
+            <input type="text" id="lib-ex-muscle" class="field-input" placeholder="Ex: Costas">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 mb-2.5">
+          <div>
+            <label class="block text-[11px] font-bold app-text-secondary mb-1">Carga Sugerida</label>
+            <input type="text" id="lib-ex-weight" class="field-input" placeholder="Ex: 40 kg">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold app-text-secondary mb-1">Meta de Repetições</label>
+            <input type="text" id="lib-ex-reps" class="field-input" placeholder="Ex: 8-12" value="8-12">
+          </div>
+        </div>
+
+        <div class="mb-2.5">
+          <label class="block text-[11px] font-bold app-text-secondary mb-1">Link do Vídeo (YouTube, Vimeo ou URL .mp4)</label>
+          <input type="url" id="lib-ex-video-url" class="field-input" placeholder="https://www.youtube.com/watch?v=... ou .mp4">
+        </div>
+
+        <div class="mb-2.5">
+          <label class="block text-[11px] font-bold app-text-secondary mb-1">Ou Enviar Arquivo de Vídeo para o Servidor (.mp4 / .mov)</label>
+          <input type="file" id="lib-ex-video-file" accept="video/mp4,video/quicktime,video/webm" class="field-input text-xs py-2">
+          <span id="lib-ex-upload-hint" class="block text-[10px] app-text-muted mt-1">Se escolher um arquivo de vídeo, ele será enviado ao servidor e linkado automaticamente.</span>
+        </div>
+
+        <div class="mb-3">
+          <label class="block text-[11px] font-bold app-text-secondary mb-1">Dicas de Execução (Opcional)</label>
+          <input type="text" id="lib-ex-notes" class="field-input" placeholder="Ex: Manter escápulas retraídas e controlar a descida">
+        </div>
+
+        <button type="submit" id="btn-save-lib-ex" class="modal-btn-primary cursor-pointer">Salvar Exercício no JSON</button>
+        <button type="button" onclick="ExerciseLibrary.closeModal()" class="modal-btn-ghost cursor-pointer">Cancelar</button>
+      </form>
+
+      <!-- LISTA RÁPIDA DE EXERCÍCIOS JÁ CADASTRADOS NA BIBLIOTECA -->
+      <div class="mt-4 pt-3 drawer-top-divider">
+        <span class="block text-[10px] font-black uppercase tracking-widest app-text-muted mb-2">Exercícios Cadastrados na Biblioteca</span>
+        <div id="lib-exercises-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: EDITAR NÍVEL DE PERMISSÃO DE USUÁRIOS -->
+  <!-- MODAL: EDITAR NÍVEL DE PERMISSÃO & PROFISSIONAL DO USUÁRIO -->
   <div id="edit-role-modal" class="modal-overlay" onclick="PermissionManager.closeModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <h3 class="text-base font-black app-text-primary mb-1">Editar Permissão de Usuários</h3>
       <p class="text-xs app-text-secondary mb-3.5 leading-relaxed">
-        Selecione o usuário cadastrado e defina o novo nível de acesso no sistema.
+        Selecione o usuário cadastrado para alterar o nível de acesso ou o profissional responsável.
       </p>
 
       <label class="block text-xs font-bold app-text-secondary mb-1">Usuário Cadastrado:</label>
       <select id="perm-user-select" onchange="PermissionManager.onUserChange()" class="field-input mb-3"></select>
 
-      <label class="block text-xs font-bold app-text-secondary mb-1">Novo Nível de Permissão:</label>
+      <label class="block text-xs font-bold app-text-secondary mb-1">Nível de Permissão:</label>
       <select id="perm-role-select" onchange="PermissionManager.onRoleChange()" class="field-input mb-3">
-        <option value="aluno">Aluno (Apenas visualizar/registrar treino)</option>
+        <option value="aluno">Aluno</option>
         <option value="professor">Professor / Personal Trainer</option>
         <option value="fisioterapeuta">Fisioterapeuta</option>
         <option value="admin">Administrador Master</option>
       </select>
+
+      <div id="perm-professional-box" class="mb-3">
+        <label class="block text-xs font-bold app-text-secondary mb-1">Profissional Responsável pelo Aluno:</label>
+        <select id="perm-professional-select" class="field-input"></select>
+      </div>
 
       <div id="perm-specialty-box" style="display: none;" class="mb-3">
         <label class="block text-xs font-bold app-text-secondary mb-1">Especialidade (Opcional):</label>
         <input type="text" id="perm-specialty-input" class="field-input" placeholder="Ex: Fisioterapia Esportiva">
       </div>
 
-      <button type="button" onclick="PermissionManager.save()" class="modal-btn-primary cursor-pointer">Salvar Nova Permissão</button>
+      <button type="button" onclick="PermissionManager.save()" class="modal-btn-primary cursor-pointer">Salvar Alterações</button>
       <button type="button" onclick="PermissionManager.closeModal()" class="modal-btn-ghost cursor-pointer">Cancelar</button>
     </div>
   </div>
@@ -450,28 +535,31 @@
   <!-- MODAL: PRIMEIRO ACESSO ADMIN -->
   <div id="admin-setup-modal" class="modal-overlay">
     <div class="modal-sheet">
-      <h3 class="text-base font-black app-text-primary mb-1.5">Primeiro Acesso - Criar Cofre Master</h3>
-      <p class="text-xs app-text-secondary mb-4 leading-relaxed">As credenciais serão criptografadas (PBKDF2 + AES-256-GCM) e gravadas no arquivo <code class="text-cyan-400">system/users_config.json</code> do seu GitHub.</p>
+      <h3 class="text-base font-black app-text-primary mb-1.5">Primeiro Acesso - Criar Acesso Master</h3>
+      <p class="text-xs app-text-secondary mb-4 leading-relaxed">As credenciais serão criptografadas (PBKDF2 + AES-256-GCM) e gravadas com segurança no servidor.</p>
       <form onsubmit="event.preventDefault(); if (typeof confirmAdminSetup === 'function') confirmAdminSetup();" autocomplete="on">
         <input type="text" id="setup-admin-user" name="username" autocomplete="username" autocapitalize="none" class="field-input mb-2.5" placeholder="Nome do Admin (ex: Gabriel)" value="Gabriel" required>
         <input type="password" id="setup-admin-pass" name="password" autocomplete="new-password" class="field-input mb-2.5" placeholder="Nova Senha Master" required>
         <input type="password" id="setup-admin-pass-confirm" autocomplete="new-password" class="field-input mb-3" placeholder="Confirme a Senha Master" required>
-        <button type="submit" class="modal-btn-primary cursor-pointer">Criptografar e Salvar no Arquivo</button>
+        <button type="submit" class="modal-btn-primary cursor-pointer">Criptografar e Salvar</button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: CADASTRAR USUÁRIO -->
-  <div id="register-user-modal" class="modal-overlay" onclick="AppUI.closeRegisterUser()">
+  <!-- MODAL: CADASTRAR USUÁRIO (COM NÍVEL DE ACESSO + ESCOLHA DO PROFISSIONAL PARA ALUNO) -->
+  <div id="register-user-modal" class="modal-overlay" onclick="UserRegistration.closeModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 id="register-modal-title" class="text-base font-black app-text-primary mb-3">Cadastrar Usuário</h3>
-      <form onsubmit="event.preventDefault(); if (typeof confirmRegisterUser === 'function') confirmRegisterUser();" autocomplete="off">
-        <input type="text" id="reg-username" autocapitalize="none" class="field-input mb-2.5" placeholder="Nome de Usuário" required>
+      <h3 id="register-modal-title" class="text-base font-black app-text-primary mb-3">Cadastrar Novo Usuário</h3>
+      <form onsubmit="event.preventDefault(); UserRegistration.submit();" autocomplete="off">
+        <label class="block text-xs font-bold app-text-secondary mb-1">Nome de Usuário *</label>
+        <input type="text" id="reg-username" autocapitalize="none" class="field-input mb-2.5" placeholder="Ex: JoaoSilva" required>
+
+        <label class="block text-xs font-bold app-text-secondary mb-1">Senha de Acesso *</label>
         <input type="password" id="reg-password" autocomplete="new-password" class="field-input mb-2.5" placeholder="Senha de Acesso" required>
 
         <div id="reg-role-container" class="mb-2.5">
-          <label class="block text-xs font-bold app-text-secondary mb-1">Nível de Acesso:</label>
-          <select id="reg-role" onchange="if (typeof onRoleSelectChange === 'function') onRoleSelectChange();" class="field-input">
+          <label class="block text-xs font-bold app-text-secondary mb-1">Nível de Permissão *</label>
+          <select id="reg-role" onchange="UserRegistration.onRoleChange()" class="field-input">
             <option value="aluno">Aluno</option>
             <option value="professor">Professor / Personal Trainer</option>
             <option value="fisioterapeuta">Fisioterapeuta</option>
@@ -479,12 +567,19 @@
           </select>
         </div>
 
-        <div id="reg-specialty-container" style="display: none;" class="mb-2.5">
-          <input type="text" id="reg-specialty" class="field-input" placeholder="Especialidade (ex: Fisioterapia Esportiva)">
+        <!-- SELETOR DO PROFISSIONAL QUE DARÁ AULA AO ALUNO -->
+        <div id="reg-professional-container" class="mb-2.5">
+          <label class="block text-xs font-bold app-text-secondary mb-1">Profissional que dará aula ao Aluno *</label>
+          <select id="reg-professional-select" class="field-input"></select>
         </div>
 
-        <button type="submit" class="modal-btn-primary cursor-pointer">Gravar Senha Criptografada</button>
-        <button type="button" onclick="AppUI.closeRegisterUser()" class="modal-btn-ghost cursor-pointer">Cancelar</button>
+        <div id="reg-specialty-container" style="display: none;" class="mb-2.5">
+          <label class="block text-xs font-bold app-text-secondary mb-1">Especialidade (Opcional)</label>
+          <input type="text" id="reg-specialty" class="field-input" placeholder="Ex: Fisioterapia Esportiva / Personal">
+        </div>
+
+        <button type="submit" id="btn-confirm-reg-user" class="modal-btn-primary cursor-pointer">Cadastrar e Salvar Usuário</button>
+        <button type="button" onclick="UserRegistration.closeModal()" class="modal-btn-ghost cursor-pointer">Cancelar</button>
       </form>
     </div>
   </div>
@@ -525,14 +620,19 @@
     </div>
   </div>
 
-  <!-- MODAL: ADICIONAR EXERCÍCIO -->
+  <!-- MODAL: ADICIONAR EXERCÍCIO NA FICHA -->
   <div id="add-modal" class="modal-overlay" style="z-index: 110;" onclick="AppUI.closeAddExercise()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 id="add-modal-title" class="text-base font-black app-text-primary mb-3">Adicionar Exercício</h3>
+      <h3 id="add-modal-title" class="text-base font-black app-text-primary mb-3">Adicionar Exercício à Ficha</h3>
       <form onsubmit="event.preventDefault(); if (typeof confirmAddExercise === 'function') confirmAddExercise();">
+        <div id="library-quick-pick-box" class="mb-2.5" style="display: none;">
+          <label class="block text-[11px] font-bold app-text-secondary mb-1">Escolher da Biblioteca Cadastrada:</label>
+          <select id="library-quick-pick" onchange="ExerciseLibrary.fillAddModalFromLibrary()" class="field-input"></select>
+        </div>
         <input type="text" id="new-ex-name" class="field-input mb-2.5" placeholder="Nome do Exercício" required>
         <input type="text" id="new-ex-weight" class="field-input mb-2.5" placeholder="Carga Inicial (ex: 40 kg)">
-        <input type="text" id="new-ex-reps" class="field-input mb-3" placeholder="Meta de Repetições (ex: 8-12)" value="8-12">
+        <input type="text" id="new-ex-reps" class="field-input mb-2.5" placeholder="Meta de Repetições (ex: 8-12)" value="8-12">
+        <input type="url" id="new-ex-video" class="field-input mb-3" placeholder="Link do Vídeo Demonstrativo (Opcional)">
         <button type="submit" id="btn-confirm-add-ex" class="modal-btn-primary cursor-pointer">Adicionar à Ficha</button>
         <button type="button" onclick="AppUI.closeAddExercise()" class="modal-btn-ghost cursor-pointer">Cancelar</button>
       </form>
@@ -559,14 +659,718 @@
   </div>
 
   <!-- SCRIPTS MODULARES -->
-  <script src="js/config.js?v=16"></script>
-  <script src="js/github-storage.js?v=16"></script>
-  <script src="js/auth.js?v=16"></script>
-  <script src="js/workout.js?v=16"></script>
-  <script src="js/assessment.js?v=16"></script>
-  <script src="js/app.js?v=16"></script>
+  <script src="js/config.js?v=17"></script>
+  <script src="js/github-storage.js?v=17"></script>
+  <script src="js/auth.js?v=17"></script>
+  <script src="js/workout.js?v=17"></script>
+  <script src="js/assessment.js?v=17"></script>
+  <script src="js/app.js?v=17"></script>
 
-  <!-- CAMADA RESILIENTE DE UI PARA GARANTIR QUE TODOS OS BOTÕES RESPONDAM -->
+  <!-- REPOSITÓRIO UNIFICADO DE USUÁRIOS (LÊ TODAS AS FONTES DO COFRE E GARANTE LISTA COMPLETA) -->
+  <script>
+    const UsersRepository = (() => {
+      let lastSha = null;
+      let lastRawObject = null;
+
+      function normalizeList(raw) {
+        if (!raw) return [];
+        if (Array.isArray(raw)) {
+          return raw.map(u => ({
+            ...u,
+            username: u.username || u.user || u.name || '',
+            role: (u.role || 'aluno').toLowerCase(),
+            professional: u.professional || u.assignedProfessional || u.trainer || '',
+            specialty: u.specialty || ''
+          })).filter(u => u.username);
+        }
+        if (Array.isArray(raw.users)) {
+          return normalizeList(raw.users);
+        }
+        if (typeof raw === 'object') {
+          return Object.keys(raw)
+            .filter(k => k !== 'version' && k !== 'updatedAt' && k !== 'salt' && k !== 'iv' && k !== 'ciphertext')
+            .map(k => {
+              const val = raw[k];
+              if (typeof val === 'object' && val !== null) {
+                return {
+                  ...val,
+                  username: val.username || val.user || k,
+                  role: (val.role || 'aluno').toLowerCase(),
+                  professional: val.professional || val.assignedProfessional || val.trainer || '',
+                  specialty: val.specialty || ''
+                };
+              }
+              return null;
+            })
+            .filter(Boolean);
+        }
+        return [];
+      }
+
+      async function fetchVault() {
+        // 1. Tentar via GithubStorage (API autenticada)
+        if (typeof GithubStorage !== 'undefined') {
+          const reader = GithubStorage.readFile || GithubStorage.getFile || GithubStorage.loadJson;
+          if (typeof reader === 'function') {
+            try {
+              const res = await reader.call(GithubStorage, 'system/users_config.json');
+              if (res) {
+                lastSha = res.sha || lastSha;
+                const parsed = typeof res.content === 'string'
+                  ? JSON.parse(res.content)
+                  : (res.content || res);
+                if (parsed) {
+                  lastRawObject = parsed;
+                  localStorage.setItem('users_config_cache', JSON.stringify(parsed));
+                  const list = normalizeList(parsed);
+                  if (list.length) return { raw: parsed, users: list, sha: lastSha };
+                }
+              }
+            } catch (e) {}
+          }
+        }
+
+        // 2. Tentar fetch direto relativo (repositório público / Cloudflare Pages)
+        try {
+          const resp = await fetch('./system/users_config.json?t=' + Date.now(), { cache: 'no-store' });
+          if (resp.ok) {
+            const parsed = await resp.json();
+            if (parsed) {
+              lastRawObject = parsed;
+              localStorage.setItem('users_config_cache', JSON.stringify(parsed));
+              const list = normalizeList(parsed);
+              if (list.length) return { raw: parsed, users: list, sha: lastSha };
+            }
+          }
+        } catch (e) {}
+
+        // 3. Tentar variáveis em memória do auth.js ou perfis renderizados no DOM
+        const globalCandidates = [
+          window.usersConfig,
+          window.USERS_CONFIG,
+          window.allUsers,
+          window.registeredUsers
+        ];
+        for (const cand of globalCandidates) {
+          const list = normalizeList(cand);
+          if (list.length) return { raw: cand, users: list, sha: lastSha };
+        }
+
+        // 4. Varrer chaves do localStorage
+        const storageKeys = [
+          'users_config_cache',
+          'users_config',
+          'system_users_config',
+          'app_users',
+          'registered_users'
+        ];
+        for (const key of storageKeys) {
+          try {
+            const rawStr = localStorage.getItem(key);
+            if (rawStr) {
+              const parsed = JSON.parse(rawStr);
+              const list = normalizeList(parsed);
+              if (list.length) return { raw: parsed, users: list, sha: lastSha };
+            }
+          } catch (e) {}
+        }
+
+        // 5. Extrair dos cards já renderizados em #profiles-container como último recurso
+        const domUsers = [];
+        document.querySelectorAll('#profiles-container [data-username], #profiles-container button, #profiles-container .profile-item').forEach(el => {
+          const uname = el.getAttribute('data-username') || el.textContent.trim().split('\n')[0].trim();
+          if (uname && !domUsers.some(x => x.username === uname)) {
+            domUsers.push({ username: uname, role: 'aluno', professional: '', specialty: '' });
+          }
+        });
+
+        return { raw: lastRawObject || { users: domUsers }, users: domUsers, sha: lastSha };
+      }
+
+      async function saveVault(updatedRaw, commitMsg) {
+        lastRawObject = updatedRaw;
+        localStorage.setItem('users_config_cache', JSON.stringify(updatedRaw));
+        localStorage.setItem('users_config', JSON.stringify(updatedRaw));
+
+        if (typeof GithubStorage !== 'undefined') {
+          const writer = GithubStorage.writeFile || GithubStorage.saveFile || GithubStorage.saveJson;
+          if (typeof writer === 'function') {
+            const res = await writer.call(
+              GithubStorage,
+              'system/users_config.json',
+              JSON.stringify(updatedRaw, null, 2),
+              commitMsg || 'Atualizar cadastro de usuários',
+              lastSha
+            );
+            if (res && res.content && res.content.sha) {
+              lastSha = res.content.sha;
+            }
+          }
+        }
+      }
+
+      function getProfessionals(users) {
+        return users.filter(u =>
+          u.role === 'professor' ||
+          u.role === 'fisioterapeuta' ||
+          u.role === 'admin'
+        );
+      }
+
+      return { fetchVault, saveVault, normalizeList, getProfessionals };
+    })();
+  </script>
+
+  <!-- BIBLIOTECA DE EXERCÍCIOS EM JSON + LIGHTBOX DE VÍDEO + BOTÃO NOS CARDS -->
+  <script>
+    const ExerciseLibrary = (() => {
+      const FILE_PATH = 'system/exercises_library.json';
+      const LOCAL_KEY = 'exercises_library_cache';
+      let libraryItems = [];
+      let librarySha = null;
+
+      async function loadLibrary() {
+        // 1. Ler do GitHub via GithubStorage
+        if (typeof GithubStorage !== 'undefined') {
+          const reader = GithubStorage.readFile || GithubStorage.getFile || GithubStorage.loadJson;
+          if (typeof reader === 'function') {
+            try {
+              const res = await reader.call(GithubStorage, FILE_PATH);
+              if (res) {
+                librarySha = res.sha || librarySha;
+                const parsed = typeof res.content === 'string'
+                  ? JSON.parse(res.content)
+                  : (res.content || res);
+                const list = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
+                if (Array.isArray(list)) {
+                  libraryItems = list;
+                  localStorage.setItem(LOCAL_KEY, JSON.stringify(libraryItems));
+                  return libraryItems;
+                }
+              }
+            } catch (e) {}
+          }
+        }
+
+        // 2. Ler via fetch estático
+        try {
+          const resp = await fetch('./' + FILE_PATH + '?t=' + Date.now(), { cache: 'no-store' });
+          if (resp.ok) {
+            const parsed = await resp.json();
+            const list = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
+            if (Array.isArray(list)) {
+              libraryItems = list;
+              localStorage.setItem(LOCAL_KEY, JSON.stringify(libraryItems));
+              return libraryItems;
+            }
+          }
+        } catch (e) {}
+
+        // 3. Fallback localStorage
+        try {
+          const cached = localStorage.getItem(LOCAL_KEY);
+          if (cached) libraryItems = JSON.parse(cached);
+        } catch (e) {}
+
+        return libraryItems;
+      }
+
+      async function persistLibrary() {
+        const payload = {
+          updatedAt: new Date().toISOString(),
+          exercises: libraryItems
+        };
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(libraryItems));
+
+        if (typeof GithubStorage !== 'undefined') {
+          const writer = GithubStorage.writeFile || GithubStorage.saveFile || GithubStorage.saveJson;
+          if (typeof writer === 'function') {
+            const res = await writer.call(
+              GithubStorage,
+              FILE_PATH,
+              JSON.stringify(payload, null, 2),
+              'Atualizar biblioteca de exercícios e vídeos',
+              librarySha
+            );
+            if (res && res.content && res.content.sha) {
+              librarySha = res.content.sha;
+            }
+          }
+        }
+      }
+
+      function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const result = String(reader.result || '');
+            const base64 = result.includes(',') ? result.split(',')[1] : result;
+            resolve(base64);
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function uploadVideoToServer(file, exerciseName) {
+        const safeSlug = exerciseName
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '') || 'exercicio';
+        const ext = (file.name.split('.').pop() || 'mp4').toLowerCase();
+        const remotePath = `assets/videos/${safeSlug}-${Date.now()}.${ext}`;
+
+        if (typeof GithubStorage !== 'undefined') {
+          const base64Content = await fileToBase64(file);
+          if (typeof GithubStorage.uploadBinary === 'function') {
+            await GithubStorage.uploadBinary(remotePath, base64Content, `Upload vídeo ${exerciseName}`);
+            return './' + remotePath;
+          }
+          if (typeof GithubStorage.writeFile === 'function') {
+            await GithubStorage.writeFile(remotePath, base64Content, `Upload vídeo ${exerciseName}`, null, true);
+            return './' + remotePath;
+          }
+        }
+
+        // Fallback URL local de sessão caso não haja token configurado
+        return URL.createObjectURL(file);
+      }
+
+      async function openModal() {
+        AppUI.toggleDrawer(false);
+        const modal = document.getElementById('exercise-library-modal');
+        if (!modal) return;
+        modal.classList.add('active');
+        modal.style.display = 'flex';
+        await loadLibrary();
+        renderLibraryList();
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('exercise-library-modal');
+        if (modal) {
+          modal.classList.remove('active');
+          modal.style.display = 'none';
+        }
+      }
+
+      function renderLibraryList() {
+        const container = document.getElementById('lib-exercises-list');
+        if (!container) return;
+
+        if (!libraryItems.length) {
+          container.innerHTML = '<p class="text-[11px] app-text-muted">Nenhum exercício cadastrado ainda.</p>';
+          return;
+        }
+
+        container.innerHTML = libraryItems.map((item, idx) => `
+          <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 border border-white/10">
+            <div class="min-w-0">
+              <span class="block text-xs font-extrabold app-text-primary truncate">${item.name}</span>
+              <span class="block text-[10px] app-text-secondary truncate">${item.muscle || 'Geral'} • ${item.weight || 'Livre'} • ${item.reps || '8-12'}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${item.videoUrl ? `
+                <button type="button" onclick="ExerciseLibrary.openVideoByIndex(${idx})" title="Assistir vídeo" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center text-brandCyan cursor-pointer">
+                  <i data-lucide="play-circle" class="w-4 h-4"></i>
+                </button>
+              ` : ''}
+              <button type="button" onclick="ExerciseLibrary.removeExercise(${idx})" title="Remover" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center text-rose-400 cursor-pointer">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      async function saveExercise() {
+        const nameEl = document.getElementById('lib-ex-name');
+        const muscleEl = document.getElementById('lib-ex-muscle');
+        const weightEl = document.getElementById('lib-ex-weight');
+        const repsEl = document.getElementById('lib-ex-reps');
+        const urlEl = document.getElementById('lib-ex-video-url');
+        const fileEl = document.getElementById('lib-ex-video-file');
+        const notesEl = document.getElementById('lib-ex-notes');
+        const btn = document.getElementById('btn-save-lib-ex');
+
+        const name = nameEl ? nameEl.value.trim() : '';
+        if (!name) return;
+
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Salvando no servidor...';
+        }
+
+        try {
+          let videoUrl = urlEl ? urlEl.value.trim() : '';
+          if (fileEl && fileEl.files && fileEl.files[0]) {
+            videoUrl = await uploadVideoToServer(fileEl.files[0], name);
+          }
+
+          await loadLibrary();
+
+          const record = {
+            id: 'ex_' + Date.now(),
+            name,
+            muscle: muscleEl ? muscleEl.value.trim() : '',
+            weight: weightEl ? weightEl.value.trim() : '',
+            reps: repsEl ? repsEl.value.trim() : '8-12',
+            videoUrl,
+            notes: notesEl ? notesEl.value.trim() : '',
+            updatedAt: new Date().toISOString()
+          };
+
+          const existingIdx = libraryItems.findIndex(x => x.name.toLowerCase() === name.toLowerCase());
+          if (existingIdx >= 0) {
+            libraryItems[existingIdx] = { ...libraryItems[existingIdx], ...record };
+          } else {
+            libraryItems.push(record);
+          }
+
+          await persistLibrary();
+          renderLibraryList();
+          injectVideoButtonsInCards();
+
+          if (nameEl) nameEl.value = '';
+          if (muscleEl) muscleEl.value = '';
+          if (weightEl) weightEl.value = '';
+          if (urlEl) urlEl.value = '';
+          if (fileEl) fileEl.value = '';
+          if (notesEl) notesEl.value = '';
+
+          AppUI.notify('Exercício e vídeo salvos no JSON!');
+        } catch (err) {
+          AppUI.notify('Erro ao salvar exercício no servidor.');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Salvar Exercício no JSON';
+          }
+        }
+      }
+
+      async function removeExercise(idx) {
+        libraryItems.splice(idx, 1);
+        await persistLibrary();
+        renderLibraryList();
+        injectVideoButtonsInCards();
+        AppUI.notify('Exercício removido da biblioteca.');
+      }
+
+      function populateAddModalDropdown() {
+        const box = document.getElementById('library-quick-pick-box');
+        const sel = document.getElementById('library-quick-pick');
+        if (!box || !sel) return;
+
+        if (!libraryItems.length) {
+          box.style.display = 'none';
+          return;
+        }
+
+        box.style.display = 'block';
+        sel.innerHTML = '<option value="">-- Selecionar exercício cadastrado --</option>' +
+          libraryItems.map((item, idx) => `<option value="${idx}">${item.name} (${item.weight || 'Livre'})</option>`).join('');
+      }
+
+      function fillAddModalFromLibrary() {
+        const sel = document.getElementById('library-quick-pick');
+        if (!sel || sel.value === '') return;
+        const item = libraryItems[Number(sel.value)];
+        if (!item) return;
+
+        const nameEl = document.getElementById('new-ex-name');
+        const weightEl = document.getElementById('new-ex-weight');
+        const repsEl = document.getElementById('new-ex-reps');
+        const videoEl = document.getElementById('new-ex-video');
+
+        if (nameEl) nameEl.value = item.name || '';
+        if (weightEl) weightEl.value = item.weight || '';
+        if (repsEl) repsEl.value = item.reps || '8-12';
+        if (videoEl) videoEl.value = item.videoUrl || '';
+      }
+
+      function buildEmbedHtml(url) {
+        if (!url) return '<p class="text-xs text-white/70 p-4">Nenhum vídeo vinculado.</p>';
+
+        // YouTube (watch, youtu.be, shorts)
+        const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+        if (ytMatch && ytMatch[1]) {
+          return `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0" title="Demonstração" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        }
+
+        // Vimeo
+        const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+        if (vimeoMatch && vimeoMatch[1]) {
+          return `<iframe class="w-full h-full" src="https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+        }
+
+        // Arquivo MP4 / MOV / WEBM direto no servidor
+        return `<video class="w-full h-full object-contain bg-black" src="${url}" controls autoplay playsinline></video>`;
+      }
+
+      function openVideo(title, url, notes) {
+        const modal = document.getElementById('video-lightbox-modal');
+        const titleEl = document.getElementById('video-lightbox-title');
+        const stageEl = document.getElementById('video-lightbox-stage');
+        const notesEl = document.getElementById('video-lightbox-notes');
+        if (!modal || !stageEl) return;
+
+        if (titleEl) titleEl.textContent = title || 'Demonstração do Exercício';
+        stageEl.innerHTML = buildEmbedHtml(url);
+
+        if (notesEl) {
+          if (notes) {
+            notesEl.textContent = notes;
+            notesEl.classList.remove('hidden');
+          } else {
+            notesEl.classList.add('hidden');
+          }
+        }
+
+        modal.classList.add('active');
+        modal.style.display = 'flex';
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function openVideoByIndex(idx) {
+        const item = libraryItems[idx];
+        if (item) openVideo(item.name, item.videoUrl, item.notes);
+      }
+
+      function closeVideo() {
+        const modal = document.getElementById('video-lightbox-modal');
+        const stageEl = document.getElementById('video-lightbox-stage');
+        if (stageEl) stageEl.innerHTML = '';
+        if (modal) {
+          modal.classList.remove('active');
+          modal.style.display = 'none';
+        }
+      }
+
+      function findVideoForExerciseName(name) {
+        if (!name) return null;
+        const clean = name.trim().toLowerCase();
+        return libraryItems.find(item => item.videoUrl && item.name.trim().toLowerCase() === clean) || null;
+      }
+
+      // INJETA AUTOMATICAMENTE O BOTÃO DE VÍDEO EM CADA CARD DE EXERCÍCIO NA FICHA
+      function injectVideoButtonsInCards() {
+        const lists = document.querySelectorAll('#list-A, #list-B, #list-C');
+        lists.forEach(list => {
+          Array.from(list.children).forEach(card => {
+            if (card.querySelector('.btn-ex-video-lightbox')) return;
+
+            // Localizar título do exercício dentro do card
+            const heading = card.querySelector('h3, h4, .exercise-title, [data-ex-name]');
+            const rawTitle = heading
+              ? (heading.getAttribute('data-ex-name') || heading.textContent.trim())
+              : '';
+
+            const matched = findVideoForExerciseName(rawTitle);
+            const inlineVideo = card.getAttribute('data-video-url') || (matched && matched.videoUrl) || '';
+            const notes = (matched && matched.notes) || '';
+
+            if (!inlineVideo) return;
+
+            // Inserir botão discreto com ícone de play na barra superior de ações do card
+            const actionRow = card.querySelector('.flex.items-center.gap-1, .flex.items-center.gap-1\\.5, .flex.items-center.justify-end');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.title = 'Ver vídeo demonstrativo';
+            btn.className = 'btn-ex-video-lightbox glass-icon-btn w-8 h-8 rounded-xl flex items-center justify-center text-brandCyan active:scale-95 cursor-pointer shrink-0';
+            btn.innerHTML = '<i data-lucide="play-circle" class="w-4 h-4 stroke-[2.25]"></i>';
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              openVideo(rawTitle, inlineVideo, notes);
+            });
+
+            if (actionRow) {
+              actionRow.prepend(btn);
+            } else {
+              card.appendChild(btn);
+            }
+          });
+        });
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      async function init() {
+        await loadLibrary();
+        injectVideoButtonsInCards();
+
+        const lists = ['list-A', 'list-B', 'list-C'].map(id => document.getElementById(id)).filter(Boolean);
+        const obs = new MutationObserver(() => injectVideoButtonsInCards());
+        lists.forEach(el => obs.observe(el, { childList: true, subtree: true }));
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+
+      return {
+        loadLibrary,
+        openModal,
+        closeModal,
+        saveExercise,
+        removeExercise,
+        populateAddModalDropdown,
+        fillAddModalFromLibrary,
+        openVideo,
+        openVideoByIndex,
+        closeVideo,
+        injectVideoButtonsInCards
+      };
+    })();
+  </script>
+
+  <!-- CADASTRO DE USUÁRIO (COM NÍVEL DE PERMISSÃO + ESCOLHA DE PROFISSIONAL PARA ALUNO) -->
+  <script>
+    const UserRegistration = (() => {
+      async function populateProfessionalsSelect() {
+        const selectEl = document.getElementById('reg-professional-select');
+        if (!selectEl) return;
+
+        selectEl.innerHTML = '<option value="">Carregando profissionais...</option>';
+        const { users } = await UsersRepository.fetchVault();
+        const profs = UsersRepository.getProfessionals(users);
+
+        if (!profs.length) {
+          selectEl.innerHTML = '<option value="Gabriel">Gabriel (Administrador / Responsável)</option>';
+          return;
+        }
+
+        selectEl.innerHTML = profs.map(p => {
+          const roleName = p.role === 'fisioterapeuta'
+            ? 'Fisioterapeuta'
+            : (p.role === 'professor' ? 'Personal / Professor' : 'Admin');
+          return `<option value="${p.username}">${p.username} — ${roleName}</option>`;
+        }).join('');
+      }
+
+      async function openModal(defaultType) {
+        AppUI.toggleDrawer(false);
+        const modal = document.getElementById('register-user-modal');
+        const roleSelect = document.getElementById('reg-role');
+        if (!modal) return;
+
+        if (roleSelect) {
+          roleSelect.value = defaultType === 'prof' ? 'professor' : 'aluno';
+        }
+
+        await populateProfessionalsSelect();
+        onRoleChange();
+
+        modal.classList.add('active');
+        modal.style.display = 'flex';
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('register-user-modal');
+        if (modal) {
+          modal.classList.remove('active');
+          modal.style.display = 'none';
+        }
+      }
+
+      function onRoleChange() {
+        const roleSelect = document.getElementById('reg-role');
+        const profBox = document.getElementById('reg-professional-container');
+        const specBox = document.getElementById('reg-specialty-container');
+        if (!roleSelect) return;
+
+        const role = roleSelect.value;
+        if (profBox) profBox.style.display = role === 'aluno' ? 'block' : 'none';
+        if (specBox) specBox.style.display = (role === 'professor' || role === 'fisioterapeuta') ? 'block' : 'none';
+      }
+
+      async function submit() {
+        const userEl = document.getElementById('reg-username');
+        const passEl = document.getElementById('reg-password');
+        const roleEl = document.getElementById('reg-role');
+        const profEl = document.getElementById('reg-professional-select');
+        const specEl = document.getElementById('reg-specialty');
+        const btn = document.getElementById('btn-confirm-reg-user');
+
+        const username = userEl ? userEl.value.trim() : '';
+        const password = passEl ? passEl.value : '';
+        const role = roleEl ? roleEl.value : 'aluno';
+        const professional = (role === 'aluno' && profEl) ? profEl.value : '';
+        const specialty = specEl ? specEl.value.trim() : '';
+
+        if (!username || !password) {
+          AppUI.notify('Preencha usuário e senha.');
+          return;
+        }
+
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Gravando usuário...';
+        }
+
+        try {
+          // 1. Se o auth.js possuir função nativa de criação com PBKDF2/AES-256, executa primeiro
+          if (typeof window.confirmRegisterUser === 'function') {
+            await window.confirmRegisterUser();
+          }
+
+          // 2. Garantir persistência estruturada do nível e do profissional vinculado no cofre
+          const { raw, users } = await UsersRepository.fetchVault();
+          const existingIdx = users.findIndex(u => u.username.toLowerCase() === username.toLowerCase());
+
+          const userRecord = {
+            ...(existingIdx >= 0 ? users[existingIdx] : {}),
+            username,
+            role,
+            professional,
+            specialty,
+            updatedAt: new Date().toISOString()
+          };
+
+          if (Array.isArray(raw)) {
+            if (existingIdx >= 0) raw[existingIdx] = userRecord;
+            else raw.push(userRecord);
+          } else if (raw && Array.isArray(raw.users)) {
+            if (existingIdx >= 0) raw.users[existingIdx] = userRecord;
+            else raw.users.push(userRecord);
+          } else {
+            const container = (raw && typeof raw === 'object') ? raw : {};
+            container[username] = userRecord;
+            await UsersRepository.saveVault(container, `Cadastrar usuário ${username} (${role})`);
+            finishRegistration(userEl, passEl, specEl, username, role, professional);
+            return;
+          }
+
+          await UsersRepository.saveVault(raw, `Cadastrar usuário ${username} (${role})`);
+          finishRegistration(userEl, passEl, specEl, username, role, professional);
+        } catch (err) {
+          AppUI.notify('Erro ao salvar usuário.');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Cadastrar e Salvar Usuário';
+          }
+        }
+      }
+
+      function finishRegistration(userEl, passEl, specEl, username, role, professional) {
+        if (userEl) userEl.value = '';
+        if (passEl) passEl.value = '';
+        if (specEl) specEl.value = '';
+        if (typeof loadProfilesList === 'function') loadProfilesList();
+        closeModal();
+
+        const extra = (role === 'aluno' && professional) ? ` • Prof: ${professional}` : '';
+        AppUI.notify(`Usuário ${username} (${role.toUpperCase()}${extra}) cadastrado!`);
+      }
+
+      return { openModal, closeModal, onRoleChange, submit };
+    })();
+  </script>
+
+  <!-- CAMADA RESILIENTE DE UI -->
   <script>
     const AppUI = (() => {
       function notify(msg) {
@@ -584,7 +1388,7 @@
         banner._timer = setTimeout(() => {
           banner.classList.add('hidden');
           banner.classList.remove('flex');
-        }, 2600);
+        }, 2800);
       }
 
       function toggleDrawer(forceState) {
@@ -640,7 +1444,10 @@
         if (m) m.style.display = 'none';
       }
 
-      function openAddExercise() {
+      async function openAddExercise() {
+        await ExerciseLibrary.loadLibrary();
+        ExerciseLibrary.populateAddModalDropdown();
+
         if (typeof window.openAddModal === 'function') {
           window.openAddModal();
           return;
@@ -664,25 +1471,6 @@
           return;
         }
         const m = document.getElementById('swap-modal');
-        if (m) m.style.display = 'none';
-      }
-
-      function openRegisterUser(type) {
-        toggleDrawer(false);
-        if (typeof window.openRegisterUserModal === 'function') {
-          window.openRegisterUserModal(type);
-          return;
-        }
-        const m = document.getElementById('register-user-modal');
-        if (m) m.style.display = 'flex';
-      }
-
-      function closeRegisterUser() {
-        if (typeof window.closeRegisterUserModal === 'function') {
-          window.closeRegisterUserModal();
-          return;
-        }
-        const m = document.getElementById('register-user-modal');
         if (m) m.style.display = 'none';
       }
 
@@ -750,8 +1538,6 @@
         openAddExercise,
         closeAddExercise,
         closeSwap,
-        openRegisterUser,
-        closeRegisterUser,
         openNewAssessment,
         closeAssessment,
         configureToken,
@@ -852,7 +1638,6 @@
         if (typeof window.performLogin === 'function') {
           await window.performLogin();
         } else {
-          // Fallback local caso auth.js ainda não tenha carregado
           const badgeEl = document.getElementById('header-role-badge');
           const titleEl = document.getElementById('header-user-title');
           const statusEl = document.getElementById('github-status');
@@ -864,7 +1649,10 @@
           AppUI.notify('Bem-vindo, ' + username + '!');
         }
 
-        setTimeout(syncVisibility, 120);
+        setTimeout(() => {
+          syncVisibility();
+          ExerciseLibrary.injectVideoButtonsInCards();
+        }, 160);
       }
 
       async function biometricLogin() {
@@ -872,7 +1660,10 @@
         localStorage.removeItem('user_explicit_logout');
         if (typeof window.performBiometricLogin === 'function') {
           await window.performBiometricLogin();
-          setTimeout(syncVisibility, 150);
+          setTimeout(() => {
+            syncVisibility();
+            ExerciseLibrary.injectVideoButtonsInCards();
+          }, 180);
         } else {
           AppUI.notify('Face ID não configurado neste dispositivo.');
         }
@@ -955,36 +1746,13 @@
 
     const PermissionManager = (() => {
       let cachedVault = null;
-      let cachedSha = null;
-
-      async function loadUsersFromVault() {
-        if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.readFile === 'function') {
-          const res = await GithubStorage.readFile('system/users_config.json');
-          if (res && res.content) {
-            cachedSha = res.sha || null;
-            cachedVault = typeof res.content === 'string' ? JSON.parse(res.content) : res.content;
-            return cachedVault;
-          }
-        }
-        const localRaw = localStorage.getItem('users_config_cache') || localStorage.getItem('users_config');
-        if (localRaw) {
-          cachedVault = JSON.parse(localRaw);
-          return cachedVault;
-        }
-        return null;
-      }
-
-      function extractUsersList(vault) {
-        if (!vault) return [];
-        if (Array.isArray(vault)) return vault;
-        if (Array.isArray(vault.users)) return vault.users;
-        return Object.keys(vault).map(k => ({ username: k, ...vault[k] }));
-      }
+      let cachedUsers = [];
 
       async function openModal() {
         AppUI.toggleDrawer(false);
         const modal = document.getElementById('edit-role-modal');
         const userSelect = document.getElementById('perm-user-select');
+        const profSelect = document.getElementById('perm-professional-select');
         if (!modal || !userSelect) return;
 
         userSelect.innerHTML = '<option value="">Carregando usuários...</option>';
@@ -992,19 +1760,25 @@
         modal.style.display = 'flex';
 
         try {
-          const vault = await loadUsersFromVault();
-          const users = extractUsersList(vault);
+          const { raw, users } = await UsersRepository.fetchVault();
+          cachedVault = raw;
+          cachedUsers = users;
 
           if (!users.length) {
-            userSelect.innerHTML = '<option value="">Nenhum usuário encontrado no cofre</option>';
+            userSelect.innerHTML = '<option value="">Nenhum usuário cadastrado encontrado</option>';
             return;
           }
 
           userSelect.innerHTML = users.map(u => {
-            const uname = u.username || u.name || u.user;
             const roleLabel = (u.role || 'aluno').toUpperCase();
-            return `<option value="${uname}">${uname} (${roleLabel})</option>`;
+            return `<option value="${u.username}">${u.username} (${roleLabel})</option>`;
           }).join('');
+
+          if (profSelect) {
+            const profs = UsersRepository.getProfessionals(users);
+            profSelect.innerHTML = '<option value="">Sem vínculo definido</option>' +
+              profs.map(p => `<option value="${p.username}">${p.username} (${p.role.toUpperCase()})</option>`).join('');
+          }
 
           onUserChange();
         } catch (err) {
@@ -1023,14 +1797,15 @@
       function onUserChange() {
         const userSelect = document.getElementById('perm-user-select');
         const roleSelect = document.getElementById('perm-role-select');
+        const profSelect = document.getElementById('perm-professional-select');
         const specInput = document.getElementById('perm-specialty-input');
-        if (!userSelect || !roleSelect || !cachedVault) return;
+        if (!userSelect || !roleSelect) return;
 
         const selectedName = userSelect.value;
-        const users = extractUsersList(cachedVault);
-        const found = users.find(u => (u.username || u.name || u.user) === selectedName);
+        const found = cachedUsers.find(u => u.username === selectedName);
         if (found) {
           roleSelect.value = found.role || 'aluno';
+          if (profSelect) profSelect.value = found.professional || '';
           if (specInput) specInput.value = found.specialty || '';
           onRoleChange();
         }
@@ -1038,61 +1813,59 @@
 
       function onRoleChange() {
         const roleSelect = document.getElementById('perm-role-select');
+        const profBox = document.getElementById('perm-professional-box');
         const specBox = document.getElementById('perm-specialty-box');
-        if (!roleSelect || !specBox) return;
-        const showSpec = roleSelect.value === 'professor' || roleSelect.value === 'fisioterapeuta';
-        specBox.style.display = showSpec ? 'block' : 'none';
+        if (!roleSelect) return;
+
+        const role = roleSelect.value;
+        if (profBox) profBox.style.display = role === 'aluno' ? 'block' : 'none';
+        if (specBox) specBox.style.display = (role === 'professor' || role === 'fisioterapeuta') ? 'block' : 'none';
       }
 
       async function save() {
         const userSelect = document.getElementById('perm-user-select');
         const roleSelect = document.getElementById('perm-role-select');
+        const profSelect = document.getElementById('perm-professional-select');
         const specInput = document.getElementById('perm-specialty-input');
         if (!userSelect || !roleSelect || !userSelect.value) return;
 
         const targetUser = userSelect.value;
         const newRole = roleSelect.value;
+        const newProf = (newRole === 'aluno' && profSelect) ? profSelect.value : '';
         const newSpecialty = specInput ? specInput.value.trim() : '';
 
         try {
-          const vault = await loadUsersFromVault();
-          if (!vault) {
-            AppUI.notify('Cofre de usuários não encontrado.');
-            return;
-          }
+          const { raw } = await UsersRepository.fetchVault();
+          let updatedVault = raw;
 
-          if (Array.isArray(vault)) {
-            const idx = vault.findIndex(u => (u.username || u.name || u.user) === targetUser);
+          if (Array.isArray(updatedVault)) {
+            const idx = updatedVault.findIndex(u => (u.username || u.name || u.user) === targetUser);
             if (idx >= 0) {
-              vault[idx].role = newRole;
-              vault[idx].specialty = newSpecialty;
+              updatedVault[idx].role = newRole;
+              updatedVault[idx].professional = newProf;
+              updatedVault[idx].specialty = newSpecialty;
             }
-          } else if (Array.isArray(vault.users)) {
-            const idx = vault.users.findIndex(u => (u.username || u.name || u.user) === targetUser);
+          } else if (updatedVault && Array.isArray(updatedVault.users)) {
+            const idx = updatedVault.users.findIndex(u => (u.username || u.name || u.user) === targetUser);
             if (idx >= 0) {
-              vault.users[idx].role = newRole;
-              vault.users[idx].specialty = newSpecialty;
+              updatedVault.users[idx].role = newRole;
+              updatedVault.users[idx].professional = newProf;
+              updatedVault.users[idx].specialty = newSpecialty;
             }
-          } else if (vault[targetUser]) {
-            vault[targetUser].role = newRole;
-            vault[targetUser].specialty = newSpecialty;
+          } else if (updatedVault && updatedVault[targetUser]) {
+            updatedVault[targetUser].role = newRole;
+            updatedVault[targetUser].professional = newProf;
+            updatedVault[targetUser].specialty = newSpecialty;
+          } else {
+            updatedVault = { ...(updatedVault || {}), [targetUser]: { username: targetUser, role: newRole, professional: newProf, specialty: newSpecialty } };
           }
 
-          if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.writeFile === 'function') {
-            await GithubStorage.writeFile(
-              'system/users_config.json',
-              JSON.stringify(vault, null, 2),
-              `Atualizar permissão de ${targetUser} para ${newRole}`,
-              cachedSha
-            );
-          }
-
-          localStorage.setItem('users_config_cache', JSON.stringify(vault));
+          await UsersRepository.saveVault(updatedVault, `Atualizar permissão de ${targetUser} para ${newRole}`);
           if (typeof loadProfilesList === 'function') loadProfilesList();
-          AppUI.notify(`Permissão de ${targetUser} alterada para ${newRole.toUpperCase()}!`);
+          AppUI.notify(`Permissão de ${targetUser} atualizada para ${newRole.toUpperCase()}!`);
           closeModal();
         } catch (err) {
-          AppUI.notify('Falha ao salvar permissão no GitHub.');
+          AppUI.notify('Falha ao salvar permissão no servidor.');
         }
       }
 
@@ -1162,7 +1935,7 @@
     })();
   </script>
 
-  <!-- CONTROLADOR DE MANTER TELA LIGADA (COM FALLBACK SE WAKELOCKMANAGER EXTERNO NÃO EXISTIR) -->
+  <!-- CONTROLADOR DE MANTER TELA LIGADA -->
   <script>
     const ScreenWakeController = (() => {
       let sentinel = null;
