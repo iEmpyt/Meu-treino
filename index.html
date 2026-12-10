@@ -705,7 +705,7 @@
         }
         if (typeof raw === 'object') {
           return Object.keys(raw)
-            .filter(k => k !== 'version' && k !== 'updatedAt' && k !== 'salt' && k !== 'iv' && k !== 'ciphertext')
+            .filter(k => !['version', 'updatedAt', 'salt', 'iv', 'ciphertext', 'encrypted'].includes(k))
             .map(k => {
               const val = raw[k];
               if (typeof val === 'object' && val !== null) {
@@ -724,26 +724,34 @@
         return [];
       }
 
-      async function fetchVault() {
-        if (typeof GithubStorage !== 'undefined') {
-          const reader = GithubStorage.readFile || GithubStorage.getFile || GithubStorage.loadJson;
-          if (typeof reader === 'function') {
+      async function readFromGithub() {
+        if (typeof GithubStorage === 'undefined') return null;
+
+        const candidates = ['getFile', 'readFile', 'loadJson', 'fetchFile', 'readJson'];
+        for (const fnName of candidates) {
+          if (typeof GithubStorage[fnName] === 'function') {
             try {
-              const res = await reader.call(GithubStorage, 'system/users_config.json');
+              const res = await GithubStorage[fnName]('system/users_config.json');
               if (res) {
-                lastSha = res.sha || lastSha;
+                if (res.sha) lastSha = res.sha;
                 const parsed = typeof res.content === 'string'
                   ? JSON.parse(res.content)
-                  : (res.content || res);
-                if (parsed) {
-                  lastRawObject = parsed;
-                  localStorage.setItem('users_config_cache', JSON.stringify(parsed));
-                  const list = normalizeList(parsed);
-                  if (list.length) return { raw: parsed, users: list, sha: lastSha };
-                }
+                  : (res.data || res.content || res);
+                if (parsed) return parsed;
               }
             } catch (e) {}
           }
+        }
+        return null;
+      }
+
+      async function fetchVault() {
+        const ghData = await readFromGithub();
+        if (ghData) {
+          lastRawObject = ghData;
+          localStorage.setItem('users_config_cache', JSON.stringify(ghData));
+          const list = normalizeList(ghData);
+          if (list.length) return { raw: ghData, users: list, sha: lastSha };
         }
 
         try {
@@ -801,24 +809,55 @@
 
       async function saveVault(updatedRaw, commitMsg) {
         lastRawObject = updatedRaw;
-        localStorage.setItem('users_config_cache', JSON.stringify(updatedRaw));
-        localStorage.setItem('users_config', JSON.stringify(updatedRaw));
+        const serialized = JSON.stringify(updatedRaw, null, 2);
 
-        if (typeof GithubStorage !== 'undefined') {
-          const writer = GithubStorage.writeFile || GithubStorage.saveFile || GithubStorage.saveJson;
-          if (typeof writer === 'function') {
-            const res = await writer.call(
-              GithubStorage,
-              'system/users_config.json',
-              JSON.stringify(updatedRaw, null, 2),
-              commitMsg || 'Atualizar cadastro de usuários',
-              lastSha
-            );
-            if (res && res.content && res.content.sha) {
-              lastSha = res.content.sha;
-            }
-          }
+        localStorage.setItem('users_config_cache', serialized);
+        localStorage.setItem('users_config', serialized);
+        if (window.usersConfig && typeof window.usersConfig === 'object') {
+          Object.assign(window.usersConfig, updatedRaw);
+        } else {
+          window.usersConfig = updatedRaw;
         }
+
+        if (typeof window.saveUsersConfig === 'function') {
+          await window.saveUsersConfig(updatedRaw);
+          return true;
+        }
+
+        if (typeof GithubStorage === 'undefined') {
+          throw new Error('GithubStorage não carregado.');
+        }
+
+        const token = localStorage.getItem('github_pat') || localStorage.getItem('gh_token') || (typeof CONFIG !== 'undefined' && CONFIG.GITHUB_TOKEN);
+        if (!token) {
+          throw new Error('Token do GitHub não configurado no aparelho.');
+        }
+
+        if (typeof GithubStorage.saveJson === 'function') {
+          const res = await GithubStorage.saveJson('system/users_config.json', updatedRaw, commitMsg || 'Atualizar usuários');
+          if (res && res.content && res.content.sha) lastSha = res.content.sha;
+          return true;
+        }
+
+        if (typeof GithubStorage.saveFile === 'function') {
+          const res = await GithubStorage.saveFile('system/users_config.json', serialized, commitMsg || 'Atualizar usuários', lastSha);
+          if (res && res.content && res.content.sha) lastSha = res.content.sha;
+          return true;
+        }
+
+        if (typeof GithubStorage.writeFile === 'function') {
+          const res = await GithubStorage.writeFile('system/users_config.json', serialized, commitMsg || 'Atualizar usuários', lastSha);
+          if (res && res.content && res.content.sha) lastSha = res.content.sha;
+          return true;
+        }
+
+        if (typeof GithubStorage.updateFile === 'function') {
+          const res = await GithubStorage.updateFile('system/users_config.json', serialized, commitMsg || 'Atualizar usuários', lastSha);
+          if (res && res.content && res.content.sha) lastSha = res.content.sha;
+          return true;
+        }
+
+        throw new Error('Nenhum método de gravação compatível encontrado em GithubStorage.');
       }
 
       function getProfessionals(users) {
@@ -1378,6 +1417,7 @@
             username,
             role,
             professional,
+            assignedProfessional: professional,
             specialty,
             updatedAt: new Date().toISOString()
           };
@@ -1389,7 +1429,7 @@
             if (existingIdx >= 0) raw.users[existingIdx] = userRecord;
             else raw.users.push(userRecord);
           } else {
-            const container = (raw && typeof raw === 'object') ? raw : {};
+            const container = (raw && typeof raw === 'object') ? JSON.parse(JSON.stringify(raw)) : {};
             container[username] = userRecord;
             await UsersRepository.saveVault(container, `Cadastrar usuário ${username} (${role})`);
             finishRegistration(userEl, passEl, specEl, username, role, professional);
@@ -1399,7 +1439,7 @@
           await UsersRepository.saveVault(raw, `Cadastrar usuário ${username} (${role})`);
           finishRegistration(userEl, passEl, specEl, username, role, professional);
         } catch (err) {
-          AppUI.notify('Erro ao salvar usuário.');
+          AppUI.notify('Erro ao salvar usuário: ' + (err && err.message ? err.message : 'Verifique o Token GitHub'));
         } finally {
           if (btn) {
             btn.disabled = false;
@@ -1909,45 +1949,62 @@
         const roleSelect = document.getElementById('perm-role-select');
         const profSelect = document.getElementById('perm-professional-select');
         const specInput = document.getElementById('perm-specialty-input');
+        const saveBtn = document.querySelector('#edit-role-modal .modal-btn-primary');
         if (!userSelect || !roleSelect || !userSelect.value) return;
 
-        const targetUser = userSelect.value;
+        const targetUser = userSelect.value.trim();
         const newRole = roleSelect.value;
         const newProf = (newRole === 'aluno' && profSelect) ? profSelect.value : '';
         const newSpecialty = specInput ? specInput.value.trim() : '';
 
+        if (saveBtn) {
+          saveBtn.disabled = true;
+          saveBtn.textContent = 'Salvando no GitHub...';
+        }
+
         try {
           const { raw } = await UsersRepository.fetchVault();
-          let updatedVault = raw;
+          let updatedVault = raw && typeof raw === 'object' ? JSON.parse(JSON.stringify(raw)) : { users: [] };
 
           if (Array.isArray(updatedVault)) {
-            const idx = updatedVault.findIndex(u => (u.username || u.name || u.user) === targetUser);
+            const idx = updatedVault.findIndex(u => (u.username || u.name || u.user || '').toLowerCase() === targetUser.toLowerCase());
             if (idx >= 0) {
-              updatedVault[idx].role = newRole;
-              updatedVault[idx].professional = newProf;
-              updatedVault[idx].specialty = newSpecialty;
+              updatedVault[idx] = { ...updatedVault[idx], role: newRole, professional: newProf, assignedProfessional: newProf, specialty: newSpecialty };
+            } else {
+              updatedVault.push({ username: targetUser, role: newRole, professional: newProf, assignedProfessional: newProf, specialty: newSpecialty });
             }
-          } else if (updatedVault && Array.isArray(updatedVault.users)) {
-            const idx = updatedVault.users.findIndex(u => (u.username || u.name || u.user) === targetUser);
+          } else if (Array.isArray(updatedVault.users)) {
+            const idx = updatedVault.users.findIndex(u => (u.username || u.name || u.user || '').toLowerCase() === targetUser.toLowerCase());
             if (idx >= 0) {
-              updatedVault.users[idx].role = newRole;
-              updatedVault.users[idx].professional = newProf;
-              updatedVault.users[idx].specialty = newSpecialty;
+              updatedVault.users[idx] = { ...updatedVault.users[idx], role: newRole, professional: newProf, assignedProfessional: newProf, specialty: newSpecialty };
+            } else {
+              updatedVault.users.push({ username: targetUser, role: newRole, professional: newProf, assignedProfessional: newProf, specialty: newSpecialty });
             }
-          } else if (updatedVault && updatedVault[targetUser]) {
-            updatedVault[targetUser].role = newRole;
-            updatedVault[targetUser].professional = newProf;
-            updatedVault[targetUser].specialty = newSpecialty;
           } else {
-            updatedVault = { ...(updatedVault || {}), [targetUser]: { username: targetUser, role: newRole, professional: newProf, specialty: newSpecialty } };
+            const matchKey = Object.keys(updatedVault).find(k => k.toLowerCase() === targetUser.toLowerCase()) || targetUser;
+            const prev = (updatedVault[matchKey] && typeof updatedVault[matchKey] === 'object') ? updatedVault[matchKey] : { username: targetUser };
+            updatedVault[matchKey] = {
+              ...prev,
+              username: prev.username || targetUser,
+              role: newRole,
+              professional: newProf,
+              assignedProfessional: newProf,
+              specialty: newSpecialty
+            };
           }
 
           await UsersRepository.saveVault(updatedVault, `Atualizar permissão de ${targetUser} para ${newRole}`);
-          if (typeof loadProfilesList === 'function') loadProfilesList();
-          AppUI.notify(`Permissão de ${targetUser} atualizada para ${newRole.toUpperCase()}!`);
+
+          if (typeof loadProfilesList === 'function') await loadProfilesList();
+          AppUI.notify(`Permissão de ${targetUser} salva como ${newRole.toUpperCase()}!`);
           closeModal();
         } catch (err) {
-          AppUI.notify('Falha ao salvar permissão no servidor.');
+          AppUI.notify('Erro ao salvar: ' + (err && err.message ? err.message : 'Verifique o Token GitHub'));
+        } finally {
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'Salvar Alterações';
+          }
         }
       }
 
