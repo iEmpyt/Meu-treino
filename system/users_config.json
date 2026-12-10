@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T01:19:58.027Z",
+  "updatedAt": "2026-12-10T08:15:23.803Z",
   "encryptionStandard": "PBKDF2-SHA256 + AES-256-GCM + WebAuthn",
   "users": [
     {
@@ -57,6 +57,20 @@
         "verifier": "d3acbefec36d8764fdea89e4383779e2ebead09e88b0b66da7af41546e2e7b7e",
         "vaultBlob": "895e5591417e07d6c4e141888278dba6cda698129dc0c5fbf9419ebf9983e269fca58959d01dea51c143e397ac30344f3cfd0fd8b37537288fda50a28a48689eb9d1291dc188b4f85b63c67da6c99ba76ca8c4d9cac9b670a69668c99dfe4c12f999014826e7ae7b13c5f7cdf2035ee12e4f00a1493ad748f3"
       }
+    },
+    {
+      "username": "Leticia R",
+      "role": "aluno",
+      "specialty": "",
+      "createdBy": "rafael",
+      "vault": {
+        "cipher": "PBKDF2-AES-256-GCM",
+        "salt": "849f5700126cf87224aedda278ffe696",
+        "iv": "6da00b86e88165bf0ef67f42",
+        "verifier": "caa2439a69d25d5b012a761f7a2a5cf4bfaff0a02a913be8dd551c1df42389b6",
+        "vaultBlob": "ff6173b491770a50edd7a4be60271c9ade229973c8aeef9c819728adcf54c20f660a7ca9e87d1bc9b25fd2940daded7841c96ca0901f3134fd94acf072e84e2a4976bc3003ac551c05e36112e3521301ac4d8d64a403f1e36a8afe15f25e3602be2f37d2da309d2684fa0abc5ddb8cb805a30d773a3c7ff419"
+      },
+      "assignedProfessional": "rafael"
     }
   ]
 }
