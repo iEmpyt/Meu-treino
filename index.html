@@ -11,13 +11,13 @@
   <meta id="meta-theme-color" name="theme-color" content="#0B0B0D">
 
   <!-- ÍCONE OFICIAL PARA TELA DE INÍCIO DO IPHONE (IOS) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=19">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=19">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=21">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=21">
 
   <!-- FAVICON E MANIFEST PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=19">
-  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=19">
-  <link rel="manifest" href="./manifest.json?v=19">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=21">
+  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=21">
+  <link rel="manifest" href="./manifest.json?v=21">
 
   <!-- APLICAR TEMA ANTES DA RENDERIZAÇÃO PARA EVITAR PISCAR -->
   <script>
@@ -58,7 +58,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="stylesheet" href="css/custom.css?v=19">
+  <link rel="stylesheet" href="css/custom.css?v=21">
 
   <!-- PROTEÇÃO CONTRA CAMADAS INVISÍVEIS BLOQUEANDO TOQUES -->
   <style>
@@ -153,7 +153,7 @@
 
         <div class="flex items-center justify-center">
           <div class="glass-icon-btn w-12 h-12 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src="./assets/apple-touch-icon.png?v=19" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <img src="./assets/apple-touch-icon.png?v=21" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div style="display: none;" class="w-full h-full items-center justify-center text-brandCyan">
               <i data-lucide="activity" class="w-5 h-5"></i>
             </div>
@@ -272,7 +272,7 @@
       <div>
         <div class="flex items-center justify-between pb-3 mb-3 drawer-divider">
           <div class="flex items-center gap-2.5">
-            <img src="./assets/apple-touch-icon.png?v=19" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
+            <img src="./assets/apple-touch-icon.png?v=21" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
             <h2 class="text-sm font-black tracking-tight app-text-primary">Painel do Sistema</h2>
           </div>
           <button type="button" onclick="AppUI.toggleDrawer(false)" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center app-text-secondary cursor-pointer">
@@ -321,13 +321,11 @@
           </button>
         </div>
 
-        <!-- PERFIS CADASTRADOS (VISÍVEL PARA ADMIN / PROF / FISIO LOGADOS) -->
+        <!-- ALUNOS DO PROFESSOR / FISIOTERAPEUTA (VISÍVEL SOMENTE PARA PROFESSOR/FISIO LOGADO) -->
         <div id="profiles-wrapper-section" style="display: none;">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-[10px] font-black uppercase tracking-widest app-text-muted">Usuários & Permissões</span>
-            <button type="button" onclick="PermissionManager.openModal()" class="text-[10px] font-black text-brandCyan hover:underline cursor-pointer">
-              Editar Níveis
-            </button>
+            <span class="text-[10px] font-black uppercase tracking-widest app-text-muted">Meus Alunos</span>
+            <span id="teacher-students-count" class="text-[10px] font-bold text-brandCyan">0 alunos</span>
           </div>
           <div id="profiles-container" class="space-y-2"></div>
         </div>
@@ -374,13 +372,17 @@
           </button>
         </div>
 
-        <!-- GESTÃO MASTER (ADMIN) -->
+        <!-- GESTÃO MASTER (ADMIN) — SEM TROCA DE PERFIS NA BARRA LATERAL -->
         <div id="admin-actions-section" style="display: none;" class="mt-4 pt-3.5 drawer-top-divider">
           <div class="text-[10px] font-black uppercase tracking-widest app-text-muted mb-2">Gestão Master (Admin)</div>
           <div class="space-y-2">
             <button type="button" onclick="SessionGuard.registerBiometric()" class="drawer-btn border-cyan-400/40 cursor-pointer">
               <i data-lucide="scan-face" class="w-4 h-4 text-brandCyan shrink-0"></i>
               <span>Ativar Face ID neste iPhone</span>
+            </button>
+            <button type="button" onclick="SystemDirectory.openModal()" class="drawer-btn border-cyan-400/40 cursor-pointer">
+              <i data-lucide="users" class="w-4 h-4 text-brandCyan shrink-0"></i>
+              <span>Ver Cadastros do Sistema</span>
             </button>
             <button type="button" onclick="UserRegistration.openModal('prof')" class="drawer-btn border-lime-400/40 cursor-pointer">
               <i data-lucide="user-plus" class="w-4 h-4 text-brandLime shrink-0"></i>
@@ -421,10 +423,6 @@
               <i data-lucide="user-plus" class="w-4 h-4 text-brandLime shrink-0"></i>
               <span>Cadastrar Novo Aluno</span>
             </button>
-            <button type="button" onclick="PermissionManager.openModal()" class="drawer-btn border-violet-400/40 cursor-pointer">
-              <i data-lucide="user-cog" class="w-4 h-4 text-brandViolet shrink-0"></i>
-              <span>Editar Permissão de Usuários</span>
-            </button>
             <button type="button" onclick="ExerciseLibrary.openModal()" class="drawer-btn border-cyan-400/40 cursor-pointer">
               <i data-lucide="dumbbell" class="w-4 h-4 text-brandCyan shrink-0"></i>
               <span>Cadastrar Exercícios & Vídeos</span>
@@ -453,6 +451,26 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VER CADASTROS DO SISTEMA (SOMENTE CONSULTA & ATALHO DE EDIÇÃO PARA ADMIN) -->
+  <div id="system-directory-modal" class="modal-overlay" style="z-index: 120;" onclick="SystemDirectory.closeModal()">
+    <div class="modal-sheet max-w-lg w-full" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between gap-2 mb-1">
+        <h3 class="text-base font-black app-text-primary">Cadastros do Sistema</h3>
+        <span id="directory-total-badge" class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/35 text-cyan-400">0 usuários</span>
+      </div>
+      <p class="text-xs app-text-secondary mb-3 leading-relaxed">
+        Visão geral dos usuários registrados, níveis de permissão e vínculos com profissionais.
+      </p>
+
+      <div id="system-directory-list" class="space-y-2 max-h-72 overflow-y-auto mb-3.5 pr-0.5"></div>
+
+      <button type="button" onclick="SystemDirectory.openPermissionsFromDirectory()" class="modal-btn-primary cursor-pointer">
+        Editar Níveis ou Excluir Usuário
+      </button>
+      <button type="button" onclick="SystemDirectory.closeModal()" class="modal-btn-ghost cursor-pointer">Fechar</button>
     </div>
   </div>
 
@@ -515,12 +533,12 @@
     </div>
   </div>
 
-  <!-- MODAL: EDITAR NÍVEL DE PERMISSÃO & PROFISSIONAL DO USUÁRIO -->
-  <div id="edit-role-modal" class="modal-overlay" onclick="PermissionManager.closeModal()">
+  <!-- MODAL: EDITAR NÍVEL DE PERMISSÃO, PROFISSIONAL & EXCLUIR USUÁRIO -->
+  <div id="edit-role-modal" class="modal-overlay" style="z-index: 125;" onclick="PermissionManager.closeModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 class="text-base font-black app-text-primary mb-1">Editar Permissão de Usuários</h3>
+      <h3 class="text-base font-black app-text-primary mb-1">Gerenciar Usuários & Permissões</h3>
       <p class="text-xs app-text-secondary mb-3.5 leading-relaxed">
-        Selecione o usuário cadastrado para alterar o nível de acesso ou o profissional responsável.
+        Altere o nível de acesso (Admin, Professor, Fisioterapeuta ou Aluno), vincule o profissional ou exclua o cadastro.
       </p>
 
       <label class="block text-xs font-bold app-text-secondary mb-1">Usuário Cadastrado:</label>
@@ -531,7 +549,7 @@
         <option value="aluno">Aluno</option>
         <option value="professor">Professor / Personal Trainer</option>
         <option value="fisioterapeuta">Fisioterapeuta</option>
-        <option value="admin">Administrador Master</option>
+        <option value="admin">Administrador Master (Admin)</option>
       </select>
 
       <div id="perm-professional-box" class="mb-3">
@@ -544,7 +562,13 @@
         <input type="text" id="perm-specialty-input" class="field-input" placeholder="Ex: Fisioterapia Esportiva">
       </div>
 
-      <button type="button" onclick="PermissionManager.save()" class="modal-btn-primary cursor-pointer">Salvar Alterações</button>
+      <button type="button" id="btn-save-perm" onclick="PermissionManager.save()" class="modal-btn-primary cursor-pointer">Salvar Alterações</button>
+
+      <button type="button" id="btn-delete-user" onclick="PermissionManager.deleteUser()" class="drawer-btn border-rose-500/45 text-rose-400 justify-center mt-2.5 cursor-pointer">
+        <i data-lucide="trash-2" class="w-4 h-4 shrink-0"></i>
+        <span>Excluir Usuário Selecionado</span>
+      </button>
+
       <button type="button" onclick="PermissionManager.closeModal()" class="modal-btn-ghost cursor-pointer">Cancelar</button>
     </div>
   </div>
@@ -580,7 +604,7 @@
             <option value="aluno">Aluno</option>
             <option value="professor">Professor / Personal Trainer</option>
             <option value="fisioterapeuta">Fisioterapeuta</option>
-            <option value="admin">Administrador Master</option>
+            <option value="admin">Administrador Master (Admin)</option>
           </select>
         </div>
 
@@ -676,18 +700,37 @@
   </div>
 
   <!-- SCRIPTS MODULARES -->
-  <script src="js/config.js?v=19"></script>
-  <script src="js/github-storage.js?v=19"></script>
-  <script src="js/auth.js?v=19"></script>
-  <script src="js/workout.js?v=19"></script>
-  <script src="js/assessment.js?v=19"></script>
-  <script src="js/app.js?v=19"></script>
+  <script src="js/config.js?v=21"></script>
+  <script src="js/github-storage.js?v=21"></script>
+  <script src="js/auth.js?v=21"></script>
+  <script src="js/workout.js?v=21"></script>
+  <script src="js/assessment.js?v=21"></script>
+  <script src="js/app.js?v=21"></script>
 
-  <!-- REPOSITÓRIO UNIFICADO DE USUÁRIOS -->
+  <!-- REPOSITÓRIO UNIFICADO DE USUÁRIOS + CONTROLE DE PERFIS POR PAPEL -->
   <script>
     const UsersRepository = (() => {
       let lastSha = null;
       let lastRawObject = null;
+      const FILE_PATH = 'system/users_config.json';
+
+      function getRepoConfig() {
+        const token =
+          localStorage.getItem('github_pat') ||
+          localStorage.getItem('gh_token') ||
+          (typeof CONFIG !== 'undefined' && (CONFIG.GITHUB_TOKEN || CONFIG.token)) ||
+          '';
+        const owner =
+          (typeof CONFIG !== 'undefined' && (CONFIG.GITHUB_OWNER || CONFIG.owner || CONFIG.USER)) ||
+          'iEmpyt';
+        const repo =
+          (typeof CONFIG !== 'undefined' && (CONFIG.GITHUB_REPO || CONFIG.repo || CONFIG.REPO)) ||
+          'Meu-treino';
+        const branch =
+          (typeof CONFIG !== 'undefined' && (CONFIG.GITHUB_BRANCH || CONFIG.branch)) ||
+          'main';
+        return { token, owner, repo, branch };
+      }
 
       function normalizeList(raw) {
         if (!raw) return [];
@@ -724,38 +767,100 @@
         return [];
       }
 
-      async function readFromGithub() {
-        if (typeof GithubStorage === 'undefined') return null;
-
-        const candidates = ['getFile', 'readFile', 'loadJson', 'fetchFile', 'readJson'];
-        for (const fnName of candidates) {
-          if (typeof GithubStorage[fnName] === 'function') {
-            try {
-              const res = await GithubStorage[fnName]('system/users_config.json');
-              if (res) {
-                if (res.sha) lastSha = res.sha;
-                const parsed = typeof res.content === 'string'
-                  ? JSON.parse(res.content)
-                  : (res.data || res.content || res);
-                if (parsed) return parsed;
-              }
-            } catch (e) {}
+      async function fetchGithubDirect() {
+        const { token, owner, repo, branch } = getRepoConfig();
+        if (!token) return null;
+        try {
+          const url = `https://api.github.com/repos/${owner}/${repo}/contents/${FILE_PATH}?ref=${branch}&t=${Date.now()}`;
+          const resp = await fetch(url, {
+            headers: {
+              Authorization: `token ${token}`,
+              Accept: 'application/vnd.github.v3+json'
+            },
+            cache: 'no-store'
+          });
+          if (!resp.ok) return null;
+          const data = await resp.json();
+          if (data.sha) lastSha = data.sha;
+          if (data.content) {
+            const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
+            return JSON.parse(decoded);
           }
-        }
+        } catch (e) {}
         return null;
       }
 
+      async function writeGithubDirect(serialized, commitMsg) {
+        const { token, owner, repo, branch } = getRepoConfig();
+        if (!token) throw new Error('Token do GitHub não configurado no aparelho.');
+
+        await fetchGithubDirect();
+
+        const url = `https://api.github.com/repos/${owner}/${repo}/contents/${FILE_PATH}`;
+        const base64Content = btoa(unescape(encodeURIComponent(serialized)));
+        const body = {
+          message: commitMsg || 'Atualizar usuários e permissões',
+          content: base64Content,
+          branch
+        };
+        if (lastSha) body.sha = lastSha;
+
+        const resp = await fetch(url, {
+          method: 'PUT',
+          headers: {
+            Authorization: `token ${token}`,
+            Accept: 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (!resp.ok) {
+          const errJson = await resp.json().catch(() => ({}));
+          throw new Error(errJson.message || `Erro HTTP ${resp.status} ao gravar no GitHub`);
+        }
+
+        const result = await resp.json();
+        if (result && result.content && result.content.sha) {
+          lastSha = result.content.sha;
+        }
+        return true;
+      }
+
       async function fetchVault() {
-        const ghData = await readFromGithub();
-        if (ghData) {
-          lastRawObject = ghData;
-          localStorage.setItem('users_config_cache', JSON.stringify(ghData));
-          const list = normalizeList(ghData);
-          if (list.length) return { raw: ghData, users: list, sha: lastSha };
+        const directData = await fetchGithubDirect();
+        if (directData) {
+          lastRawObject = directData;
+          localStorage.setItem('users_config_cache', JSON.stringify(directData));
+          const list = normalizeList(directData);
+          if (list.length) return { raw: directData, users: list, sha: lastSha };
+        }
+
+        if (typeof GithubStorage !== 'undefined') {
+          const candidates = ['getFile', 'readFile', 'loadJson', 'fetchFile', 'readJson'];
+          for (const fnName of candidates) {
+            if (typeof GithubStorage[fnName] === 'function') {
+              try {
+                const res = await GithubStorage[fnName](FILE_PATH);
+                if (res) {
+                  if (res.sha) lastSha = res.sha;
+                  const parsed = typeof res.content === 'string'
+                    ? JSON.parse(res.content)
+                    : (res.data || res.content || res);
+                  if (parsed) {
+                    lastRawObject = parsed;
+                    localStorage.setItem('users_config_cache', JSON.stringify(parsed));
+                    const list = normalizeList(parsed);
+                    if (list.length) return { raw: parsed, users: list, sha: lastSha };
+                  }
+                }
+              } catch (e) {}
+            }
+          }
         }
 
         try {
-          const resp = await fetch('./system/users_config.json?t=' + Date.now(), { cache: 'no-store' });
+          const resp = await fetch('./' + FILE_PATH + '?t=' + Date.now(), { cache: 'no-store' });
           if (resp.ok) {
             const parsed = await resp.json();
             if (parsed) {
@@ -767,24 +872,7 @@
           }
         } catch (e) {}
 
-        const globalCandidates = [
-          window.usersConfig,
-          window.USERS_CONFIG,
-          window.allUsers,
-          window.registeredUsers
-        ];
-        for (const cand of globalCandidates) {
-          const list = normalizeList(cand);
-          if (list.length) return { raw: cand, users: list, sha: lastSha };
-        }
-
-        const storageKeys = [
-          'users_config_cache',
-          'users_config',
-          'system_users_config',
-          'app_users',
-          'registered_users'
-        ];
+        const storageKeys = ['users_config_cache', 'users_config', 'system_users_config', 'app_users', 'registered_users'];
         for (const key of storageKeys) {
           try {
             const rawStr = localStorage.getItem(key);
@@ -796,15 +884,7 @@
           } catch (e) {}
         }
 
-        const domUsers = [];
-        document.querySelectorAll('#profiles-container [data-username], #profiles-container button, #profiles-container .profile-item').forEach(el => {
-          const uname = el.getAttribute('data-username') || el.textContent.trim().split('\n')[0].trim();
-          if (uname && !domUsers.some(x => x.username === uname)) {
-            domUsers.push({ username: uname, role: 'aluno', professional: '', specialty: '' });
-          }
-        });
-
-        return { raw: lastRawObject || { users: domUsers }, users: domUsers, sha: lastSha };
+        return { raw: lastRawObject || { users: [] }, users: [], sha: lastSha };
       }
 
       async function saveVault(updatedRaw, commitMsg) {
@@ -813,62 +893,242 @@
 
         localStorage.setItem('users_config_cache', serialized);
         localStorage.setItem('users_config', serialized);
-        if (window.usersConfig && typeof window.usersConfig === 'object') {
-          Object.assign(window.usersConfig, updatedRaw);
-        } else {
-          window.usersConfig = updatedRaw;
-        }
+        localStorage.setItem('system_users_config', serialized);
+        window.usersConfig = updatedRaw;
+        window.USERS_CONFIG = updatedRaw;
 
         if (typeof window.saveUsersConfig === 'function') {
-          await window.saveUsersConfig(updatedRaw);
-          return true;
+          try { await window.saveUsersConfig(updatedRaw); } catch (e) {}
         }
 
-        if (typeof GithubStorage === 'undefined') {
-          throw new Error('GithubStorage não carregado.');
-        }
-
-        const token = localStorage.getItem('github_pat') || localStorage.getItem('gh_token') || (typeof CONFIG !== 'undefined' && CONFIG.GITHUB_TOKEN);
-        if (!token) {
-          throw new Error('Token do GitHub não configurado no aparelho.');
-        }
-
-        if (typeof GithubStorage.saveJson === 'function') {
-          const res = await GithubStorage.saveJson('system/users_config.json', updatedRaw, commitMsg || 'Atualizar usuários');
-          if (res && res.content && res.content.sha) lastSha = res.content.sha;
-          return true;
-        }
-
-        if (typeof GithubStorage.saveFile === 'function') {
-          const res = await GithubStorage.saveFile('system/users_config.json', serialized, commitMsg || 'Atualizar usuários', lastSha);
-          if (res && res.content && res.content.sha) lastSha = res.content.sha;
-          return true;
-        }
-
-        if (typeof GithubStorage.writeFile === 'function') {
-          const res = await GithubStorage.writeFile('system/users_config.json', serialized, commitMsg || 'Atualizar usuários', lastSha);
-          if (res && res.content && res.content.sha) lastSha = res.content.sha;
-          return true;
-        }
-
-        if (typeof GithubStorage.updateFile === 'function') {
-          const res = await GithubStorage.updateFile('system/users_config.json', serialized, commitMsg || 'Atualizar usuários', lastSha);
-          if (res && res.content && res.content.sha) lastSha = res.content.sha;
-          return true;
-        }
-
-        throw new Error('Nenhum método de gravação compatível encontrado em GithubStorage.');
+        await writeGithubDirect(serialized, commitMsg);
+        return true;
       }
 
       function getProfessionals(users) {
         return users.filter(u =>
           u.role === 'professor' ||
-          u.role === 'fisioterapeuta' ||
-          u.role === 'admin'
+          u.role === 'fisioterapeuta'
         );
       }
 
       return { fetchVault, saveVault, normalizeList, getProfessionals };
+    })();
+
+    // CONTROLE DE SESSÃO E SIDEBAR POR PAPEL:
+    // - Admin: fica fixo no próprio perfil (sem lista de troca na barra lateral) + botão "Ver Cadastros do Sistema"
+    // - Professor / Fisio: vê na barra lateral APENAS seus próprios alunos cadastrados
+    // - Aluno: vê apenas a própria conta
+    const AuthSyncBridge = (() => {
+      let isRenderingSidebar = false;
+
+      function getLoggedInfo() {
+        const titleEl = document.getElementById('header-user-title');
+        const badgeEl = document.getElementById('header-role-badge');
+        const username = titleEl ? titleEl.textContent.trim() : '';
+        const role = badgeEl ? badgeEl.textContent.trim().toLowerCase() : 'deslogado';
+        return { username, role };
+      }
+
+      async function renderRoleScopedSidebar(loggedUsername, loggedRole) {
+        if (isRenderingSidebar) return;
+        isRenderingSidebar = true;
+
+        try {
+          const profilesWrap = document.getElementById('profiles-wrapper-section');
+          const profilesContainer = document.getElementById('profiles-container');
+          const countEl = document.getElementById('teacher-students-count');
+          if (!profilesWrap || !profilesContainer) return;
+
+          // Admin e Aluno NÃO exibem lista de troca de perfis na barra lateral
+          if (loggedRole !== 'professor' && loggedRole !== 'fisioterapeuta') {
+            profilesWrap.style.display = 'none';
+            profilesContainer.innerHTML = '';
+            return;
+          }
+
+          // Professor / Fisioterapeuta vê apenas os alunos vinculados a ele
+          const { users } = await UsersRepository.fetchVault();
+          const myStudents = users.filter(u =>
+            u.role === 'aluno' &&
+            (u.professional || u.assignedProfessional || '').trim().toLowerCase() === loggedUsername.toLowerCase()
+          );
+
+          profilesWrap.style.display = 'block';
+          if (countEl) {
+            countEl.textContent = `${myStudents.length} ${myStudents.length === 1 ? 'aluno' : 'alunos'}`;
+          }
+
+          if (!myStudents.length) {
+            profilesContainer.innerHTML = `
+              <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-[11px] app-text-secondary">
+                Nenhum aluno vinculado a <strong>${loggedUsername}</strong> ainda.
+              </div>
+            `;
+            return;
+          }
+
+          profilesContainer.innerHTML = myStudents.map(st => `
+            <button type="button" onclick="AuthSyncBridge.selectStudentProfile('${st.username}')" class="drawer-btn justify-between cursor-pointer">
+              <span class="font-extrabold truncate">${st.username}</span>
+              <span class="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/35 text-brandCyan shrink-0">ALUNO</span>
+            </button>
+          `).join('');
+        } finally {
+          isRenderingSidebar = false;
+        }
+      }
+
+      function selectStudentProfile(studentUsername) {
+        if (typeof window.switchProfile === 'function') {
+          window.switchProfile(studentUsername);
+        } else if (typeof window.selectProfile === 'function') {
+          window.selectProfile(studentUsername);
+        } else if (typeof window.loadUserWorkout === 'function') {
+          window.loadUserWorkout(studentUsername);
+        }
+        AppUI.toggleDrawer(false);
+        AppUI.notify(`Visualizando ficha de ${studentUsername}`);
+      }
+
+      function applyRoleToRuntime(username, role) {
+        const cleanRole = (role || 'aluno').toLowerCase();
+
+        ['active_session', 'saved_session_user', 'current_user'].forEach(key => {
+          try {
+            const raw = localStorage.getItem(key) || sessionStorage.getItem(key);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === 'object' && (parsed.username || parsed.user || '').toLowerCase() === username.toLowerCase()) {
+                parsed.role = cleanRole;
+                if (localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(parsed));
+                if (sessionStorage.getItem(key)) sessionStorage.setItem(key, JSON.stringify(parsed));
+              }
+            }
+          } catch (e) {}
+        });
+
+        if (window.currentUser && typeof window.currentUser === 'object') {
+          if ((window.currentUser.username || window.currentUser.user || '').toLowerCase() === username.toLowerCase()) {
+            window.currentUser.role = cleanRole;
+          }
+        }
+
+        const titleEl = document.getElementById('header-user-title');
+        const badgeEl = document.getElementById('header-role-badge');
+        const adminSec = document.getElementById('admin-actions-section');
+        const profSec = document.getElementById('prof-actions-section');
+        const addBtn = document.getElementById('btn-add-ex');
+
+        if (titleEl && titleEl.textContent.trim().toLowerCase() === username.toLowerCase()) {
+          if (badgeEl) badgeEl.textContent = cleanRole.toUpperCase();
+          if (adminSec) adminSec.style.display = cleanRole === 'admin' ? 'block' : 'none';
+          if (profSec) profSec.style.display = (cleanRole === 'professor' || cleanRole === 'fisioterapeuta') ? 'block' : 'none';
+          if (addBtn) addBtn.style.display = (cleanRole === 'admin' || cleanRole === 'professor' || cleanRole === 'fisioterapeuta') ? 'flex' : 'none';
+          renderRoleScopedSidebar(username, cleanRole);
+          if (typeof SessionGuard !== 'undefined') SessionGuard.syncVisibility();
+        }
+      }
+
+      async function syncNow() {
+        const { username } = getLoggedInfo();
+        if (!username || username.toLowerCase() === 'visitante') return;
+
+        const { users } = await UsersRepository.fetchVault();
+        const found = users.find(u => u.username.toLowerCase() === username.toLowerCase());
+        if (found && found.role) {
+          applyRoleToRuntime(found.username, found.role);
+        } else {
+          const { role } = getLoggedInfo();
+          renderRoleScopedSidebar(username, role);
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const container = document.getElementById('profiles-container');
+        if (container) {
+          const obs = new MutationObserver(() => {
+            const { username, role } = getLoggedInfo();
+            if (!username || username.toLowerCase() === 'visitante') return;
+            if (role !== 'professor' && role !== 'fisioterapeuta') {
+              const wrap = document.getElementById('profiles-wrapper-section');
+              if (wrap) wrap.style.display = 'none';
+              if (container.innerHTML !== '') container.innerHTML = '';
+            }
+          });
+          obs.observe(container, { childList: true });
+        }
+
+        setTimeout(syncNow, 500);
+        setTimeout(syncNow, 1500);
+      });
+
+      return { syncNow, applyRoleToRuntime, renderRoleScopedSidebar, selectStudentProfile };
+    })();
+
+    // MODAL DE CONSULTA DE CADASTROS DO SISTEMA (PARA O ADMIN)
+    const SystemDirectory = (() => {
+      async function openModal() {
+        AppUI.toggleDrawer(false);
+        const modal = document.getElementById('system-directory-modal');
+        const listEl = document.getElementById('system-directory-list');
+        const badgeEl = document.getElementById('directory-total-badge');
+        if (!modal || !listEl) return;
+
+        listEl.innerHTML = '<p class="text-xs app-text-secondary">Carregando cadastros...</p>';
+        modal.classList.add('active');
+        modal.style.display = 'flex';
+
+        const { users } = await UsersRepository.fetchVault();
+        if (badgeEl) {
+          badgeEl.textContent = `${users.length} ${users.length === 1 ? 'usuário' : 'usuários'}`;
+        }
+
+        if (!users.length) {
+          listEl.innerHTML = '<p class="text-xs app-text-muted">Nenhum cadastro encontrado no sistema.</p>';
+          return;
+        }
+
+        listEl.innerHTML = users.map(u => {
+          const roleUpper = (u.role || 'aluno').toUpperCase();
+          const roleColor = u.role === 'admin'
+            ? 'text-brandCyan border-cyan-500/40 bg-cyan-500/15'
+            : (u.role === 'professor' || u.role === 'fisioterapeuta'
+              ? 'text-brandLime border-lime-500/40 bg-lime-500/15'
+              : 'app-text-secondary border-white/15 bg-white/5');
+
+          const subLine = u.role === 'aluno'
+            ? `Profissional: ${u.professional || 'Não vinculado'}`
+            : (u.specialty ? `Especialidade: ${u.specialty}` : 'Acesso individual');
+
+          return `
+            <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="block text-xs font-black app-text-primary truncate">${u.username}</span>
+                <span class="block text-[10px] font-semibold app-text-secondary truncate mt-0.5">${subLine}</span>
+              </div>
+              <span class="shrink-0 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md border ${roleColor}">
+                ${roleUpper}
+              </span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('system-directory-modal');
+        if (modal) {
+          modal.classList.remove('active');
+          modal.style.display = 'none';
+        }
+      }
+
+      function openPermissionsFromDirectory() {
+        closeModal();
+        PermissionManager.openModal();
+      }
+
+      return { openModal, closeModal, openPermissionsFromDirectory };
     })();
   </script>
 
@@ -1332,14 +1592,12 @@
         const profs = UsersRepository.getProfessionals(users);
 
         if (!profs.length) {
-          selectEl.innerHTML = '<option value="Gabriel">Gabriel (Administrador / Responsável)</option>';
+          selectEl.innerHTML = '<option value="">Nenhum professor/fisio cadastrado</option>';
           return;
         }
 
         selectEl.innerHTML = profs.map(p => {
-          const roleName = p.role === 'fisioterapeuta'
-            ? 'Fisioterapeuta'
-            : (p.role === 'professor' ? 'Personal / Professor' : 'Admin');
+          const roleName = p.role === 'fisioterapeuta' ? 'Fisioterapeuta' : 'Personal / Professor';
           return `<option value="${p.username}">${p.username} — ${roleName}</option>`;
         }).join('');
       }
@@ -1452,7 +1710,7 @@
         if (userEl) userEl.value = '';
         if (passEl) passEl.value = '';
         if (specEl) specEl.value = '';
-        if (typeof loadProfilesList === 'function') loadProfilesList();
+        AuthSyncBridge.syncNow();
         closeModal();
 
         const extra = (role === 'aluno' && professional) ? ` • Prof: ${professional}` : '';
@@ -1491,6 +1749,7 @@
           ? forceState
           : !overlay.classList.contains('active');
         overlay.classList.toggle('active', willOpen);
+        if (willOpen) AuthSyncBridge.syncNow();
       }
 
       function switchTab(tab) {
@@ -1696,6 +1955,7 @@
         const adminSec = document.getElementById('admin-actions-section');
         const profSec = document.getElementById('prof-actions-section');
         const studentFaceBtn = document.getElementById('btn-student-faceid');
+        const badgeText = (document.getElementById('header-role-badge')?.textContent || '').trim().toLowerCase();
 
         if (lockedScreen) lockedScreen.style.display = loggedIn ? 'none' : 'flex';
         if (workspace) workspace.style.display = loggedIn ? 'block' : 'none';
@@ -1710,8 +1970,11 @@
         }
         if (accountSection) accountSection.style.display = loggedIn ? 'block' : 'none';
 
+        const isTeacherOrPhysio = loggedIn && (badgeText === 'professor' || badgeText === 'fisioterapeuta');
         const isStaff = (adminSec && adminSec.style.display !== 'none') || (profSec && profSec.style.display !== 'none');
-        if (profilesWrap) profilesWrap.style.display = (loggedIn && isStaff) ? 'block' : 'none';
+
+        // Somente Professor ou Fisioterapeuta vê a lista de seus alunos na barra lateral
+        if (profilesWrap) profilesWrap.style.display = isTeacherOrPhysio ? 'block' : 'none';
         if (studentFaceBtn) studentFaceBtn.style.display = isStaff ? 'none' : 'flex';
 
         if (dot) {
@@ -1773,10 +2036,11 @@
           AppUI.notify('Bem-vindo, ' + username + '!');
         }
 
-        setTimeout(() => {
+        setTimeout(async () => {
+          await AuthSyncBridge.syncNow();
           safeSync();
           ExerciseLibrary.injectVideoButtonsInCards();
-        }, 160);
+        }, 220);
       }
 
       async function biometricLogin() {
@@ -1784,10 +2048,11 @@
         localStorage.removeItem('user_explicit_logout');
         if (typeof window.performBiometricLogin === 'function') {
           await window.performBiometricLogin();
-          setTimeout(() => {
+          setTimeout(async () => {
+            await AuthSyncBridge.syncNow();
             safeSync();
             ExerciseLibrary.injectVideoButtonsInCards();
-          }, 180);
+          }, 240);
         } else {
           AppUI.notify('Face ID não configurado neste dispositivo.');
         }
@@ -1881,6 +2146,7 @@
         userSelect.innerHTML = '<option value="">Carregando usuários...</option>';
         modal.classList.add('active');
         modal.style.display = 'flex';
+        if (window.lucide) lucide.createIcons();
 
         try {
           const { users } = await UsersRepository.fetchVault();
@@ -1949,7 +2215,7 @@
         const roleSelect = document.getElementById('perm-role-select');
         const profSelect = document.getElementById('perm-professional-select');
         const specInput = document.getElementById('perm-specialty-input');
-        const saveBtn = document.querySelector('#edit-role-modal .modal-btn-primary');
+        const saveBtn = document.getElementById('btn-save-perm');
         if (!userSelect || !roleSelect || !userSelect.value) return;
 
         const targetUser = userSelect.value.trim();
@@ -1994,8 +2260,9 @@
           }
 
           await UsersRepository.saveVault(updatedVault, `Atualizar permissão de ${targetUser} para ${newRole}`);
+          AuthSyncBridge.applyRoleToRuntime(targetUser, newRole);
+          await AuthSyncBridge.syncNow();
 
-          if (typeof loadProfilesList === 'function') await loadProfilesList();
           AppUI.notify(`Permissão de ${targetUser} salva como ${newRole.toUpperCase()}!`);
           closeModal();
         } catch (err) {
@@ -2008,7 +2275,59 @@
         }
       }
 
-      return { openModal, closeModal, onUserChange, onRoleChange, save };
+      async function deleteUser() {
+        const userSelect = document.getElementById('perm-user-select');
+        const delBtn = document.getElementById('btn-delete-user');
+        if (!userSelect || !userSelect.value) return;
+
+        const targetUser = userSelect.value.trim();
+        const activeUser = (document.getElementById('header-user-title')?.textContent || '').trim();
+
+        if (activeUser && activeUser.toLowerCase() === targetUser.toLowerCase()) {
+          AppUI.notify('Você não pode excluir o próprio usuário logado.');
+          return;
+        }
+
+        const confirmed = window.confirm(`Tem certeza que deseja excluir permanentemente o usuário "${targetUser}"?`);
+        if (!confirmed) return;
+
+        if (delBtn) {
+          delBtn.disabled = true;
+          delBtn.querySelector('span').textContent = 'Excluindo...';
+        }
+
+        try {
+          const { raw } = await UsersRepository.fetchVault();
+          let updatedVault = raw && typeof raw === 'object' ? JSON.parse(JSON.stringify(raw)) : { users: [] };
+
+          if (Array.isArray(updatedVault)) {
+            updatedVault = updatedVault.filter(u => (u.username || u.name || u.user || '').toLowerCase() !== targetUser.toLowerCase());
+          } else if (Array.isArray(updatedVault.users)) {
+            updatedVault.users = updatedVault.users.filter(u => (u.username || u.name || u.user || '').toLowerCase() !== targetUser.toLowerCase());
+          } else {
+            Object.keys(updatedVault).forEach(k => {
+              if (k.toLowerCase() === targetUser.toLowerCase()) {
+                delete updatedVault[k];
+              }
+            });
+          }
+
+          await UsersRepository.saveVault(updatedVault, `Excluir usuário ${targetUser}`);
+          await AuthSyncBridge.syncNow();
+
+          AppUI.notify(`Usuário ${targetUser} excluído com sucesso!`);
+          closeModal();
+        } catch (err) {
+          AppUI.notify('Erro ao excluir: ' + (err && err.message ? err.message : 'Verifique o Token GitHub'));
+        } finally {
+          if (delBtn) {
+            delBtn.disabled = false;
+            delBtn.querySelector('span').textContent = 'Excluir Usuário Selecionado';
+          }
+        }
+      }
+
+      return { openModal, closeModal, onUserChange, onRoleChange, save, deleteUser };
     })();
   </script>
 
