@@ -11,13 +11,13 @@
   <meta id="meta-theme-color" name="theme-color" content="#0B0B0D">
 
   <!-- ÍCONE OFICIAL PARA TELA DE INÍCIO DO IPHONE (IOS) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=18">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=18">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=19">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=19">
 
   <!-- FAVICON E MANIFEST PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=18">
-  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=18">
-  <link rel="manifest" href="./manifest.json?v=18">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=19">
+  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=19">
+  <link rel="manifest" href="./manifest.json?v=19">
 
   <!-- APLICAR TEMA ANTES DA RENDERIZAÇÃO PARA EVITAR PISCAR -->
   <script>
@@ -58,7 +58,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="stylesheet" href="css/custom.css?v=18">
+  <link rel="stylesheet" href="css/custom.css?v=19">
 
   <!-- PROTEÇÃO CONTRA CAMADAS INVISÍVEIS BLOQUEANDO TOQUES -->
   <style>
@@ -153,7 +153,7 @@
 
         <div class="flex items-center justify-center">
           <div class="glass-icon-btn w-12 h-12 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src="./assets/apple-touch-icon.png?v=18" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <img src="./assets/apple-touch-icon.png?v=19" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div style="display: none;" class="w-full h-full items-center justify-center text-brandCyan">
               <i data-lucide="activity" class="w-5 h-5"></i>
             </div>
@@ -272,7 +272,7 @@
       <div>
         <div class="flex items-center justify-between pb-3 mb-3 drawer-divider">
           <div class="flex items-center gap-2.5">
-            <img src="./assets/apple-touch-icon.png?v=18" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
+            <img src="./assets/apple-touch-icon.png?v=19" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
             <h2 class="text-sm font-black tracking-tight app-text-primary">Painel do Sistema</h2>
           </div>
           <button type="button" onclick="AppUI.toggleDrawer(false)" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center app-text-secondary cursor-pointer">
@@ -676,12 +676,12 @@
   </div>
 
   <!-- SCRIPTS MODULARES -->
-  <script src="js/config.js?v=18"></script>
-  <script src="js/github-storage.js?v=18"></script>
-  <script src="js/auth.js?v=18"></script>
-  <script src="js/workout.js?v=18"></script>
-  <script src="js/assessment.js?v=18"></script>
-  <script src="js/app.js?v=18"></script>
+  <script src="js/config.js?v=19"></script>
+  <script src="js/github-storage.js?v=19"></script>
+  <script src="js/auth.js?v=19"></script>
+  <script src="js/workout.js?v=19"></script>
+  <script src="js/assessment.js?v=19"></script>
+  <script src="js/app.js?v=19"></script>
 
   <!-- REPOSITÓRIO UNIFICADO DE USUÁRIOS -->
   <script>
@@ -833,7 +833,7 @@
     })();
   </script>
 
-  <!-- BIBLIOTECA DE EXERCÍCIOS EM JSON + LIGHTBOX DE VÍDEO + BOTÃO NOS CARDS -->
+  <!-- BIBLIOTECA DE EXERCÍCIOS EM JSON + LIGHTBOX DE VÍDEO + BOTÃO NO FINAL DAS SÉRIES -->
   <script>
     const ExerciseLibrary = (() => {
       const FILE_PATH = 'system/exercises_library.json';
@@ -947,7 +947,7 @@
         return URL.createObjectURL(file);
       }
 
-      async function openModal() {
+      async function openModal(prefillName) {
         AppUI.toggleDrawer(false);
         const modal = document.getElementById('exercise-library-modal');
         if (!modal) return;
@@ -955,6 +955,11 @@
         modal.style.display = 'flex';
         await loadLibrary();
         renderLibraryList();
+
+        const nameEl = document.getElementById('lib-ex-name');
+        if (nameEl && typeof prefillName === 'string' && prefillName.trim()) {
+          nameEl.value = prefillName.trim();
+        }
       }
 
       function closeModal() {
@@ -1042,7 +1047,7 @@
 
           await persistLibrary();
           renderLibraryList();
-          injectVideoButtonsInCards();
+          refreshAllCardVideoButtons();
 
           if (nameEl) nameEl.value = '';
           if (muscleEl) muscleEl.value = '';
@@ -1066,7 +1071,7 @@
         libraryItems.splice(idx, 1);
         await persistLibrary();
         renderLibraryList();
-        injectVideoButtonsInCards();
+        refreshAllCardVideoButtons();
         AppUI.notify('Exercício removido da biblioteca.');
       }
 
@@ -1157,10 +1162,36 @@
         }
       }
 
+      function extractExerciseName(card) {
+        const explicit = card.getAttribute('data-ex-name');
+        if (explicit) return explicit.trim();
+
+        const candidates = card.querySelectorAll('h2, h3, h4, .exercise-title, [data-ex-name], span, div');
+        for (const el of candidates) {
+          if (el.closest('button') || el.closest('.series-row') || el.closest('.ex-video-footer-wrap')) continue;
+          if (el.children.length > 0) continue;
+          const txt = el.textContent.trim();
+          if (
+            txt.length >= 4 &&
+            txt.length <= 60 &&
+            !/^\d/.test(txt) &&
+            !/^(kg|reps|série|descanso|carga|meta|trocar|remover|adicionar)/i.test(txt)
+          ) {
+            return txt;
+          }
+        }
+        return 'Exercício';
+      }
+
       function findVideoForExerciseName(name) {
         if (!name) return null;
         const clean = name.trim().toLowerCase();
         return libraryItems.find(item => item.videoUrl && item.name.trim().toLowerCase() === clean) || null;
+      }
+
+      function refreshAllCardVideoButtons() {
+        document.querySelectorAll('.ex-video-footer-wrap').forEach(el => el.remove());
+        injectVideoButtonsInCards();
       }
 
       function injectVideoButtonsInCards() {
@@ -1169,35 +1200,45 @@
 
         lists.forEach(list => {
           Array.from(list.children).forEach(card => {
-            if (card.querySelector('.btn-ex-video-lightbox')) return;
+            if (card.querySelector('.ex-video-footer-wrap')) return;
 
-            const heading = card.querySelector('h3, h4, .exercise-title, [data-ex-name]');
-            const rawTitle = heading
-              ? (heading.getAttribute('data-ex-name') || heading.textContent.trim())
-              : '';
-
+            const rawTitle = extractExerciseName(card);
             const matched = findVideoForExerciseName(rawTitle);
             const inlineVideo = card.getAttribute('data-video-url') || (matched && matched.videoUrl) || '';
             const notes = (matched && matched.notes) || '';
+            const hasVideo = Boolean(inlineVideo);
 
-            if (!inlineVideo) return;
+            const footerWrap = document.createElement('div');
+            footerWrap.className = 'ex-video-footer-wrap mt-2.5 pt-2 border-t border-white/10 flex items-center justify-end';
 
-            const actionRow = card.querySelector('.flex.items-center.gap-1, .flex.items-center.gap-1\\.5, .flex.items-center.justify-end');
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.title = 'Ver vídeo demonstrativo';
-            btn.className = 'btn-ex-video-lightbox glass-icon-btn w-8 h-8 rounded-xl flex items-center justify-center text-brandCyan active:scale-95 cursor-pointer shrink-0';
-            btn.innerHTML = '<i data-lucide="play-circle" class="w-4 h-4 stroke-[2.25]"></i>';
+            btn.className = hasVideo
+              ? 'btn-ex-video-lightbox glass-icon-btn px-3 h-8 rounded-xl inline-flex items-center gap-1.5 text-[11px] font-extrabold text-brandCyan border-cyan-400/40 active:scale-95 cursor-pointer'
+              : 'btn-ex-video-lightbox glass-icon-btn px-3 h-8 rounded-xl inline-flex items-center gap-1.5 text-[11px] font-bold app-text-muted opacity-75 hover:opacity-100 active:scale-95 cursor-pointer';
+
+            btn.innerHTML = hasVideo
+              ? '<i data-lucide="play-circle" class="w-3.5 h-3.5 stroke-[2.25]"></i><span>Ver Execução</span>'
+              : '<i data-lucide="video" class="w-3.5 h-3.5 stroke-[2]"></i><span>Sem Vídeo</span>';
+
             btn.addEventListener('click', (e) => {
               e.stopPropagation();
-              openVideo(rawTitle, inlineVideo, notes);
+              if (hasVideo) {
+                openVideo(rawTitle, inlineVideo, notes);
+              } else {
+                const adminSec = document.getElementById('admin-actions-section');
+                const profSec = document.getElementById('prof-actions-section');
+                const canEdit = (adminSec && adminSec.style.display !== 'none') || (profSec && profSec.style.display !== 'none');
+                if (canEdit) {
+                  openModal(rawTitle);
+                } else {
+                  AppUI.notify('Este exercício ainda não possui vídeo cadastrado.');
+                }
+              }
             });
 
-            if (actionRow) {
-              actionRow.prepend(btn);
-            } else {
-              card.appendChild(btn);
-            }
+            footerWrap.appendChild(btn);
+            card.appendChild(footerWrap);
             addedAny = true;
           });
         });
@@ -1234,7 +1275,8 @@
         openVideo,
         openVideoByIndex,
         closeVideo,
-        injectVideoButtonsInCards
+        injectVideoButtonsInCards,
+        refreshAllCardVideoButtons
       };
     })();
   </script>
