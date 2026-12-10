@@ -21,8 +21,8 @@
     },
     {
       "username": "Leticia",
-      "role": "aluno",
-      "specialty": "",
+      "role": "admin",
+      "specialty": "Gestor Master",
       "createdBy": "Gabriel",
       "vault": {
         "cipher": "PBKDF2-AES-256-GCM",
