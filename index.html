@@ -11,13 +11,13 @@
   <meta id="meta-theme-color" name="theme-color" content="#0B0B0D">
 
   <!-- ÍCONE OFICIAL PARA TELA DE INÍCIO DO IPHONE (IOS) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=21">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=21">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=22">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=22">
 
   <!-- FAVICON E MANIFEST PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=21">
-  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=21">
-  <link rel="manifest" href="./manifest.json?v=21">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=22">
+  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=22">
+  <link rel="manifest" href="./manifest.json?v=22">
 
   <!-- APLICAR TEMA ANTES DA RENDERIZAÇÃO PARA EVITAR PISCAR -->
   <script>
@@ -58,9 +58,9 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="stylesheet" href="css/custom.css?v=21">
+  <link rel="stylesheet" href="css/custom.css?v=22">
 
-  <!-- PROTEÇÃO CONTRA CAMADAS INVISÍVEIS BLOQUEANDO TOQUES -->
+  <!-- PROTEÇÃO CONTRA CAMADAS INVISÍVEIS E ESTILO COMPACTO DAS ABAS SEMANAIS -->
   <style>
     .modal-overlay:not(.active):not([style*="display: flex"]),
     .drawer-overlay:not(.active),
@@ -74,6 +74,18 @@
     .rest-alert-overlay.active {
       pointer-events: auto !important;
       visibility: visible !important;
+    }
+    #main-nav-dock .nav-pill {
+      padding-left: 0.25rem !important;
+      padding-right: 0.25rem !important;
+      font-size: 10px !important;
+      letter-spacing: 0.02em !important;
+      white-space: nowrap !important;
+    }
+    @media (min-width: 640px) {
+      #main-nav-dock .nav-pill {
+        font-size: 11px !important;
+      }
     }
   </style>
 </head>
@@ -153,7 +165,7 @@
 
         <div class="flex items-center justify-center">
           <div class="glass-icon-btn w-12 h-12 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src="./assets/apple-touch-icon.png?v=21" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <img src="./assets/apple-touch-icon.png?v=22" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div style="display: none;" class="w-full h-full items-center justify-center text-brandCyan">
               <i data-lucide="activity" class="w-5 h-5"></i>
             </div>
@@ -171,12 +183,16 @@
         </div>
       </div>
 
-      <!-- DOCK DE NAVEGAÇÃO EM LIQUID GLASS SUAVE -->
-      <nav id="main-nav-dock" class="glass-dock grid grid-cols-4 gap-1 p-1 rounded-2xl">
-        <button type="button" class="nav-pill active cursor-pointer" data-target="A" onclick="AppUI.switchTab('A')">TREINO A</button>
-        <button type="button" class="nav-pill cursor-pointer" data-target="B" onclick="AppUI.switchTab('B')">TREINO B</button>
-        <button type="button" class="nav-pill cursor-pointer" data-target="C" onclick="AppUI.switchTab('C')">TREINO C</button>
-        <button type="button" class="nav-pill cursor-pointer" data-target="EVAL" onclick="AppUI.switchTab('EVAL')">AVALIAÇÃO</button>
+      <!-- DOCK DE NAVEGAÇÃO SEMANAL (SEG A DOM + AVALIAÇÃO) -->
+      <nav id="main-nav-dock" class="glass-dock grid grid-cols-8 gap-0.5 p-1 rounded-2xl">
+        <button type="button" class="nav-pill active cursor-pointer" data-target="SEG" onclick="AppUI.switchTab('SEG')">SEG</button>
+        <button type="button" class="nav-pill cursor-pointer" data-target="TER" onclick="AppUI.switchTab('TER')">TER</button>
+        <button type="button" class="nav-pill cursor-pointer" data-target="QUA" onclick="AppUI.switchTab('QUA')">QUA</button>
+        <button type="button" class="nav-pill cursor-pointer" data-target="QUI" onclick="AppUI.switchTab('QUI')">QUI</button>
+        <button type="button" class="nav-pill cursor-pointer" data-target="SEX" onclick="AppUI.switchTab('SEX')">SEX</button>
+        <button type="button" class="nav-pill cursor-pointer" data-target="SAB" onclick="AppUI.switchTab('SAB')">SÁB</button>
+        <button type="button" class="nav-pill cursor-pointer" data-target="DOM" onclick="AppUI.switchTab('DOM')">DOM</button>
+        <button type="button" class="nav-pill cursor-pointer" data-target="EVAL" onclick="AppUI.switchTab('EVAL')">AVAL.</button>
       </nav>
     </div>
   </header>
@@ -213,6 +229,15 @@
 
       <!-- CONTEÚDO PROTEGIDO (EXIBIDO APENAS APÓS LOGIN) -->
       <div id="authenticated-workspace" style="display: none;">
+        <!-- INDICADOR DE ALUNO EM EDIÇÃO (QUANDO PROFESSOR ABRE UM ALUNO) -->
+        <div id="editing-student-banner" style="display: none;" class="mb-2.5 px-3.5 py-2 rounded-2xl bg-cyan-500/12 border border-cyan-500/35 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <i data-lucide="user-check" class="w-4 h-4 text-brandCyan shrink-0"></i>
+            <span class="text-xs font-extrabold app-text-primary truncate">Editando ficha de: <strong id="editing-student-name" class="text-brandCyan"></strong></span>
+          </div>
+          <button type="button" onclick="WeeklyWorkoutManager.saveCurrentUserWorkout()" class="text-[11px] font-black text-brandCyan underline shrink-0 cursor-pointer">Salvar Ficha</button>
+        </div>
+
         <!-- PAINEL DE MÉTRICAS LIQUID GLASS SUAVE -->
         <div id="workout-kpi-strip" class="grid grid-cols-2 gap-2.5 mb-3">
           <div class="luminous-card rounded-2xl p-3 flex items-center gap-3">
@@ -235,17 +260,28 @@
               <span id="stat-volume" class="text-xs font-black app-text-primary">0 kg</span>
             </div>
             <div class="mt-1.5 pt-1.5 kpi-divider flex items-center justify-between gap-1">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider app-text-muted">Foco</span>
-              <span id="stat-focus" class="text-[11px] font-extrabold accent-text-active truncate">Costas / Bíceps</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider app-text-muted">Dia</span>
+              <span id="stat-focus" class="text-[11px] font-extrabold accent-text-active truncate">Segunda-feira</span>
             </div>
           </div>
         </div>
 
-        <!-- VIEWS DE TREINO -->
+        <!-- VIEWS DE TREINO SEMANAL (SEG A DOM) -->
         <div id="view-workout">
-          <section id="tab-A" class="tab-view active"><div id="list-A" class="responsive-cards-grid"></div></section>
-          <section id="tab-B" class="tab-view"><div id="list-B" class="responsive-cards-grid"></div></section>
-          <section id="tab-C" class="tab-view"><div id="list-C" class="responsive-cards-grid"></div></section>
+          <section id="tab-SEG" class="tab-view active"><div id="list-SEG" class="responsive-cards-grid"></div></section>
+          <section id="tab-TER" class="tab-view"><div id="list-TER" class="responsive-cards-grid"></div></section>
+          <section id="tab-QUA" class="tab-view"><div id="list-QUA" class="responsive-cards-grid"></div></section>
+          <section id="tab-QUI" class="tab-view"><div id="list-QUI" class="responsive-cards-grid"></div></section>
+          <section id="tab-SEX" class="tab-view"><div id="list-SEX" class="responsive-cards-grid"></div></section>
+          <section id="tab-SAB" class="tab-view"><div id="list-SAB" class="responsive-cards-grid"></div></section>
+          <section id="tab-DOM" class="tab-view"><div id="list-DOM" class="responsive-cards-grid"></div></section>
+
+          <!-- CONTAINERS OCULTOS DE COMPATIBILIDADE COM JS/WORKOUT.JS LEGADO -->
+          <div style="display: none;" aria-hidden="true">
+            <div id="list-A"></div>
+            <div id="list-B"></div>
+            <div id="list-C"></div>
+          </div>
         </div>
 
         <!-- VIEW DE AVALIAÇÃO FÍSICA -->
@@ -272,7 +308,7 @@
       <div>
         <div class="flex items-center justify-between pb-3 mb-3 drawer-divider">
           <div class="flex items-center gap-2.5">
-            <img src="./assets/apple-touch-icon.png?v=21" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
+            <img src="./assets/apple-touch-icon.png?v=22" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
             <h2 class="text-sm font-black tracking-tight app-text-primary">Painel do Sistema</h2>
           </div>
           <button type="button" onclick="AppUI.toggleDrawer(false)" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center app-text-secondary cursor-pointer">
@@ -587,10 +623,12 @@
     </div>
   </div>
 
-  <!-- MODAL: CADASTRAR USUÁRIO (COM NÍVEL DE ACESSO + ESCOLHA DO PROFISSIONAL PARA ALUNO) -->
+  <!-- MODAL: CADASTRAR USUÁRIO (FICHA INICIAL ZERADA PARA O PROFISSIONAL MONTAR) -->
   <div id="register-user-modal" class="modal-overlay" onclick="UserRegistration.closeModal()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 id="register-modal-title" class="text-base font-black app-text-primary mb-3">Cadastrar Novo Usuário</h3>
+      <h3 id="register-modal-title" class="text-base font-black app-text-primary mb-1">Cadastrar Novo Usuário</h3>
+      <p class="text-[11px] app-text-secondary mb-3">A conta será criada com a ficha semanal zerada para montagem personalizada.</p>
+
       <form onsubmit="event.preventDefault(); UserRegistration.submit();" autocomplete="off">
         <label class="block text-xs font-bold app-text-secondary mb-1">Nome de Usuário *</label>
         <input type="text" id="reg-username" autocapitalize="none" class="field-input mb-2.5" placeholder="Ex: JoaoSilva" required>
@@ -619,7 +657,7 @@
           <input type="text" id="reg-specialty" class="field-input" placeholder="Ex: Fisioterapia Esportiva / Personal">
         </div>
 
-        <button type="submit" id="btn-confirm-reg-user" class="modal-btn-primary cursor-pointer">Cadastrar e Salvar Usuário</button>
+        <button type="submit" id="btn-confirm-reg-user" class="modal-btn-primary cursor-pointer">Cadastrar com Ficha Zerada</button>
         <button type="button" onclick="UserRegistration.closeModal()" class="modal-btn-ghost cursor-pointer">Cancelar</button>
       </form>
     </div>
@@ -661,20 +699,37 @@
     </div>
   </div>
 
-  <!-- MODAL: ADICIONAR EXERCÍCIO NA FICHA -->
+  <!-- MODAL: ADICIONAR EXERCÍCIO NO DIA DA SEMANA -->
   <div id="add-modal" class="modal-overlay" style="z-index: 110;" onclick="AppUI.closeAddExercise()">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 id="add-modal-title" class="text-base font-black app-text-primary mb-3">Adicionar Exercício à Ficha</h3>
-      <form onsubmit="event.preventDefault(); if (typeof confirmAddExercise === 'function') confirmAddExercise();">
+      <h3 id="add-modal-title" class="text-base font-black app-text-primary mb-3">Adicionar Exercício</h3>
+      <form onsubmit="event.preventDefault(); WeeklyWorkoutManager.confirmAddExercise();">
+        <div class="mb-2.5">
+          <label class="block text-[11px] font-bold app-text-secondary mb-1">Dia da Semana:</label>
+          <select id="new-ex-day" class="field-input">
+            <option value="SEG">Segunda-feira (SEG)</option>
+            <option value="TER">Terça-feira (TER)</option>
+            <option value="QUA">Quarta-feira (QUA)</option>
+            <option value="QUI">Quinta-feira (QUI)</option>
+            <option value="SEX">Sexta-feira (SEX)</option>
+            <option value="SAB">Sábado (SÁB)</option>
+            <option value="DOM">Domingo (DOM)</option>
+          </select>
+        </div>
+
         <div id="library-quick-pick-box" class="mb-2.5" style="display: none;">
           <label class="block text-[11px] font-bold app-text-secondary mb-1">Escolher da Biblioteca Cadastrada:</label>
           <select id="library-quick-pick" onchange="ExerciseLibrary.fillAddModalFromLibrary()" class="field-input"></select>
         </div>
-        <input type="text" id="new-ex-name" class="field-input mb-2.5" placeholder="Nome do Exercício" required>
-        <input type="text" id="new-ex-weight" class="field-input mb-2.5" placeholder="Carga Inicial (ex: 40 kg)">
-        <input type="text" id="new-ex-reps" class="field-input mb-2.5" placeholder="Meta de Repetições (ex: 8-12)" value="8-12">
+
+        <input type="text" id="new-ex-name" class="field-input mb-2.5" placeholder="Nome do Exercício *" required>
+        <div class="grid grid-cols-3 gap-2 mb-2.5">
+          <input type="number" id="new-ex-sets" class="field-input" placeholder="Séries (3)" value="3" min="1" max="10">
+          <input type="text" id="new-ex-reps" class="field-input" placeholder="Reps (8-12)" value="8-12">
+          <input type="text" id="new-ex-weight" class="field-input" placeholder="Carga (kg)">
+        </div>
         <input type="url" id="new-ex-video" class="field-input mb-3" placeholder="Link do Vídeo Demonstrativo (Opcional)">
-        <button type="submit" id="btn-confirm-add-ex" class="modal-btn-primary cursor-pointer">Adicionar à Ficha</button>
+        <button type="submit" id="btn-confirm-add-ex" class="modal-btn-primary cursor-pointer">Adicionar ao Dia</button>
         <button type="button" onclick="AppUI.closeAddExercise()" class="modal-btn-ghost cursor-pointer">Cancelar</button>
       </form>
     </div>
@@ -700,12 +755,12 @@
   </div>
 
   <!-- SCRIPTS MODULARES -->
-  <script src="js/config.js?v=21"></script>
-  <script src="js/github-storage.js?v=21"></script>
-  <script src="js/auth.js?v=21"></script>
-  <script src="js/workout.js?v=21"></script>
-  <script src="js/assessment.js?v=21"></script>
-  <script src="js/app.js?v=21"></script>
+  <script src="js/config.js?v=22"></script>
+  <script src="js/github-storage.js?v=22"></script>
+  <script src="js/auth.js?v=22"></script>
+  <script src="js/workout.js?v=22"></script>
+  <script src="js/assessment.js?v=22"></script>
+  <script src="js/app.js?v=22"></script>
 
   <!-- REPOSITÓRIO UNIFICADO DE USUÁRIOS + CONTROLE DE PERFIS POR PAPEL -->
   <script>
@@ -912,13 +967,458 @@
         );
       }
 
-      return { fetchVault, saveVault, normalizeList, getProfessionals };
+      return { fetchVault, saveVault, normalizeList, getProfessionals, getRepoConfig };
     })();
 
-    // CONTROLE DE SESSÃO E SIDEBAR POR PAPEL:
-    // - Admin: fica fixo no próprio perfil (sem lista de troca na barra lateral) + botão "Ver Cadastros do Sistema"
-    // - Professor / Fisio: vê na barra lateral APENAS seus próprios alunos cadastrados
-    // - Aluno: vê apenas a própria conta
+    // GERENCIADOR SEMANAL DE TREINOS (SEG A DOM) COM MIGRAÇÃO SEGURA DE A/B/C E FICHAS ZERADAS PARA NOVOS USUÁRIOS
+    const WeeklyWorkoutManager = (() => {
+      const DAYS = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB', 'DOM'];
+      const DAY_LABELS = {
+        SEG: 'Segunda-feira',
+        TER: 'Terça-feira',
+        QUA: 'Quarta-feira',
+        QUI: 'Quinta-feira',
+        SEX: 'Sexta-feira',
+        SAB: 'Sábado',
+        DOM: 'Domingo'
+      };
+      const PROTECTED_USERS = ['gabriel', 'leticia'];
+
+      let activeDay = 'SEG';
+      let targetUsername = '';
+      let currentPlan = createEmptyPlan();
+      let currentSha = null;
+
+      function createEmptyPlan() {
+        return {
+          SEG: [], TER: [], QUA: [], QUI: [], SEX: [], SAB: [], DOM: [],
+          A: [], B: [], C: []
+        };
+      }
+
+      function slugifyUser(name) {
+        return String(name || '')
+          .trim()
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9_-]+/g, '_');
+      }
+
+      function getCandidatePaths(username) {
+        const raw = String(username || '').trim();
+        const lower = raw.toLowerCase();
+        const slug = slugifyUser(raw);
+        const cap = lower ? lower.charAt(0).toUpperCase() + lower.slice(1) : '';
+        return Array.from(new Set([
+          `data/workouts/${lower}.json`,
+          `data/workouts/${raw}.json`,
+          `data/workouts/${slug}.json`,
+          `data/${lower}/workout.json`,
+          `data/${raw}/workout.json`,
+          `workouts/${lower}.json`,
+          `workouts/${raw}.json`,
+          `users/${lower}/workout.json`,
+          `users/${cap}/workout.json`
+        ]));
+      }
+
+      async function readGithubJson(path) {
+        const { token, owner, repo, branch } = UsersRepository.getRepoConfig();
+        if (token) {
+          try {
+            const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${branch}&t=${Date.now()}`;
+            const resp = await fetch(url, {
+              headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' },
+              cache: 'no-store'
+            });
+            if (resp.ok) {
+              const data = await resp.json();
+              if (data.content) {
+                const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
+                return { json: JSON.parse(decoded), sha: data.sha, path };
+              }
+            }
+          } catch (e) {}
+        }
+
+        try {
+          const resp = await fetch(`./${path}?t=${Date.now()}`, { cache: 'no-store' });
+          if (resp.ok) {
+            return { json: await resp.json(), sha: null, path };
+          }
+        } catch (e) {}
+
+        return null;
+      }
+
+      async function writeGithubJson(path, dataObj, commitMsg, knownSha) {
+        const { token, owner, repo, branch } = UsersRepository.getRepoConfig();
+        if (!token) throw new Error('Token do GitHub não configurado.');
+
+        let sha = knownSha || null;
+        if (!sha) {
+          const existing = await readGithubJson(path);
+          if (existing && existing.sha) sha = existing.sha;
+        }
+
+        const serialized = JSON.stringify(dataObj, null, 2);
+        const body = {
+          message: commitMsg || `Atualizar ficha semanal`,
+          content: btoa(unescape(encodeURIComponent(serialized))),
+          branch
+        };
+        if (sha) body.sha = sha;
+
+        const resp = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
+          method: 'PUT',
+          headers: {
+            Authorization: `token ${token}`,
+            Accept: 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (!resp.ok) {
+          const err = await resp.json().catch(() => ({}));
+          throw new Error(err.message || `Erro HTTP ${resp.status}`);
+        }
+
+        const res = await resp.json();
+        return res?.content?.sha || sha;
+      }
+
+      function normalizeWorkoutStructure(raw) {
+        const plan = createEmptyPlan();
+        if (!raw || typeof raw !== 'object') return { plan, migrated: false };
+
+        const src = raw.workouts || raw.plan || raw.days || raw;
+        let hasWeekly = false;
+
+        DAYS.forEach(d => {
+          if (Array.isArray(src[d])) {
+            plan[d] = src[d];
+            if (src[d].length > 0) hasWeekly = true;
+          }
+        });
+
+        ['A', 'B', 'C'].forEach(k => {
+          if (Array.isArray(src[k])) {
+            plan[k] = src[k];
+          }
+        });
+
+        // Se o usuário já tinha treino em A/B/C (ex.: Gabriel e Leticia) e ainda não tinha SEG..DOM,
+        // preserva 100% dos exercícios migrando A -> SEG, B -> TER, C -> QUA (e repetindo QUI/SEX/SAB se houver)
+        let migrated = false;
+        if (!hasWeekly && (plan.A.length || plan.B.length || plan.C.length)) {
+          plan.SEG = JSON.parse(JSON.stringify(plan.A));
+          plan.TER = JSON.parse(JSON.stringify(plan.B));
+          plan.QUA = JSON.parse(JSON.stringify(plan.C));
+          plan.QUI = JSON.parse(JSON.stringify(plan.A));
+          plan.SEX = JSON.parse(JSON.stringify(plan.B));
+          plan.SAB = JSON.parse(JSON.stringify(plan.C));
+          plan.DOM = [];
+          migrated = true;
+        }
+
+        return { plan, migrated };
+      }
+
+      function extractExercisesFromLegacyDom() {
+        const legacyMap = { A: [], B: [], C: [] };
+        ['A', 'B', 'C'].forEach(tab => {
+          const container = document.getElementById('list-' + tab);
+          if (!container) return;
+          Array.from(container.children).forEach(card => {
+            const titleEl = card.querySelector('h2, h3, h4, .exercise-title, [data-ex-name]');
+            const name = (card.getAttribute('data-ex-name') || titleEl?.textContent || '').trim();
+            if (!name) return;
+            const weightEl = card.querySelector('[data-weight], .weight-badge, input[placeholder*="kg"]');
+            const repsEl = card.querySelector('[data-reps], .reps-badge');
+            const setEls = card.querySelectorAll('.series-row, [data-set-index], input[type="checkbox"]');
+            legacyMap[tab].push({
+              name,
+              weight: (weightEl?.textContent || weightEl?.value || '').trim(),
+              reps: (repsEl?.textContent || '8-12').trim(),
+              sets: setEls.length > 0 ? Math.min(setEls.length, 6) : 3,
+              videoUrl: card.getAttribute('data-video-url') || ''
+            });
+          });
+        });
+        return legacyMap;
+      }
+
+      async function initializeEmptyWorkoutForUser(username) {
+        const empty = createEmptyPlan();
+        const path = `data/workouts/${slugifyUser(username)}.json`;
+        localStorage.setItem(`weekly_workout_${slugifyUser(username)}`, JSON.stringify(empty));
+        try {
+          await writeGithubJson(path, empty, `Inicializar ficha zerada para ${username}`, null);
+        } catch (e) {}
+      }
+
+      async function loadForUser(username, isStudentView) {
+        if (!username || username.toLowerCase() === 'visitante') return;
+        targetUsername = username;
+
+        const banner = document.getElementById('editing-student-banner');
+        const bannerName = document.getElementById('editing-student-name');
+        if (banner && bannerName) {
+          banner.style.display = isStudentView ? 'flex' : 'none';
+          bannerName.textContent = username;
+        }
+
+        const localKey = `weekly_workout_${slugifyUser(username)}`;
+        let loaded = null;
+        let loadedPath = `data/workouts/${slugifyUser(username)}.json`;
+
+        for (const p of getCandidatePaths(username)) {
+          const found = await readGithubJson(p);
+          if (found && found.json) {
+            loaded = found.json;
+            currentSha = found.sha;
+            loadedPath = found.path;
+            break;
+          }
+        }
+
+        if (!loaded) {
+          try {
+            const cached = localStorage.getItem(localKey);
+            if (cached) loaded = JSON.parse(cached);
+          } catch (e) {}
+        }
+
+        const isProtected = PROTECTED_USERS.includes(username.trim().toLowerCase());
+
+        // Se ainda não existe arquivo no GitHub mas é usuário protegido (Gabriel / Leticia),
+        // captura qualquer ficha já carregada pelo js/workout.js no DOM ou variáveis globais para nunca perder nada!
+        if (!loaded && isProtected) {
+          const domLegacy = extractExercisesFromLegacyDom();
+          if (domLegacy.A.length || domLegacy.B.length || domLegacy.C.length) {
+            loaded = domLegacy;
+          } else if (window.workoutData && typeof window.workoutData === 'object') {
+            loaded = window.workoutData;
+          }
+        }
+
+        if (!loaded) {
+          currentPlan = createEmptyPlan();
+        } else {
+          const { plan, migrated } = normalizeWorkoutStructure(loaded);
+          currentPlan = plan;
+          if (migrated) {
+            localStorage.setItem(localKey, JSON.stringify(currentPlan));
+            try {
+              currentSha = await writeGithubJson(loadedPath, currentPlan, `Migrar ficha de ${username} para grade semanal (SEG-DOM)`, currentSha);
+            } catch (e) {}
+          }
+        }
+
+        localStorage.setItem(localKey, JSON.stringify(currentPlan));
+        renderAllDays();
+      }
+
+      async function saveCurrentUserWorkout() {
+        if (!targetUsername) return;
+        const localKey = `weekly_workout_${slugifyUser(targetUsername)}`;
+        localStorage.setItem(localKey, JSON.stringify(currentPlan));
+
+        const path = `data/workouts/${slugifyUser(targetUsername)}.json`;
+        try {
+          currentSha = await writeGithubJson(path, currentPlan, `Salvar ficha semanal de ${targetUsername}`, currentSha);
+          AppUI.notify(`Ficha semanal de ${targetUsername} salva!`);
+        } catch (err) {
+          AppUI.notify('Salvo localmente. Configure o Token GitHub para sincronizar na nuvem.');
+        }
+      }
+
+      function renderAllDays() {
+        DAYS.forEach(day => {
+          const container = document.getElementById('list-' + day);
+          if (!container) return;
+
+          const exercises = Array.isArray(currentPlan[day]) ? currentPlan[day] : [];
+          if (!exercises.length) {
+            container.innerHTML = `
+              <div class="luminous-card rounded-3xl p-6 text-center col-span-full">
+                <div class="w-12 h-12 rounded-2xl glass-icon-btn mx-auto mb-3 flex items-center justify-center text-brandCyan">
+                  <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+                </div>
+                <h4 class="text-sm font-black app-text-primary">Nenhum exercício em ${DAY_LABELS[day]}</h4>
+                <p class="text-xs app-text-secondary mt-1 mb-4">Este dia está livre ou aguardando o profissional montar o treino.</p>
+                <button type="button" onclick="AppUI.openAddExercise('${day}')" class="modal-btn-primary max-w-xs mx-auto py-2.5 text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Adicionar Exercício em ${day}</span>
+                </button>
+              </div>
+            `;
+            return;
+          }
+
+          container.innerHTML = exercises.map((ex, idx) => {
+            const setsCount = Number(ex.sets) || (Array.isArray(ex.series) ? ex.series.length : 3);
+            const weightText = ex.weight || ex.carga || 'Livre';
+            const repsText = ex.reps || ex.repeticoes || '8-12';
+            const completedSets = Array.isArray(ex.completedSets) ? ex.completedSets : [];
+
+            const seriesHtml = Array.from({ length: setsCount }).map((_, sIdx) => {
+              const done = completedSets.includes(sIdx);
+              return `
+                <button type="button" onclick="WeeklyWorkoutManager.toggleSet('${day}', ${idx}, ${sIdx})"
+                  class="flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-extrabold transition cursor-pointer ${
+                    done
+                      ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300'
+                      : 'bg-white/5 border-white/10 app-text-primary'
+                  }">
+                  <span>Série ${sIdx + 1}</span>
+                  <span>${repsText} reps • ${weightText}</span>
+                  <i data-lucide="${done ? 'check-circle-2' : 'circle'}" class="w-4 h-4 ${done ? 'text-emerald-400' : 'app-text-muted'}"></i>
+                </button>
+              `;
+            }).join('');
+
+            return `
+              <article class="luminous-card rounded-3xl p-4" data-ex-name="${ex.name}" data-video-url="${ex.videoUrl || ''}">
+                <div class="flex items-start justify-between gap-2 mb-2.5">
+                  <div class="min-w-0">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-brandCyan">${DAY_LABELS[day]}</span>
+                    <h3 class="text-sm font-black app-text-primary leading-snug">${ex.name}</h3>
+                    <p class="text-[11px] font-semibold app-text-secondary mt-0.5">${setsCount} séries • ${repsText} reps • Carga: <strong class="app-text-primary">${weightText}</strong></p>
+                  </div>
+                  <button type="button" onclick="WeeklyWorkoutManager.removeExercise('${day}', ${idx})" title="Remover exercício" class="glass-icon-btn w-8 h-8 rounded-xl flex items-center justify-center text-rose-400 shrink-0 cursor-pointer">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+                <div class="space-y-1.5">${seriesHtml}</div>
+              </article>
+            `;
+          }).join('');
+        });
+
+        updateDayKpis();
+        if (window.lucide) lucide.createIcons();
+        if (typeof ExerciseLibrary !== 'undefined') {
+          ExerciseLibrary.injectVideoButtonsInCards();
+        }
+      }
+
+      function toggleSet(day, exIdx, setIdx) {
+        const list = currentPlan[day];
+        if (!list || !list[exIdx]) return;
+        const ex = list[exIdx];
+        if (!Array.isArray(ex.completedSets)) ex.completedSets = [];
+        const pos = ex.completedSets.indexOf(setIdx);
+        if (pos >= 0) {
+          ex.completedSets.splice(pos, 1);
+        } else {
+          ex.completedSets.push(setIdx);
+          if (typeof WorkoutManager !== 'undefined' && typeof WorkoutManager.startRestTimer === 'function') {
+            WorkoutManager.startRestTimer(60);
+          }
+        }
+        renderAllDays();
+      }
+
+      function updateDayKpis() {
+        const list = Array.isArray(currentPlan[activeDay]) ? currentPlan[activeDay] : [];
+        let totalSets = 0;
+        let doneSets = 0;
+        let totalVol = 0;
+
+        list.forEach(ex => {
+          const setsCount = Number(ex.sets) || 3;
+          const doneCount = Array.isArray(ex.completedSets) ? ex.completedSets.length : 0;
+          const weightNum = parseFloat(String(ex.weight || '0').replace(',', '.').replace(/[^\d.]/g, '')) || 0;
+          const repsNum = parseInt(String(ex.reps || '10').split('-').pop(), 10) || 10;
+
+          totalSets += setsCount;
+          doneSets += doneCount;
+          totalVol += doneCount * weightNum * repsNum;
+        });
+
+        const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
+        const circle = document.getElementById('progress-circle');
+        const pText = document.getElementById('progress-text');
+        const sText = document.getElementById('stat-sets');
+        const vText = document.getElementById('stat-volume');
+        const fText = document.getElementById('stat-focus');
+
+        if (circle) circle.style.strokeDashoffset = String(113.1 - (113.1 * pct) / 100);
+        if (pText) pText.textContent = `${pct}%`;
+        if (sText) sText.textContent = `${doneSets}/${totalSets} séries`;
+        if (vText) vText.textContent = `${Math.round(totalVol)} kg`;
+        if (fText) fText.textContent = DAY_LABELS[activeDay] || activeDay;
+      }
+
+      function setActiveDay(day) {
+        if (DAYS.includes(day)) {
+          activeDay = day;
+          updateDayKpis();
+        }
+      }
+
+      function getActiveDay() {
+        return activeDay;
+      }
+
+      async function confirmAddExercise() {
+        const dayEl = document.getElementById('new-ex-day');
+        const nameEl = document.getElementById('new-ex-name');
+        const setsEl = document.getElementById('new-ex-sets');
+        const repsEl = document.getElementById('new-ex-reps');
+        const weightEl = document.getElementById('new-ex-weight');
+        const videoEl = document.getElementById('new-ex-video');
+
+        const day = (dayEl && DAYS.includes(dayEl.value)) ? dayEl.value : activeDay;
+        const name = nameEl ? nameEl.value.trim() : '';
+        if (!name) return;
+
+        if (!Array.isArray(currentPlan[day])) currentPlan[day] = [];
+        currentPlan[day].push({
+          name,
+          sets: Number(setsEl?.value) || 3,
+          reps: repsEl?.value.trim() || '8-12',
+          weight: weightEl?.value.trim() || 'Livre',
+          videoUrl: videoEl?.value.trim() || '',
+          completedSets: []
+        });
+
+        if (nameEl) nameEl.value = '';
+        if (weightEl) weightEl.value = '';
+        if (videoEl) videoEl.value = '';
+
+        AppUI.closeAddExercise();
+        AppUI.switchTab(day);
+        renderAllDays();
+        await saveCurrentUserWorkout();
+      }
+
+      async function removeExercise(day, idx) {
+        if (!Array.isArray(currentPlan[day])) return;
+        currentPlan[day].splice(idx, 1);
+        renderAllDays();
+        await saveCurrentUserWorkout();
+      }
+
+      return {
+        DAYS,
+        DAY_LABELS,
+        loadForUser,
+        initializeEmptyWorkoutForUser,
+        saveCurrentUserWorkout,
+        renderAllDays,
+        toggleSet,
+        setActiveDay,
+        getActiveDay,
+        confirmAddExercise,
+        removeExercise
+      };
+    })();
+
+    // CONTROLE DE SESSÃO E SIDEBAR POR PAPEL
     const AuthSyncBridge = (() => {
       let isRenderingSidebar = false;
 
@@ -940,14 +1440,12 @@
           const countEl = document.getElementById('teacher-students-count');
           if (!profilesWrap || !profilesContainer) return;
 
-          // Admin e Aluno NÃO exibem lista de troca de perfis na barra lateral
           if (loggedRole !== 'professor' && loggedRole !== 'fisioterapeuta') {
             profilesWrap.style.display = 'none';
             profilesContainer.innerHTML = '';
             return;
           }
 
-          // Professor / Fisioterapeuta vê apenas os alunos vinculados a ele
           const { users } = await UsersRepository.fetchVault();
           const myStudents = users.filter(u =>
             u.role === 'aluno' &&
@@ -979,16 +1477,10 @@
         }
       }
 
-      function selectStudentProfile(studentUsername) {
-        if (typeof window.switchProfile === 'function') {
-          window.switchProfile(studentUsername);
-        } else if (typeof window.selectProfile === 'function') {
-          window.selectProfile(studentUsername);
-        } else if (typeof window.loadUserWorkout === 'function') {
-          window.loadUserWorkout(studentUsername);
-        }
+      async function selectStudentProfile(studentUsername) {
+        await WeeklyWorkoutManager.loadForUser(studentUsername, true);
         AppUI.toggleDrawer(false);
-        AppUI.notify(`Visualizando ficha de ${studentUsername}`);
+        AppUI.notify(`Montando ficha semanal de ${studentUsername}`);
       }
 
       function applyRoleToRuntime(username, role) {
@@ -1042,6 +1534,8 @@
           const { role } = getLoggedInfo();
           renderRoleScopedSidebar(username, role);
         }
+
+        await WeeklyWorkoutManager.loadForUser(username, false);
       }
 
       window.addEventListener('DOMContentLoaded', () => {
@@ -1058,6 +1552,11 @@
           });
           obs.observe(container, { childList: true });
         }
+
+        // Seleciona automaticamente o dia atual da semana ao abrir o app
+        const todayMap = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'];
+        const todayCode = todayMap[new Date().getDay()] || 'SEG';
+        AppUI.switchTab(todayCode);
 
         setTimeout(syncNow, 500);
         setTimeout(syncNow, 1500);
@@ -1494,12 +1993,13 @@
       }
 
       function injectVideoButtonsInCards() {
-        const lists = document.querySelectorAll('#list-A, #list-B, #list-C');
+        const lists = document.querySelectorAll('#list-SEG, #list-TER, #list-QUA, #list-QUI, #list-SEX, #list-SAB, #list-DOM');
         let addedAny = false;
 
         lists.forEach(list => {
           Array.from(list.children).forEach(card => {
             if (card.querySelector('.ex-video-footer-wrap')) return;
+            if (!card.getAttribute('data-ex-name')) return;
 
             const rawTitle = extractExerciseName(card);
             const matched = findVideoForExerciseName(rawTitle);
@@ -1549,7 +2049,9 @@
         await loadLibrary();
         injectVideoButtonsInCards();
 
-        const lists = ['list-A', 'list-B', 'list-C'].map(id => document.getElementById(id)).filter(Boolean);
+        const lists = ['list-SEG', 'list-TER', 'list-QUA', 'list-QUI', 'list-SEX', 'list-SAB', 'list-DOM']
+          .map(id => document.getElementById(id))
+          .filter(Boolean);
         const obs = new MutationObserver(() => {
           if (isInjecting) return;
           isInjecting = true;
@@ -1580,7 +2082,7 @@
     })();
   </script>
 
-  <!-- CADASTRO DE USUÁRIO (COM NÍVEL DE PERMISSÃO + ESCOLHA DE PROFISSIONAL PARA ALUNO) -->
+  <!-- CADASTRO DE USUÁRIO (COM FICHA SEMANAL ZERADA PARA O PROFISSIONAL MONTAR) -->
   <script>
     const UserRegistration = (() => {
       async function populateProfessionalsSelect() {
@@ -1659,7 +2161,7 @@
 
         if (btn) {
           btn.disabled = true;
-          btn.textContent = 'Gravando usuário...';
+          btn.textContent = 'Criando conta zerada...';
         }
 
         try {
@@ -1677,44 +2179,43 @@
             professional,
             assignedProfessional: professional,
             specialty,
+            emptyInitialWorkout: true,
             updatedAt: new Date().toISOString()
           };
 
           if (Array.isArray(raw)) {
             if (existingIdx >= 0) raw[existingIdx] = userRecord;
             else raw.push(userRecord);
+            await UsersRepository.saveVault(raw, `Cadastrar usuário ${username} (${role}) com ficha zerada`);
           } else if (raw && Array.isArray(raw.users)) {
             if (existingIdx >= 0) raw.users[existingIdx] = userRecord;
             else raw.users.push(userRecord);
+            await UsersRepository.saveVault(raw, `Cadastrar usuário ${username} (${role}) com ficha zerada`);
           } else {
             const container = (raw && typeof raw === 'object') ? JSON.parse(JSON.stringify(raw)) : {};
             container[username] = userRecord;
-            await UsersRepository.saveVault(container, `Cadastrar usuário ${username} (${role})`);
-            finishRegistration(userEl, passEl, specEl, username, role, professional);
-            return;
+            await UsersRepository.saveVault(container, `Cadastrar usuário ${username} (${role}) com ficha zerada`);
           }
 
-          await UsersRepository.saveVault(raw, `Cadastrar usuário ${username} (${role})`);
-          finishRegistration(userEl, passEl, specEl, username, role, professional);
+          // Garante que a ficha semanal do novo usuário comece 100% zerada (sem copiar treino de ninguém)
+          await WeeklyWorkoutManager.initializeEmptyWorkoutForUser(username);
+
+          if (userEl) userEl.value = '';
+          if (passEl) passEl.value = '';
+          if (specEl) specEl.value = '';
+          await AuthSyncBridge.syncNow();
+          closeModal();
+
+          const extra = (role === 'aluno' && professional) ? ` • Prof: ${professional}` : '';
+          AppUI.notify(`Usuário ${username} (${role.toUpperCase()}${extra}) criado com ficha zerada!`);
         } catch (err) {
           AppUI.notify('Erro ao salvar usuário: ' + (err && err.message ? err.message : 'Verifique o Token GitHub'));
         } finally {
           if (btn) {
             btn.disabled = false;
-            btn.textContent = 'Cadastrar e Salvar Usuário';
+            btn.textContent = 'Cadastrar com Ficha Zerada';
           }
         }
-      }
-
-      function finishRegistration(userEl, passEl, specEl, username, role, professional) {
-        if (userEl) userEl.value = '';
-        if (passEl) passEl.value = '';
-        if (specEl) specEl.value = '';
-        AuthSyncBridge.syncNow();
-        closeModal();
-
-        const extra = (role === 'aluno' && professional) ? ` • Prof: ${professional}` : '';
-        AppUI.notify(`Usuário ${username} (${role.toUpperCase()}${extra}) cadastrado!`);
       }
 
       return { openModal, closeModal, onRoleChange, submit };
@@ -1753,16 +2254,13 @@
       }
 
       function switchTab(tab) {
-        if (typeof window.switchTab === 'function') {
-          window.switchTab(tab);
-          return;
-        }
         document.querySelectorAll('.nav-pill').forEach(btn => {
           btn.classList.toggle('active', btn.getAttribute('data-target') === tab);
         });
         const workoutView = document.getElementById('view-workout');
         const evalView = document.getElementById('view-assessment');
         const kpiStrip = document.getElementById('workout-kpi-strip');
+
         if (tab === 'EVAL') {
           if (workoutView) workoutView.style.display = 'none';
           if (kpiStrip) kpiStrip.style.display = 'none';
@@ -1771,10 +2269,12 @@
           if (evalView) evalView.classList.remove('active');
           if (workoutView) workoutView.style.display = 'block';
           if (kpiStrip) kpiStrip.style.display = 'grid';
-          ['A', 'B', 'C'].forEach(t => {
-            const sec = document.getElementById('tab-' + t);
-            if (sec) sec.classList.toggle('active', t === tab);
+
+          WeeklyWorkoutManager.DAYS.forEach(d => {
+            const sec = document.getElementById('tab-' + d);
+            if (sec) sec.classList.toggle('active', d === tab);
           });
+          WeeklyWorkoutManager.setActiveDay(tab);
         }
       }
 
@@ -1802,14 +2302,15 @@
         }
       }
 
-      async function openAddExercise() {
+      async function openAddExercise(forcedDay) {
         await ExerciseLibrary.loadLibrary();
         ExerciseLibrary.populateAddModalDropdown();
 
-        if (typeof window.openAddModal === 'function') {
-          window.openAddModal();
-          return;
+        const daySelect = document.getElementById('new-ex-day');
+        if (daySelect) {
+          daySelect.value = forcedDay || WeeklyWorkoutManager.getActiveDay() || 'SEG';
         }
+
         const m = document.getElementById('add-modal');
         if (m) {
           m.classList.add('active');
@@ -1818,10 +2319,6 @@
       }
 
       function closeAddExercise() {
-        if (typeof window.closeAddModal === 'function') {
-          window.closeAddModal();
-          return;
-        }
         const m = document.getElementById('add-modal');
         if (m) {
           m.classList.remove('active');
@@ -1880,19 +2377,14 @@
         }
       }
 
-      function saveTemplate() {
-        if (typeof window.saveBaseTemplate === 'function') {
-          window.saveBaseTemplate();
-        } else {
-          notify('Ficha base salva!');
-        }
+      async function saveTemplate() {
+        await WeeklyWorkoutManager.saveCurrentUserWorkout();
       }
 
-      function saveWorkout() {
+      async function saveWorkout() {
+        await WeeklyWorkoutManager.saveCurrentUserWorkout();
         if (typeof window.saveDailyWorkout === 'function') {
-          window.saveDailyWorkout();
-        } else {
-          notify('Treino do dia registrado!');
+          try { await window.saveDailyWorkout(); } catch (e) {}
         }
       }
 
@@ -1973,7 +2465,6 @@
         const isTeacherOrPhysio = loggedIn && (badgeText === 'professor' || badgeText === 'fisioterapeuta');
         const isStaff = (adminSec && adminSec.style.display !== 'none') || (profSec && profSec.style.display !== 'none');
 
-        // Somente Professor ou Fisioterapeuta vê a lista de seus alunos na barra lateral
         if (profilesWrap) profilesWrap.style.display = isTeacherOrPhysio ? 'block' : 'none';
         if (studentFaceBtn) studentFaceBtn.style.display = isStaff ? 'none' : 'flex';
 
@@ -2039,7 +2530,6 @@
         setTimeout(async () => {
           await AuthSyncBridge.syncNow();
           safeSync();
-          ExerciseLibrary.injectVideoButtonsInCards();
         }, 220);
       }
 
@@ -2051,7 +2541,6 @@
           setTimeout(async () => {
             await AuthSyncBridge.syncNow();
             safeSync();
-            ExerciseLibrary.injectVideoButtonsInCards();
           }, 240);
         } else {
           AppUI.notify('Face ID não configurado neste dispositivo.');
