@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T08:15:23.803Z",
+  "updatedAt": "2026-12-11T01:23:57.656Z",
   "encryptionStandard": "PBKDF2-SHA256 + AES-256-GCM + WebAuthn",
   "users": [
     {
@@ -71,6 +71,19 @@
         "vaultBlob": "ff6173b491770a50edd7a4be60271c9ade229973c8aeef9c819728adcf54c20f660a7ca9e87d1bc9b25fd2940daded7841c96ca0901f3134fd94acf072e84e2a4976bc3003ac551c05e36112e3521301ac4d8d64a403f1e36a8afe15f25e3602be2f37d2da309d2684fa0abc5ddb8cb805a30d773a3c7ff419"
       },
       "assignedProfessional": "rafael"
+    },
+    {
+      "username": "frajola",
+      "role": "admin",
+      "specialty": "",
+      "createdBy": "Gabriel",
+      "vault": {
+        "cipher": "PBKDF2-AES-256-GCM",
+        "salt": "644116f22188d04286f2a9430dc245f3",
+        "iv": "9e20776574103a02d27fd14b",
+        "verifier": "6f663b6b58aa7de2d90e5ca84abc63e7dc232877272e8cc4812a53194e700dcf",
+        "vaultBlob": "90d0e357eec0013ceb6a347b962abccc436a64296a12cd93bfa2795c5271776435b9515aa96afface217c963959b9f1b87d72bb6547bc421d8b911f86b9801edf2531166099e33dda4b49194ac3fa45f934c28985a063c9926937b5162903077b21fd41a08d9b5ada6397e625ff8722645bbf88caa6a72"
+      }
     }
   ]
 }
