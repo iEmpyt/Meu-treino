@@ -1,309 +1,240 @@
-/**
- * Modulo de Cofre Criptografado (PBKDF2 + AES-256-GCM) e Face ID (WebAuthn)
- * Grava todas as credenciais no arquivo privado system/users_config.json
- */
+// Camada de Armazenamento GitHub via Cloudflare Worker Proxy (Zero Tokens no Front-end)
+const GithubStorage = (() => {
+  const DEFAULT_PROXY = 'https://meu-treino-proxy.gabriel-carvalho-santos.workers.dev/api';
 
-const AuthManager = {
-  activeSession: null,
+  function getConfig() {
+    const proxyUrl =
+      (typeof SYSTEM_CONFIG !== 'undefined' && SYSTEM_CONFIG.PROXY_URL) ||
+      (typeof CONFIG !== 'undefined' && CONFIG.PROXY_URL) ||
+      DEFAULT_PROXY;
 
-  bufToHex(buf) {
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-  },
+    const owner =
+      (typeof SYSTEM_CONFIG !== 'undefined' && SYSTEM_CONFIG.GH_USER) ||
+      (typeof CONFIG !== 'undefined' && (CONFIG.GITHUB_OWNER || CONFIG.owner)) ||
+      'iEmpyt';
 
-  hexToBuf(hex) {
-    const bytes = new Uint8Array(hex.length / 2);
-    for (let i = 0; i < hex.length; i += 2) {
-      bytes[i / 2] = parseInt(hex.substr(i, 2), 16);
-    }
-    return bytes.buffer;
-  },
+    const repo =
+      (typeof SYSTEM_CONFIG !== 'undefined' && SYSTEM_CONFIG.GH_REPO) ||
+      (typeof CONFIG !== 'undefined' && (CONFIG.GITHUB_REPO || CONFIG.repo)) ||
+      'Meu-treino';
 
-  bufToBase64Url(buf) {
-    const bin = String.fromCharCode(...new Uint8Array(buf));
-    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  },
-
-  base64UrlToBuf(b64url) {
-    const b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
-    const bin = atob(b64);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return bytes.buffer;
-  },
-
-  async legacySha256(str) {
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-    return this.bufToHex(buf);
-  },
-
-  // Derivacao de chave forte PBKDF2-SHA256 (100.000 iteracoes) + Cifra AES-256-GCM
-  async sealPasswordVault(username, password) {
-    const enc = new TextEncoder();
-    const salt = crypto.getRandomValues(new Uint8Array(16));
-    const iv = crypto.getRandomValues(new Uint8Array(12));
-
-    const keyMaterial = await crypto.subtle.importKey(
-      'raw',
-      enc.encode(password),
-      { name: 'PBKDF2' },
-      false,
-      ['deriveBits', 'deriveKey']
-    );
-
-    const verifierBits = await crypto.subtle.deriveBits(
-      { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
-      keyMaterial,
-      256
-    );
-
-    const aesKey = await crypto.subtle.deriveKey(
-      { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
-      keyMaterial,
-      { name: 'AES-GCM', length: 256 },
-      false,
-      ['encrypt']
-    );
-
-    const payload = JSON.stringify({
-      user: username,
-      issuedAt: new Date().toISOString(),
-      cipherSuite: 'PBKDF2-HMAC-SHA256+AES-256-GCM'
-    });
-
-    const encrypted = await crypto.subtle.encrypt(
-      { name: 'AES-GCM', iv },
-      aesKey,
-      enc.encode(payload)
-    );
+    const branch =
+      (typeof SYSTEM_CONFIG !== 'undefined' && SYSTEM_CONFIG.GH_BRANCH) ||
+      (typeof CONFIG !== 'undefined' && (CONFIG.GITHUB_BRANCH || CONFIG.branch)) ||
+      'main';
 
     return {
-      cipher: 'PBKDF2-AES-256-GCM',
-      salt: this.bufToHex(salt),
-      iv: this.bufToHex(iv),
-      verifier: this.bufToHex(verifierBits),
-      vaultBlob: this.bufToHex(encrypted)
+      proxyUrl: String(proxyUrl).replace(/\/+$/, ''),
+      owner,
+      repo,
+      branch
     };
-  },
-
-  async verifySealedPassword(userRecord, password) {
-    // Suporte ao novo cofre PBKDF2 + AES-256-GCM
-    if (userRecord.vault && userRecord.vault.salt && userRecord.vault.verifier) {
-      const enc = new TextEncoder();
-      const salt = new Uint8Array(this.hexToBuf(userRecord.vault.salt));
-      const keyMaterial = await crypto.subtle.importKey(
-        'raw',
-        enc.encode(password),
-        { name: 'PBKDF2' },
-        false,
-        ['deriveBits']
-      );
-      const bits = await crypto.subtle.deriveBits(
-        { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
-        keyMaterial,
-        256
-      );
-      return this.bufToHex(bits) === userRecord.vault.verifier;
-    }
-
-    // Compatibilidade com contas antigas em SHA-256
-    if (userRecord.passHash) {
-      const hash = await this.legacySha256(password);
-      return hash === userRecord.passHash;
-    }
-    return false;
-  },
-
-  async persistUsersFile(users) {
-    const savedOnGithub = await GithubStorage.putFile('system/users_config.json', {
-      updatedAt: new Date().toISOString(),
-      encryptionStandard: 'PBKDF2-SHA256 + AES-256-GCM + WebAuthn',
-      users
-    });
-
-    if (!savedOnGithub) {
-      throw new Error('Falha ao gravar no GitHub. Verifique o GH_TOKEN em js/config.js.');
-    }
-  },
-
-  async loadUsers() {
-    const res = await GithubStorage.fetchFile('system/users_config.json');
-    if (res && res.content && Array.isArray(res.content.users) && res.content.users.length > 0) {
-      return res.content.users;
-    }
-    return [];
-  },
-
-  async setupInitialAdmin(username, password) {
-    const vault = await this.sealPasswordVault(username, password);
-    const adminUser = {
-      username,
-      role: 'admin',
-      specialty: 'Gestor Master',
-      vault
-    };
-    const users = [adminUser];
-    await this.persistUsersFile(users);
-
-    this.activeSession = { username: adminUser.username, role: 'admin', specialty: adminUser.specialty };
-    localStorage.setItem('active_session', JSON.stringify(this.activeSession));
-    return users;
-  },
-
-  async authenticate(username, password) {
-    const users = await this.loadUsers();
-    const userIndex = users.findIndex(u => u.username.toLowerCase() === username.toLowerCase());
-    if (userIndex === -1) return null;
-
-    const user = users[userIndex];
-    const isValid = await this.verifySealedPassword(user, password);
-    if (!isValid) return null;
-
-    // Atualiza automaticamente contas antigas para o cofre AES-256-GCM
-    if (!user.vault) {
-      users[userIndex].vault = await this.sealPasswordVault(user.username, password);
-      delete users[userIndex].passHash;
-      await this.persistUsersFile(users);
-    }
-
-    this.activeSession = {
-      username: user.username,
-      role: user.role,
-      specialty: user.specialty || ''
-    };
-    localStorage.setItem('active_session', JSON.stringify(this.activeSession));
-    return this.activeSession;
-  },
-
-  // REGISTRO DE FACE ID / BIOMETRIA NATIVA DO IPHONE (WEBAUTHN)
-  async registerPasskey(username) {
-    if (!window.PublicKeyCredential) {
-      throw new Error('Este navegador não suporta Face ID / WebAuthn.');
-    }
-
-    const challenge = crypto.getRandomValues(new Uint8Array(32));
-    const userId = new TextEncoder().encode(username.toLowerCase());
-
-    const credential = await navigator.credentials.create({
-      publicKey: {
-        challenge,
-        rp: { name: 'Meu Treino Cofre' },
-        user: {
-          id: userId,
-          name: username,
-          displayName: username
-        },
-        pubKeyCredParams: [
-          { type: 'public-key', alg: -7 },   // ES256 (Secure Enclave iPhone)
-          { type: 'public-key', alg: -257 }  // RS256
-        ],
-        authenticatorSelection: {
-          authenticatorAttachment: 'platform',
-          userVerification: 'required',
-          residentKey: 'preferred'
-        },
-        timeout: 60000
-      }
-    });
-
-    const credentialId = this.bufToBase64Url(credential.rawId);
-    const users = await this.loadUsers();
-    const idx = users.findIndex(u => u.username.toLowerCase() === username.toLowerCase());
-    if (idx === -1) throw new Error('Usuário não encontrado no arquivo.');
-
-    users[idx].biometricKey = {
-      credentialId,
-      device: navigator.platform || 'iOS',
-      registeredAt: new Date().toISOString()
-    };
-
-    await this.persistUsersFile(users);
-    return true;
-  },
-
-  // AUTENTICACAO COM FACE ID DO IPHONE
-  async authenticateWithPasskey() {
-    if (!window.PublicKeyCredential) {
-      throw new Error('Face ID não suportado neste navegador.');
-    }
-
-    const users = await this.loadUsers();
-    const biometricUsers = users.filter(u => u.biometricKey && u.biometricKey.credentialId);
-    if (biometricUsers.length === 0) {
-      throw new Error('Nenhum Face ID cadastrado no arquivo ainda.');
-    }
-
-    const challenge = crypto.getRandomValues(new Uint8Array(32));
-    const allowCredentials = biometricUsers.map(u => ({
-      id: this.base64UrlToBuf(u.biometricKey.credentialId),
-      type: 'public-key',
-      transports: ['internal']
-    }));
-
-    const assertion = await navigator.credentials.get({
-      publicKey: {
-        challenge,
-        allowCredentials,
-        userVerification: 'required',
-        timeout: 60000
-      }
-    });
-
-    const matchedId = this.bufToBase64Url(assertion.rawId);
-    const matchedUser = biometricUsers.find(u => u.biometricKey.credentialId === matchedId);
-    if (!matchedUser) {
-      throw new Error('Credencial facial não corresponde ao arquivo.');
-    }
-
-    this.activeSession = {
-      username: matchedUser.username,
-      role: matchedUser.role,
-      specialty: matchedUser.specialty || ''
-    };
-    localStorage.setItem('active_session', JSON.stringify(this.activeSession));
-    return this.activeSession;
-  },
-
-  getSession() {
-    if (!this.activeSession) {
-      const stored = localStorage.getItem('active_session');
-      if (stored) this.activeSession = JSON.parse(stored);
-    }
-    return this.activeSession;
-  },
-
-  lockSession() {
-    this.activeSession = null;
-    localStorage.removeItem('active_session');
-  },
-
-  async registerUser({ username, role, specialty, password, creatorRole, creatorName }) {
-    if (!username || !password) {
-      throw new Error('Preencha usuário e senha.');
-    }
-    if (role !== 'aluno' && creatorRole !== 'admin') {
-      throw new Error('Apenas o Admin pode cadastrar novos profissionais!');
-    }
-
-    const users = await this.loadUsers();
-    if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-      throw new Error('Este nome de usuário já existe!');
-    }
-
-    const vault = await this.sealPasswordVault(username, password);
-    const newUser = {
-      username,
-      role,
-      specialty: specialty || '',
-      createdBy: creatorName,
-      vault
-    };
-
-    if (role === 'aluno' && (creatorRole === 'professor' || creatorRole === 'fisioterapeuta')) {
-      newUser.assignedProfessional = creatorName;
-    }
-
-    users.push(newUser);
-    await this.persistUsersFile(users);
-    return newUser;
   }
-};
+
+  function normalizePath(path) {
+    return String(path || '').replace(/^\/+/, '');
+  }
+
+  function decodeBase64Utf8(base64Str) {
+    const clean = String(base64Str || '').replace(/\n/g, '');
+    return decodeURIComponent(escape(atob(clean)));
+  }
+
+  function encodeBase64Utf8(text) {
+    return btoa(unescape(encodeURIComponent(String(text))));
+  }
+
+  // Lê metadados + conteúdo decodificado ({ sha, content, raw })
+  async function getFileMeta(path) {
+    const { proxyUrl } = getConfig();
+    const cleanPath = normalizePath(path);
+    const url = `${proxyUrl}/${cleanPath}?t=${Date.now()}`;
+
+    const resp = await fetch(url, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      cache: 'no-store'
+    });
+
+    if (resp.status === 404) return null;
+
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.error || err.message || `Erro HTTP ${resp.status} ao ler ${cleanPath}`);
+    }
+
+    const data = await resp.json();
+    const content = data && data.content ? decodeBase64Utf8(data.content) : '';
+    return {
+      sha: data.sha || null,
+      content,
+      raw: data
+    };
+  }
+
+  // Método exigido pelo auth.js (devolve { content, sha } ou null se não existir)
+  async function fetchFile(path) {
+    return getFileMeta(path);
+  }
+
+  async function getFile(path) {
+    return getFileMeta(path);
+  }
+
+  // Lê apenas o conteúdo em texto de um arquivo
+  async function readFile(path) {
+    const meta = await getFileMeta(path);
+    return meta ? meta.content : null;
+  }
+
+  // Lê e faz parse automático de JSON
+  async function readJson(path) {
+    const text = await readFile(path);
+    if (!text) return null;
+    try {
+      return JSON.parse(text);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Grava texto/JSON no repositório via Proxy
+  async function writeFile(path, content, commitMessage, knownSha = null, isAlreadyBase64 = false) {
+    const { proxyUrl, branch } = getConfig();
+    const cleanPath = normalizePath(path);
+
+    let sha = knownSha || null;
+    if (!sha) {
+      try {
+        const existing = await getFileMeta(cleanPath);
+        if (existing && existing.sha) sha = existing.sha;
+      } catch (e) {}
+    }
+
+    const serialized = typeof content === 'string' ? content : JSON.stringify(content, null, 2);
+    const encodedContent = isAlreadyBase64 ? serialized : encodeBase64Utf8(serialized);
+
+    const sendPut = async (useSha) => {
+      const body = {
+        message: commitMessage || `Atualizar ${cleanPath}`,
+        content: encodedContent,
+        branch
+      };
+      if (useSha) body.sha = useSha;
+
+      return fetch(`${proxyUrl}/${cleanPath}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+    };
+
+    let resp = await sendPut(sha);
+
+    if (resp.status === 409 || resp.status === 422) {
+      const fresh = await getFileMeta(cleanPath).catch(() => null);
+      resp = await sendPut(fresh && fresh.sha ? fresh.sha : null);
+    }
+
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.error || err.message || `Erro HTTP ${resp.status} ao salvar ${cleanPath}`);
+    }
+
+    return resp.json();
+  }
+
+  // Aliases de compatibilidade para todos os módulos do sistema
+  async function saveFile(path, content, commitMessage, knownSha = null) {
+    return writeFile(path, content, commitMessage, knownSha, false);
+  }
+
+  async function updateFile(path, content, commitMessage, knownSha = null) {
+    return writeFile(path, content, commitMessage, knownSha, false);
+  }
+
+  async function saveJson(path, dataObj, commitMessage, knownSha = null) {
+    return writeFile(path, JSON.stringify(dataObj, null, 2), commitMessage, knownSha, false);
+  }
+
+  async function uploadBinary(path, base64Content, commitMessage) {
+    return writeFile(path, base64Content, commitMessage, null, true);
+  }
+
+  async function deleteFile(path, commitMessage, knownSha = null) {
+    const { proxyUrl, branch } = getConfig();
+    const cleanPath = normalizePath(path);
+
+    let sha = knownSha || null;
+    if (!sha) {
+      const existing = await getFileMeta(cleanPath);
+      if (!existing || !existing.sha) return false;
+      sha = existing.sha;
+    }
+
+    const resp = await fetch(`${proxyUrl}/${cleanPath}`, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify({
+        message: commitMessage || `Remover ${cleanPath}`,
+        sha,
+        branch
+      })
+    });
+
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.error || err.message || `Erro HTTP ${resp.status} ao remover ${cleanPath}`);
+    }
+
+    return true;
+  }
+
+  async function checkConnection() {
+    const { proxyUrl } = getConfig();
+    try {
+      const resp = await fetch(`${proxyUrl}/health?t=${Date.now()}`, { cache: 'no-store' });
+      if (!resp.ok) return false;
+      const data = await resp.json();
+      return Boolean(data && data.status === 'online' && data.hasToken);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function hasToken() {
+    return true;
+  }
+
+  function configureTokenManually() {
+    if (typeof AppUI !== 'undefined' && typeof AppUI.notify === 'function') {
+      AppUI.notify('Autenticação gerenciada com segurança pelo Cloudflare Worker!');
+    }
+  }
+
+  return {
+    getConfig,
+    getFileMeta,
+    fetchFile,
+    getFile,
+    readFile,
+    readJson,
+    writeFile,
+    saveFile,
+    updateFile,
+    saveJson,
+    uploadBinary,
+    deleteFile,
+    checkConnection,
+    hasToken,
+    configureTokenManually
+  };
+})();
+
+window.GithubStorage = GithubStorage;
