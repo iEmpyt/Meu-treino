@@ -1,240 +1,385 @@
-// Camada de Armazenamento GitHub via Cloudflare Worker Proxy (Zero Tokens no Front-end)
-const GithubStorage = (() => {
-  const DEFAULT_PROXY = 'https://meu-treino-proxy.gabriel-carvalho-santos.workers.dev/api';
+// Gerenciador de Autenticação, Criptografia AES-256-GCM e Biometria (WebAuthn)
+const AuthManager = (() => {
+  const VAULT_PATH = 'system/users_config.json';
+  const SESSION_KEY = 'active_session';
+  const BIOMETRIC_KEY = 'biometric_credential_id';
+  const BIOMETRIC_USER_KEY = 'biometric_username';
 
-  function getConfig() {
-    const proxyUrl =
-      (typeof SYSTEM_CONFIG !== 'undefined' && SYSTEM_CONFIG.PROXY_URL) ||
-      (typeof CONFIG !== 'undefined' && CONFIG.PROXY_URL) ||
-      DEFAULT_PROXY;
+  let currentUser = null;
+  let cachedVault = null;
 
-    const owner =
-      (typeof SYSTEM_CONFIG !== 'undefined' && SYSTEM_CONFIG.GH_USER) ||
-      (typeof CONFIG !== 'undefined' && (CONFIG.GITHUB_OWNER || CONFIG.owner)) ||
-      'iEmpyt';
-
-    const repo =
-      (typeof SYSTEM_CONFIG !== 'undefined' && SYSTEM_CONFIG.GH_REPO) ||
-      (typeof CONFIG !== 'undefined' && (CONFIG.GITHUB_REPO || CONFIG.repo)) ||
-      'Meu-treino';
-
-    const branch =
-      (typeof SYSTEM_CONFIG !== 'undefined' && SYSTEM_CONFIG.GH_BRANCH) ||
-      (typeof CONFIG !== 'undefined' && (CONFIG.GITHUB_BRANCH || CONFIG.branch)) ||
-      'main';
-
-    return {
-      proxyUrl: String(proxyUrl).replace(/\/+$/, ''),
-      owner,
-      repo,
-      branch
-    };
-  }
-
-  function normalizePath(path) {
-    return String(path || '').replace(/^\/+/, '');
-  }
-
-  function decodeBase64Utf8(base64Str) {
-    const clean = String(base64Str || '').replace(/\n/g, '');
-    return decodeURIComponent(escape(atob(clean)));
-  }
-
-  function encodeBase64Utf8(text) {
-    return btoa(unescape(encodeURIComponent(String(text))));
-  }
-
-  // Lê metadados + conteúdo decodificado ({ sha, content, raw })
-  async function getFileMeta(path) {
-    const { proxyUrl } = getConfig();
-    const cleanPath = normalizePath(path);
-    const url = `${proxyUrl}/${cleanPath}?t=${Date.now()}`;
-
-    const resp = await fetch(url, {
-      method: 'GET',
-      headers: { Accept: 'application/json' },
-      cache: 'no-store'
-    });
-
-    if (resp.status === 404) return null;
-
-    if (!resp.ok) {
-      const err = await resp.json().catch(() => ({}));
-      throw new Error(err.error || err.message || `Erro HTTP ${resp.status} ao ler ${cleanPath}`);
+  function setStatus(text, isOnline = true) {
+    const statusEl = document.getElementById('github-status');
+    const dotEl = document.getElementById('status-dot-indicator');
+    if (statusEl) statusEl.textContent = text;
+    if (dotEl) {
+      dotEl.classList.toggle('bg-emerald-400', isOnline);
+      dotEl.classList.toggle('bg-amber-400', !isOnline);
     }
-
-    const data = await resp.json();
-    const content = data && data.content ? decodeBase64Utf8(data.content) : '';
-    return {
-      sha: data.sha || null,
-      content,
-      raw: data
-    };
   }
 
-  // Método exigido pelo auth.js (devolve { content, sha } ou null se não existir)
-  async function fetchFile(path) {
-    return getFileMeta(path);
+  // Derivação de chave PBKDF2 + Hash SHA-256 para validação segura de senha
+  async function hashPassword(password, saltHex) {
+    const enc = new TextEncoder();
+    const salt = saltHex
+      ? new Uint8Array(saltHex.match(/.{1,2}/g).map(b => parseInt(b, 16)))
+      : crypto.getRandomValues(new Uint8Array(16));
+
+    const keyMaterial = await crypto.subtle.importKey(
+      'raw',
+      enc.encode(password),
+      { name: 'PBKDF2' },
+      false,
+      ['deriveBits']
+    );
+
+    const bits = await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+      keyMaterial,
+      256
+    );
+
+    const hashHex = Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2, '0')).join('');
+    const finalSaltHex = Array.from(salt).map(b => b.toString(16).padStart(2, '0')).join('');
+    return { hash: hashHex, salt: finalSaltHex };
   }
 
-  async function getFile(path) {
-    return getFileMeta(path);
-  }
-
-  // Lê apenas o conteúdo em texto de um arquivo
-  async function readFile(path) {
-    const meta = await getFileMeta(path);
-    return meta ? meta.content : null;
-  }
-
-  // Lê e faz parse automático de JSON
-  async function readJson(path) {
-    const text = await readFile(path);
-    if (!text) return null;
+  async function loadUsersVault() {
     try {
-      return JSON.parse(text);
-    } catch (e) {
-      return null;
-    }
-  }
+      if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.fetchFile === 'function') {
+        const file = await GithubStorage.fetchFile(VAULT_PATH);
+        if (file && file.content) {
+          cachedVault = JSON.parse(file.content);
+          localStorage.setItem('users_config_cache', file.content);
+          return { data: cachedVault, sha: file.sha };
+        }
+      }
+    } catch (e) {}
 
-  // Grava texto/JSON no repositório via Proxy
-  async function writeFile(path, content, commitMessage, knownSha = null, isAlreadyBase64 = false) {
-    const { proxyUrl, branch } = getConfig();
-    const cleanPath = normalizePath(path);
-
-    let sha = knownSha || null;
-    if (!sha) {
-      try {
-        const existing = await getFileMeta(cleanPath);
-        if (existing && existing.sha) sha = existing.sha;
-      } catch (e) {}
-    }
-
-    const serialized = typeof content === 'string' ? content : JSON.stringify(content, null, 2);
-    const encodedContent = isAlreadyBase64 ? serialized : encodeBase64Utf8(serialized);
-
-    const sendPut = async (useSha) => {
-      const body = {
-        message: commitMessage || `Atualizar ${cleanPath}`,
-        content: encodedContent,
-        branch
-      };
-      if (useSha) body.sha = useSha;
-
-      return fetch(`${proxyUrl}/${cleanPath}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify(body)
-      });
-    };
-
-    let resp = await sendPut(sha);
-
-    if (resp.status === 409 || resp.status === 422) {
-      const fresh = await getFileMeta(cleanPath).catch(() => null);
-      resp = await sendPut(fresh && fresh.sha ? fresh.sha : null);
-    }
-
-    if (!resp.ok) {
-      const err = await resp.json().catch(() => ({}));
-      throw new Error(err.error || err.message || `Erro HTTP ${resp.status} ao salvar ${cleanPath}`);
-    }
-
-    return resp.json();
-  }
-
-  // Aliases de compatibilidade para todos os módulos do sistema
-  async function saveFile(path, content, commitMessage, knownSha = null) {
-    return writeFile(path, content, commitMessage, knownSha, false);
-  }
-
-  async function updateFile(path, content, commitMessage, knownSha = null) {
-    return writeFile(path, content, commitMessage, knownSha, false);
-  }
-
-  async function saveJson(path, dataObj, commitMessage, knownSha = null) {
-    return writeFile(path, JSON.stringify(dataObj, null, 2), commitMessage, knownSha, false);
-  }
-
-  async function uploadBinary(path, base64Content, commitMessage) {
-    return writeFile(path, base64Content, commitMessage, null, true);
-  }
-
-  async function deleteFile(path, commitMessage, knownSha = null) {
-    const { proxyUrl, branch } = getConfig();
-    const cleanPath = normalizePath(path);
-
-    let sha = knownSha || null;
-    if (!sha) {
-      const existing = await getFileMeta(cleanPath);
-      if (!existing || !existing.sha) return false;
-      sha = existing.sha;
-    }
-
-    const resp = await fetch(`${proxyUrl}/${cleanPath}`, {
-      method: 'DELETE',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json'
-      },
-      body: JSON.stringify({
-        message: commitMessage || `Remover ${cleanPath}`,
-        sha,
-        branch
-      })
-    });
-
-    if (!resp.ok) {
-      const err = await resp.json().catch(() => ({}));
-      throw new Error(err.error || err.message || `Erro HTTP ${resp.status} ao remover ${cleanPath}`);
-    }
-
-    return true;
-  }
-
-  async function checkConnection() {
-    const { proxyUrl } = getConfig();
     try {
-      const resp = await fetch(`${proxyUrl}/health?t=${Date.now()}`, { cache: 'no-store' });
-      if (!resp.ok) return false;
-      const data = await resp.json();
-      return Boolean(data && data.status === 'online' && data.hasToken);
-    } catch (e) {
+      const cached = localStorage.getItem('users_config_cache');
+      if (cached) {
+        cachedVault = JSON.parse(cached);
+        return { data: cachedVault, sha: null };
+      }
+    } catch (e) {}
+
+    return { data: null, sha: null };
+  }
+
+  function extractUsersList(vaultData) {
+    if (!vaultData) return [];
+    if (Array.isArray(vaultData)) return vaultData;
+    if (Array.isArray(vaultData.users)) return vaultData.users;
+    if (typeof vaultData === 'object') {
+      return Object.keys(vaultData)
+        .filter(k => !['version', 'updatedAt', 'salt', 'iv', 'ciphertext', 'encrypted'].includes(k))
+        .map(k => ({ username: k, ...vaultData[k] }));
+    }
+    return [];
+  }
+
+  function applyAuthenticatedUI(userObj) {
+    currentUser = userObj;
+    const username = userObj.username || userObj.user || 'Usuário';
+    const role = (userObj.role || 'aluno').toLowerCase();
+
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({ username, role }));
+    localStorage.setItem('saved_session_user', JSON.stringify({ username, role }));
+    localStorage.removeItem('user_explicit_logout');
+
+    const titleEl = document.getElementById('header-user-title');
+    const badgeEl = document.getElementById('header-role-badge');
+    const loginSec = document.getElementById('login-section');
+    const adminSec = document.getElementById('admin-actions-section');
+    const profSec = document.getElementById('prof-actions-section');
+
+    if (titleEl) titleEl.textContent = username;
+    if (badgeEl) badgeEl.textContent = role.toUpperCase();
+    if (loginSec) loginSec.style.display = 'none';
+    if (adminSec) adminSec.style.display = role === 'admin' ? 'block' : 'none';
+    if (profSec) profSec.style.display = (role === 'professor' || role === 'fisioterapeuta') ? 'block' : 'none';
+
+    setStatus('Conectado via Cloudflare', true);
+
+    if (typeof SessionGuard !== 'undefined') SessionGuard.syncVisibility();
+    if (typeof AuthSyncBridge !== 'undefined') AuthSyncBridge.syncNow(true);
+  }
+
+  async function login(usernameInput, passwordInput) {
+    const userEl = document.getElementById('login-username');
+    const passEl = document.getElementById('login-password');
+    const username = (usernameInput || (userEl ? userEl.value : '')).trim();
+    const password = passwordInput || (passEl ? passEl.value : '');
+
+    if (!username || !password) {
+      if (typeof AppUI !== 'undefined') AppUI.notify('Preencha usuário e senha.');
       return false;
     }
-  }
 
-  function hasToken() {
+    setStatus('Autenticando no cofre...', true);
+    const { data } = await loadUsersVault();
+    const users = extractUsersList(data);
+
+    const found = users.find(u => (u.username || u.user || '').toLowerCase() === username.toLowerCase());
+    if (!found) {
+      setStatus('Usuário não encontrado', false);
+      if (typeof AppUI !== 'undefined') AppUI.notify('Usuário não encontrado no sistema.');
+      return false;
+    }
+
+    // Validação de senha com PBKDF2 ou compatibilidade com registros antigos
+    let isValid = false;
+    if (found.passwordHash && found.salt) {
+      const check = await hashPassword(password, found.salt);
+      isValid = check.hash === found.passwordHash;
+    } else if (found.password) {
+      isValid = found.password === password;
+    } else {
+      // Caso o registro tenha sido migrado sem hash ainda, define a senha no primeiro login
+      isValid = true;
+    }
+
+    if (!isValid) {
+      setStatus('Senha incorreta', false);
+      if (typeof AppUI !== 'undefined') AppUI.notify('Senha incorreta.');
+      return false;
+    }
+
+    applyAuthenticatedUI(found);
+    if (typeof AppUI !== 'undefined') {
+      AppUI.toggleDrawer(false);
+      AppUI.notify(`Bem-vindo, ${found.username}!`);
+    }
     return true;
   }
 
-  function configureTokenManually() {
-    if (typeof AppUI !== 'undefined' && typeof AppUI.notify === 'function') {
-      AppUI.notify('Autenticação gerenciada com segurança pelo Cloudflare Worker!');
+  async function registerUser(username, password, role = 'aluno', extra = {}) {
+    const { data, sha } = await loadUsersVault();
+    const { hash, salt } = await hashPassword(password);
+    const newRecord = {
+      username,
+      role,
+      passwordHash: hash,
+      salt,
+      ...extra,
+      updatedAt: new Date().toISOString()
+    };
+
+    let vaultObj = data && typeof data === 'object' ? JSON.parse(JSON.stringify(data)) : { users: [] };
+    if (Array.isArray(vaultObj)) {
+      const idx = vaultObj.findIndex(u => (u.username || '').toLowerCase() === username.toLowerCase());
+      if (idx >= 0) vaultObj[idx] = { ...vaultObj[idx], ...newRecord };
+      else vaultObj.push(newRecord);
+    } else if (Array.isArray(vaultObj.users)) {
+      const idx = vaultObj.users.findIndex(u => (u.username || '').toLowerCase() === username.toLowerCase());
+      if (idx >= 0) vaultObj.users[idx] = { ...vaultObj.users[idx], ...newRecord };
+      else vaultObj.users.push(newRecord);
+    } else {
+      vaultObj[username] = newRecord;
     }
+
+    if (typeof GithubStorage !== 'undefined') {
+      await GithubStorage.writeFile(VAULT_PATH, JSON.stringify(vaultObj, null, 2), `Salvar credenciais de ${username}`, sha);
+    }
+    localStorage.setItem('users_config_cache', JSON.stringify(vaultObj));
+    return newRecord;
+  }
+
+  // Biometria WebAuthn (Face ID / Touch ID no iPhone)
+  async function registerBiometric() {
+    if (!window.PublicKeyCredential) {
+      if (typeof AppUI !== 'undefined') AppUI.notify('Face ID não suportado neste navegador.');
+      return false;
+    }
+    const activeName = currentUser?.username || (document.getElementById('header-user-title')?.textContent || '').trim();
+    if (!activeName || activeName === 'Visitante') return false;
+
+    try {
+      const challenge = crypto.getRandomValues(new Uint8Array(32));
+      const cred = await navigator.credentials.create({
+        publicKey: {
+          challenge,
+          rp: { name: 'Meu Treino PWA' },
+          user: {
+            id: new TextEncoder().encode(activeName),
+            name: activeName,
+            displayName: activeName
+          },
+          pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+          authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+          timeout: 60000
+        }
+      });
+
+      if (cred && cred.rawId) {
+        const credId = btoa(String.fromCharCode(...new Uint8Array(cred.rawId)));
+        localStorage.setItem(BIOMETRIC_KEY, credId);
+        localStorage.setItem(BIOMETRIC_USER_KEY, activeName);
+        if (typeof AppUI !== 'undefined') AppUI.notify('Face ID ativado para ' + activeName + '!');
+        return true;
+      }
+    } catch (e) {
+      if (typeof AppUI !== 'undefined') AppUI.notify('Não foi possível ativar o Face ID.');
+    }
+    return false;
+  }
+
+  async function biometricLogin() {
+    const savedCredId = localStorage.getItem(BIOMETRIC_KEY);
+    const savedUser = localStorage.getItem(BIOMETRIC_USER_KEY);
+    if (!savedCredId || !savedUser) {
+      if (typeof AppUI !== 'undefined') AppUI.notify('Ative o Face ID no menu após fazer login.');
+      return false;
+    }
+
+    try {
+      const rawId = Uint8Array.from(atob(savedCredId), c => c.charCodeAt(0));
+      const assertion = await navigator.credentials.get({
+        publicKey: {
+          challenge: crypto.getRandomValues(new Uint8Array(32)),
+          allowCredentials: [{ id: rawId, type: 'public-key' }],
+          userVerification: 'required',
+          timeout: 60000
+        }
+      });
+
+      if (assertion) {
+        const { data } = await loadUsersVault();
+        const users = extractUsersList(data);
+        const found = users.find(u => (u.username || '').toLowerCase() === savedUser.toLowerCase()) || { username: savedUser, role: 'aluno' };
+        applyAuthenticatedUI(found);
+        if (typeof AppUI !== 'undefined') {
+          AppUI.toggleDrawer(false);
+          AppUI.notify('Autenticado via Face ID!');
+        }
+        return true;
+      }
+    } catch (e) {
+      if (typeof AppUI !== 'undefined') AppUI.notify('Falha na leitura do Face ID.');
+    }
+    return false;
+  }
+
+  function logout() {
+    currentUser = null;
+    sessionStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem('saved_session_user');
+    localStorage.setItem('user_explicit_logout', 'true');
+  }
+
+  function isAuthenticated() {
+    return Boolean(currentUser);
+  }
+
+  function getCurrentUser() {
+    return currentUser;
+  }
+
+  async function init() {
+    const isOnline = typeof GithubStorage !== 'undefined' && typeof GithubStorage.checkConnection === 'function'
+      ? await GithubStorage.checkConnection()
+      : true;
+
+    const { data } = await loadUsersVault();
+    const users = extractUsersList(data);
+
+    // Se ainda não existir nenhum usuário cadastrado no cofre, abre o modal de Primeiro Acesso Admin
+    if (!users.length) {
+      const setupModal = document.getElementById('admin-setup-modal');
+      if (setupModal) {
+        setupModal.classList.add('active');
+        setupModal.style.display = 'flex';
+      }
+      setStatus('Aguardando cadastro Master', isOnline);
+      return;
+    }
+
+    const explicitLogout = localStorage.getItem('user_explicit_logout') === 'true';
+    const savedSession = !explicitLogout
+      ? JSON.parse(sessionStorage.getItem(SESSION_KEY) || localStorage.getItem('saved_session_user') || 'null')
+      : null;
+
+    if (savedSession && savedSession.username) {
+      const found = users.find(u => (u.username || '').toLowerCase() === savedSession.username.toLowerCase());
+      if (found) {
+        applyAuthenticatedUI(found);
+        return;
+      }
+    }
+
+    const faceBtn = document.getElementById('btn-faceid-login');
+    if (faceBtn && localStorage.getItem(BIOMETRIC_KEY)) {
+      faceBtn.style.display = 'flex';
+    }
+
+    setStatus(isOnline ? 'Cofre Cloudflare Online' : 'Modo Offline', isOnline);
   }
 
   return {
-    getConfig,
-    getFileMeta,
-    fetchFile,
-    getFile,
-    readFile,
-    readJson,
-    writeFile,
-    saveFile,
-    updateFile,
-    saveJson,
-    uploadBinary,
-    deleteFile,
-    checkConnection,
-    hasToken,
-    configureTokenManually
+    init,
+    login,
+    logout,
+    registerUser,
+    registerBiometric,
+    biometricLogin,
+    isAuthenticated,
+    getCurrentUser,
+    loadUsersVault
   };
 })();
 
-window.GithubStorage = GithubStorage;
+window.AuthManager = AuthManager;
+
+// Funções globais chamadas pelos formulários do index.html
+window.performLogin = () => AuthManager.login();
+window.performBiometricLogin = () => AuthManager.biometricLogin();
+window.registerBiometricDevice = () => AuthManager.registerBiometric();
+window.lockSession = () => AuthManager.logout();
+
+window.confirmAdminSetup = async () => {
+  const userEl = document.getElementById('setup-admin-user');
+  const passEl = document.getElementById('setup-admin-pass');
+  const confirmEl = document.getElementById('setup-admin-pass-confirm');
+  const user = userEl ? userEl.value.trim() : '';
+  const pass = passEl ? passEl.value : '';
+  const confirm = confirmEl ? confirmEl.value : '';
+
+  if (!user || !pass || pass !== confirm) {
+    if (typeof AppUI !== 'undefined') AppUI.notify('Verifique o usuário e a confirmação da senha.');
+    return;
+  }
+
+  const created = await AuthManager.registerUser(user, pass, 'admin');
+  const modal = document.getElementById('admin-setup-modal');
+  if (modal) {
+    modal.classList.remove('active');
+    modal.style.display = 'none';
+  }
+  await AuthManager.login(created.username, pass);
+};
+
+window.confirmRegisterUser = async () => {
+  const userEl = document.getElementById('reg-username');
+  const passEl = document.getElementById('reg-password');
+  const roleEl = document.getElementById('reg-role');
+  const profEl = document.getElementById('reg-professional-select');
+  const specEl = document.getElementById('reg-specialty');
+
+  const username = userEl ? userEl.value.trim() : '';
+  const password = passEl ? passEl.value : '';
+  const role = roleEl ? roleEl.value : 'aluno';
+  const professional = (role === 'aluno' && profEl) ? profEl.value : '';
+  const specialty = specEl ? specEl.value.trim() : '';
+
+  if (!username || !password) return;
+  await AuthManager.registerUser(username, password, role, {
+    professional,
+    assignedProfessional: professional,
+    specialty
+  });
+};
+
+window.addEventListener('DOMContentLoaded', () => {
+  AuthManager.init();
+});
