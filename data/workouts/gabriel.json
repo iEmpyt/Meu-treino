@@ -1,0 +1,847 @@
+{
+  "SEG": [
+    {
+      "name": "Puxada Frontal Aberta",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "45",
+      "setWeights": [
+        "45",
+        "45",
+        "45"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Remada Baixa Triângulo",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "20",
+      "setWeights": [
+        "20",
+        "20",
+        "20"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Puxada Fechada Supinada",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "40",
+      "setWeights": [
+        "40",
+        "40",
+        "40"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Remada Curvada / Maq.",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "20",
+      "setWeights": [
+        "20",
+        "20",
+        "20"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Rosca Scott Barra W",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10 kg/lado",
+      "setWeights": [
+        "10 kg/lado",
+        "10 kg/lado",
+        "10 kg/lado"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Rosca Direta Barra",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10 kg/lado",
+      "setWeights": [
+        "10 kg/lado",
+        "10 kg/lado",
+        "10 kg/lado"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Rosca Martelo",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10 kg/lado",
+      "setWeights": [
+        "10 kg/lado",
+        "10 kg/lado",
+        "10 kg/lado"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "TER": [
+    {
+      "name": "Supino Reto Barra",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "16 kg/lado",
+      "setWeights": [
+        "16 kg/lado",
+        "16 kg/lado",
+        "16 kg/lado"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Supino Inclinado Máquina",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "25",
+      "setWeights": [
+        "25",
+        "25",
+        "25"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Peck Deck (Crucifixo)",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "35",
+      "setWeights": [
+        "35",
+        "35",
+        "35"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Tríceps Pulley",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "25",
+      "setWeights": [
+        "25",
+        "25",
+        "25"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Tríceps Corda",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "20",
+      "setWeights": [
+        "20",
+        "20",
+        "20"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Tríceps Testa",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "8 kg/lado",
+      "setWeights": [
+        "8 kg/lado",
+        "8 kg/lado",
+        "8 kg/lado"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    }
+  ],
+  "QUA": [
+    {
+      "name": "Leg Press 45°",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "130",
+      "setWeights": [
+        "130",
+        "130",
+        "130"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Cadeira Extensora",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "50",
+      "setWeights": [
+        "50",
+        "50",
+        "50"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Mesa Flexora",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "50",
+      "setWeights": [
+        "50",
+        "50",
+        "50"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Desenvolvimento Máquina",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "15",
+      "setWeights": [
+        "15",
+        "15",
+        "15"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Elevação Lateral",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "6 kg/halter",
+      "setWeights": [
+        "6 kg/halter",
+        "6 kg/halter",
+        "6 kg/halter"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Peck Deck Inverso",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "25",
+      "setWeights": [
+        "25",
+        "25",
+        "25"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    }
+  ],
+  "QUI": [
+    {
+      "name": "Puxada Frontal Aberta",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "45",
+      "setWeights": [
+        "45",
+        "45",
+        "45"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Puxada Fechada Supinada",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "40",
+      "setWeights": [
+        "40",
+        "40",
+        "40"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Remada Baixa Triângulo",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "15",
+      "setWeights": [
+        "15",
+        "15",
+        "15"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Remada Curvada / Maq.",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "15",
+      "setWeights": [
+        "15",
+        "15",
+        "15"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Rosca Scott Barra W",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10 kg/lado",
+      "setWeights": [
+        "10 kg/lado",
+        "10 kg/lado",
+        "10 kg/lado"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Rosca Direta Barra",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10 kg/lado",
+      "setWeights": [
+        "10 kg/lado",
+        "10 kg/lado",
+        "10 kg/lado"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Rosca Martelo",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10 kg/lado",
+      "setWeights": [
+        "10 kg/lado",
+        "10 kg/lado",
+        "10 kg/lado"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    }
+  ],
+  "SEX": [
+    {
+      "name": "Supino Inclinado Máquina",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "25",
+      "setWeights": [
+        "25",
+        "25",
+        "25"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Supino Reto Barra",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "16 kg/lado",
+      "setWeights": [
+        "16 kg/lado",
+        "16 kg/lado",
+        "16 kg/lado"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Peck Deck (Crucifixo)",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "35",
+      "setWeights": [
+        "35",
+        "35",
+        "35"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Tríceps Pulley",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "25",
+      "setWeights": [
+        "25",
+        "25",
+        "25"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Tríceps Corda",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "20",
+      "setWeights": [
+        "20",
+        "20",
+        "20"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Tríceps Testa",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "8 kg/lado",
+      "setWeights": [
+        "8 kg/lado",
+        "8 kg/lado",
+        "8 kg/lado"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    }
+  ],
+  "SAB": [
+    {
+      "name": "Leg Press 45°",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "130",
+      "setWeights": [
+        "130",
+        "130",
+        "130"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Cadeira Extensora",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "50",
+      "setWeights": [
+        "50",
+        "50",
+        "50"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Mesa Flexora",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "50",
+      "setWeights": [
+        "50",
+        "50",
+        "50"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Desenvolvimento Máquina",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "15",
+      "setWeights": [
+        "15",
+        "15",
+        "15"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Elevação Lateral",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "6 kg/halter",
+      "setWeights": [
+        "6 kg/halter",
+        "6 kg/halter",
+        "6 kg/halter"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Peck Deck Inverso",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "25",
+      "setWeights": [
+        "25",
+        "25",
+        "25"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    }
+  ],
+  "DOM": [],
+  "A": [
+    {
+      "name": "Puxada Frontal Aberta",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "40",
+      "setWeights": [
+        "40",
+        "40",
+        "40"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Remada Baixa Triângulo",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "15",
+      "setWeights": [
+        "15",
+        "15",
+        "15"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Puxada Fechada Supinada",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "40",
+      "setWeights": [
+        "40",
+        "40",
+        "40"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Remada Curvada / Maq.",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "15",
+      "setWeights": [
+        "15",
+        "15",
+        "15"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Rosca Scott Barra W",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10 kg/lado",
+      "setWeights": [
+        "10 kg/lado",
+        "10 kg/lado",
+        "10 kg/lado"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Rosca Direta Barra",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10 kg/lado",
+      "setWeights": [
+        "10 kg/lado",
+        "10 kg/lado",
+        "10 kg/lado"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Rosca Martelo",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10 kg/lado",
+      "setWeights": [
+        "10 kg/lado",
+        "10 kg/lado",
+        "10 kg/lado"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    }
+  ],
+  "B": [
+    {
+      "name": "Supino Reto Barra",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "16 kg/lado",
+      "setWeights": [
+        "16 kg/lado",
+        "16 kg/lado",
+        "16 kg/lado"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Supino Inclinado Máquina",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "25",
+      "setWeights": [
+        "25",
+        "25",
+        "25"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Peck Deck (Crucifixo)",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "35",
+      "setWeights": [
+        "35",
+        "35",
+        "35"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Tríceps Pulley",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "25",
+      "setWeights": [
+        "25",
+        "25",
+        "25"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Tríceps Corda",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "20",
+      "setWeights": [
+        "20",
+        "20",
+        "20"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Tríceps Testa",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "8 kg/lado",
+      "setWeights": [
+        "8 kg/lado",
+        "8 kg/lado",
+        "8 kg/lado"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    }
+  ],
+  "C": [
+    {
+      "name": "Leg Press 45°",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "130",
+      "setWeights": [
+        "130",
+        "130",
+        "130"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Cadeira Extensora",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "50",
+      "setWeights": [
+        "50",
+        "50",
+        "50"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Mesa Flexora",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "50",
+      "setWeights": [
+        "50",
+        "50",
+        "50"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Desenvolvimento Máquina",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "15",
+      "setWeights": [
+        "15",
+        "15",
+        "15"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Elevação Lateral",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "6 kg/halter",
+      "setWeights": [
+        "6 kg/halter",
+        "6 kg/halter",
+        "6 kg/halter"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Peck Deck Inverso",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "25",
+      "setWeights": [
+        "25",
+        "25",
+        "25"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    }
+  ]
+}
