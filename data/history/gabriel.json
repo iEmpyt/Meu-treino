@@ -1,0 +1,91 @@
+[
+  {
+    "date": "2026-12-14",
+    "timestamp": "2026-12-14T20:32:46.366Z",
+    "user": "Gabriel",
+    "day": "SEG",
+    "workoutName": "Segunda • Treino A",
+    "setsCompleted": 21,
+    "totalSets": 21,
+    "volumeKg": 5580,
+    "exercises": [
+      {
+        "name": "Puxada Frontal Aberta",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "45",
+          "45",
+          "45"
+        ]
+      },
+      {
+        "name": "Remada Baixa Triângulo",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "20",
+          "20",
+          "20"
+        ]
+      },
+      {
+        "name": "Puxada Fechada Supinada",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "40",
+          "40",
+          "40"
+        ]
+      },
+      {
+        "name": "Remada Curvada / Maq.",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "20",
+          "20",
+          "20"
+        ]
+      },
+      {
+        "name": "Rosca Scott Barra W",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "10 kg/lado",
+          "10 kg/lado",
+          "10 kg/lado"
+        ]
+      },
+      {
+        "name": "Rosca Direta Barra",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "10 kg/lado",
+          "10 kg/lado",
+          "10 kg/lado"
+        ]
+      },
+      {
+        "name": "Rosca Martelo",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "10 kg/lado",
+          "10 kg/lado",
+          "10 kg/lado"
+        ]
+      }
+    ]
+  }
+]
