@@ -776,67 +776,24 @@
   </div>
 
   <!-- SCRIPTS MODULARES -->
-  <script src="js/config.js?v=27"></script>
-  <script src="js/github-storage.js?v=27"></script>
+  <script src="js/config.js?v=28"></script>
+  <script src="js/github-storage.js?v=28"></script>
+  <script src="js/auth.js?v=28"></script>
+  <script src="js/workout.js?v=28"></script>
+  <script src="js/assessment.js?v=28"></script>
   <script>
-    if (typeof window.GithubStorage === 'undefined') {
-      window.GithubStorage = {
-        getConfig: () => ({
-          proxyUrl: (typeof SYSTEM_CONFIG !== 'undefined' && SYSTEM_CONFIG.PROXY_URL) || 'https://meu-treino-proxy.gabriel-carvalho-santos.workers.dev/api',
-          owner: 'iEmpyt',
-          repo: 'Meu-treino',
-          branch: 'main'
-        }),
-        async getFileMeta(path) {
-          const cleanPath = String(path || '').replace(/^\/+/, '');
-          const resp = await fetch(`${this.getConfig().proxyUrl}/${cleanPath}?t=${Date.now()}`, { cache: 'no-store' });
-          if (!resp.ok) return null;
-          const data = await resp.json();
-          const content = data.content ? decodeURIComponent(escape(atob(data.content.replace(/\n/g, '')))) : '';
-          return { sha: data.sha || null, content, raw: data };
-        },
-        async readFile(path) {
-          const meta = await this.getFileMeta(path);
-          return meta ? meta.content : null;
-        },
-        async readJson(path) {
-          const txt = await this.readFile(path);
-          return txt ? JSON.parse(txt) : null;
-        },
-        async writeFile(path, content, commitMessage, knownSha = null, isBase64 = false) {
-          const cleanPath = String(path || '').replace(/^\/+/, '');
-          let sha = knownSha;
-          if (!sha) {
-            const existing = await this.getFileMeta(cleanPath).catch(() => null);
-            if (existing) sha = existing.sha;
-          }
-          const serialized = typeof content === 'string' ? content : JSON.stringify(content, null, 2);
-          const body = {
-            message: commitMessage || `Atualizar ${cleanPath}`,
-            content: isBase64 ? serialized : btoa(unescape(encodeURIComponent(serialized))),
-            branch: 'main'
-          };
-          if (sha) body.sha = sha;
-          const resp = await fetch(`${this.getConfig().proxyUrl}/${cleanPath}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body)
-          });
-          if (!resp.ok) throw new Error(`Erro HTTP ${resp.status}`);
-          return resp.json();
-        },
-        saveFile(p, c, m, s) { return this.writeFile(p, c, m, s, false); },
-        saveJson(p, d, m, s) { return this.writeFile(p, JSON.stringify(d, null, 2), m, s, false); },
-        uploadBinary(p, b, m) { return this.writeFile(p, b, m, null, true); },
-        hasToken: () => true
+    if (typeof window.AuthManager === 'undefined') {
+      console.warn('AuthManager não carregou via js/auth.js - ativando fallback');
+      window.AuthManager = {
+        init: async () => {},
+        login: async () => false,
+        logout: () => {},
+        isAuthenticated: () => false
       };
     }
-    var GithubStorage = window.GithubStorage;
+    var AuthManager = window.AuthManager;
   </script>
-  <script src="js/auth.js?v=27"></script>
-  <script src="js/workout.js?v=27"></script>
-  <script src="js/assessment.js?v=27"></script>
-  <script src="js/app.js?v=27"></script>
+  <script src="js/app.js?v=28"></script>
 
   <!-- REPOSITÓRIO UNIFICADO DE USUÁRIOS VIA CLOUDFLARE WORKER PROXY -->
   <script>
