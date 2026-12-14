@@ -1,6 +1,15 @@
+const SYSTEM_CONFIG = {
+  GH_USER: "iEmpyt",
+  GH_REPO: "Meu-treino",
+  GH_BRANCH: "main",
+  GH_TOKEN: "", // Segredo guardado exclusivamente no Cloudflare Worker
+  PROXY_URL: "https://meu-treino-proxy.gabriel-carvalho-santos.workers.dev/api"
+};
+
 const CONFIG = {
-  GH_OWNER: 'iEmpyt',
-  GH_REPO: 'Meu-treino', // Coloque o nome exato do repositório
-  GH_BRANCH: 'main',
-  GH_TOKEN: '' // Deixe vazio para o GitHub não revogar; cole pelo app no iPhone
+  GITHUB_OWNER: SYSTEM_CONFIG.GH_USER,
+  GITHUB_REPO: SYSTEM_CONFIG.GH_REPO,
+  GITHUB_BRANCH: SYSTEM_CONFIG.GH_BRANCH,
+  GITHUB_TOKEN: "",
+  PROXY_URL: SYSTEM_CONFIG.PROXY_URL
 };
