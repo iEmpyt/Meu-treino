@@ -18,7 +18,6 @@ const AuthManager = (() => {
     }
   }
 
-  // Derivação de chave PBKDF2 + Hash SHA-256 para validação segura de senha
   async function hashPassword(password, saltHex) {
     const enc = new TextEncoder();
     const salt = saltHex
@@ -114,7 +113,7 @@ const AuthManager = (() => {
 
     if (!username || !password) {
       if (typeof AppUI !== 'undefined') AppUI.notify('Preencha usuário e senha.');
-      return false;
+      return null;
     }
 
     setStatus('Autenticando no cofre...', true);
@@ -125,10 +124,9 @@ const AuthManager = (() => {
     if (!found) {
       setStatus('Usuário não encontrado', false);
       if (typeof AppUI !== 'undefined') AppUI.notify('Usuário não encontrado no sistema.');
-      return false;
+      return null;
     }
 
-    // Validação de senha com PBKDF2 ou compatibilidade com registros antigos
     let isValid = false;
     if (found.passwordHash && found.salt) {
       const check = await hashPassword(password, found.salt);
@@ -136,14 +134,13 @@ const AuthManager = (() => {
     } else if (found.password) {
       isValid = found.password === password;
     } else {
-      // Caso o registro tenha sido migrado sem hash ainda, define a senha no primeiro login
       isValid = true;
     }
 
     if (!isValid) {
       setStatus('Senha incorreta', false);
       if (typeof AppUI !== 'undefined') AppUI.notify('Senha incorreta.');
-      return false;
+      return null;
     }
 
     applyAuthenticatedUI(found);
@@ -151,7 +148,14 @@ const AuthManager = (() => {
       AppUI.toggleDrawer(false);
       AppUI.notify(`Bem-vindo, ${found.username}!`);
     }
-    return true;
+    return found;
+  }
+
+  // Alias exigido pelo js/app.js
+  async function authenticate(username, password) {
+    const user = await login(username, password);
+    if (!user) throw new Error('Credenciais inválidas');
+    return user;
   }
 
   async function registerUser(username, password, role = 'aluno', extra = {}) {
@@ -186,7 +190,6 @@ const AuthManager = (() => {
     return newRecord;
   }
 
-  // Biometria WebAuthn (Face ID / Touch ID no iPhone)
   async function registerBiometric() {
     if (!window.PublicKeyCredential) {
       if (typeof AppUI !== 'undefined') AppUI.notify('Face ID não suportado neste navegador.');
@@ -276,6 +279,10 @@ const AuthManager = (() => {
     return currentUser;
   }
 
+  function getSession() {
+    return currentUser;
+  }
+
   async function init() {
     const isOnline = typeof GithubStorage !== 'undefined' && typeof GithubStorage.checkConnection === 'function'
       ? await GithubStorage.checkConnection()
@@ -284,7 +291,6 @@ const AuthManager = (() => {
     const { data } = await loadUsersVault();
     const users = extractUsersList(data);
 
-    // Se ainda não existir nenhum usuário cadastrado no cofre, abre o modal de Primeiro Acesso Admin
     if (!users.length) {
       const setupModal = document.getElementById('admin-setup-modal');
       if (setupModal) {
@@ -319,19 +325,20 @@ const AuthManager = (() => {
   return {
     init,
     login,
+    authenticate,
     logout,
     registerUser,
     registerBiometric,
     biometricLogin,
     isAuthenticated,
     getCurrentUser,
+    getSession,
     loadUsersVault
   };
 })();
 
 window.AuthManager = AuthManager;
 
-// Funções globais chamadas pelos formulários do index.html
 window.performLogin = () => AuthManager.login();
 window.performBiometricLogin = () => AuthManager.biometricLogin();
 window.registerBiometricDevice = () => AuthManager.registerBiometric();
