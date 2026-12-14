@@ -255,7 +255,19 @@
             <i data-lucide="user-check" class="w-4 h-4 text-brandCyan shrink-0"></i>
             <span class="text-xs font-extrabold app-text-primary truncate">Editando ficha de: <strong id="editing-student-name" class="text-brandCyan"></strong></span>
           </div>
-          <button type="button" onclick="WeeklyWorkoutManager.saveCurrentUserWorkout()" class="text-[11px] font-black text-brandCyan underline shrink-0 cursor-pointer">Salvar Ficha</button>
+          <button type="button" onclick="AppUI.saveTemplate()" class="text-[11px] font-black text-brandCyan underline shrink-0 cursor-pointer">Salvar Ficha</button>
+        </div>
+
+        <!-- BOTÃO RÁPIDO PARA ENVIAR ALTERAÇÕES DA FICHA AO GITHUB SOMENTE SOB DEMANDA -->
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span id="unsaved-workout-badge" style="display: none;" class="text-[11px] font-bold text-amber-400 flex items-center gap-1">
+            <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+            <span>Alterações locais não enviadas</span>
+          </span>
+          <button type="button" onclick="AppUI.saveTemplate()" class="ml-auto glass-icon-btn px-3.5 py-2 rounded-xl text-[11px] font-black text-brandCyan border-cyan-400/40 inline-flex items-center gap-1.5 active:scale-95 cursor-pointer">
+            <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+            <span>Salvar Ficha no GitHub</span>
+          </button>
         </div>
 
         <!-- PAINEL DE MÉTRICAS LIQUID GLASS SUAVE -->
@@ -909,29 +921,6 @@
           if (list.length) return { raw: directData, users: list, sha: lastSha };
         }
 
-        if (typeof GithubStorage !== 'undefined') {
-          const candidates = ['getFile', 'readFile', 'loadJson', 'fetchFile', 'readJson'];
-          for (const fnName of candidates) {
-            if (typeof GithubStorage[fnName] === 'function') {
-              try {
-                const res = await GithubStorage[fnName](FILE_PATH);
-                if (res) {
-                  if (res.sha) lastSha = res.sha;
-                  const parsed = typeof res.content === 'string'
-                    ? JSON.parse(res.content)
-                    : (res.data || res.content || res);
-                  if (parsed) {
-                    lastRawObject = parsed;
-                    localStorage.setItem('users_config_cache', JSON.stringify(parsed));
-                    const list = normalizeList(parsed);
-                    if (list.length) return { raw: parsed, users: list, sha: lastSha };
-                  }
-                }
-              } catch (e) {}
-            }
-          }
-        }
-
         try {
           const resp = await fetch('./' + FILE_PATH + '?t=' + Date.now(), { cache: 'no-store' });
           if (resp.ok) {
@@ -970,10 +959,6 @@
         window.usersConfig = updatedRaw;
         window.USERS_CONFIG = updatedRaw;
 
-        if (typeof window.saveUsersConfig === 'function') {
-          try { await window.saveUsersConfig(updatedRaw); } catch (e) {}
-        }
-
         await writeGithubDirect(serialized, commitMsg);
         return true;
       }
@@ -988,7 +973,7 @@
       return { fetchVault, saveVault, normalizeList, getProfessionals, getRepoConfig };
     })();
 
-    // GERENCIADOR SEMANAL DE TREINOS (SEG=A, TER=B, QUA=C, QUI=A, SEX=B, SAB=C) + ORDENAÇÃO + SUBSTITUIÇÕES + HISTÓRICO
+    // GERENCIADOR SEMANAL DE TREINOS (ENVIO AO GITHUB SOMENTE NOS BOTÕES DE SALVAR)
     const WeeklyWorkoutManager = (() => {
       const DAYS = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB', 'DOM'];
       const DAY_LABELS = {
@@ -1018,6 +1003,8 @@
       let targetUsername = '';
       let currentPlan = createEmptyPlan();
       let currentSha = null;
+      let isLoadingUser = false;
+      let hasUnsavedChanges = false;
 
       function createEmptyPlan() {
         return {
@@ -1033,6 +1020,46 @@
           .normalize('NFD')
           .replace(/[\u0300-\u036f]/g, '')
           .replace(/[^a-z0-9_-]+/g, '_');
+      }
+
+      function resolveEffectiveUsername() {
+        if (targetUsername && targetUsername.toLowerCase() !== 'visitante') {
+          return targetUsername;
+        }
+        const domUser = (document.getElementById('header-user-title')?.textContent || '').trim();
+        if (domUser && domUser.toLowerCase() !== 'visitante') {
+          targetUsername = domUser;
+          return domUser;
+        }
+        for (const key of ['active_session', 'saved_session_user', 'current_user']) {
+          try {
+            const raw = sessionStorage.getItem(key) || localStorage.getItem(key);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              const u = (parsed.username || parsed.user || '').trim();
+              if (u && u.toLowerCase() !== 'visitante') {
+                targetUsername = u;
+                return u;
+              }
+            }
+          } catch (e) {}
+        }
+        return '';
+      }
+
+      function updateUnsavedBadge() {
+        const badge = document.getElementById('unsaved-workout-badge');
+        if (badge) {
+          badge.style.display = hasUnsavedChanges ? 'flex' : 'none';
+        }
+      }
+
+      function persistLocalOnly() {
+        const user = resolveEffectiveUsername();
+        if (!user) return;
+        hasUnsavedChanges = true;
+        updateUnsavedBadge();
+        localStorage.setItem(`weekly_workout_${slugifyUser(user)}`, JSON.stringify(currentPlan));
       }
 
       function hasAnyExercise(planObj) {
@@ -1086,18 +1113,10 @@
         const raw = String(username || '').trim();
         const lower = raw.toLowerCase();
         const slug = slugifyUser(raw);
-        const cap = lower ? lower.charAt(0).toUpperCase() + lower.slice(1) : '';
         return Array.from(new Set([
-          `data/workouts/${lower}.json`,
-          `data/workouts/${raw}.json`,
           `data/workouts/${slug}.json`,
-          `data/${lower}/workout.json`,
-          `data/${raw}/workout.json`,
-          `data/${cap}/workout.json`,
-          `workouts/${lower}.json`,
-          `workouts/${raw}.json`,
-          `users/${lower}/workout.json`,
-          `users/${cap}/workout.json`
+          `data/workouts/${lower}.json`,
+          `data/workouts/${raw}.json`
         ]));
       }
 
@@ -1141,22 +1160,30 @@
         }
 
         const serialized = JSON.stringify(dataObj, null, 2);
-        const body = {
-          message: commitMsg || 'Atualizar ficha semanal',
-          content: btoa(unescape(encodeURIComponent(serialized))),
-          branch
-        };
-        if (sha) body.sha = sha;
+        const attemptPut = async (useSha) => {
+          const body = {
+            message: commitMsg || 'Atualizar ficha semanal',
+            content: btoa(unescape(encodeURIComponent(serialized))),
+            branch
+          };
+          if (useSha) body.sha = useSha;
 
-        const resp = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
-          method: 'PUT',
-          headers: {
-            Authorization: `token ${token}`,
-            Accept: 'application/vnd.github.v3+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(body)
-        });
+          return fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
+            method: 'PUT',
+            headers: {
+              Authorization: `token ${token}`,
+              Accept: 'application/vnd.github.v3+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(body)
+          });
+        };
+
+        let resp = await attemptPut(sha);
+        if (resp.status === 409 || resp.status === 422) {
+          const fresh = await readGithubJson(path);
+          resp = await attemptPut(fresh?.sha || null);
+        }
 
         if (!resp.ok) {
           const err = await resp.json().catch(() => ({}));
@@ -1167,79 +1194,9 @@
         return res?.content?.sha || sha;
       }
 
-      function extractLegacyFromRuntimeAndDom() {
-        const result = { A: [], B: [], C: [] };
-
-        const globalCandidates = [
-          window.workoutData,
-          window.WORKOUT_DATA,
-          window.DEFAULT_WORKOUTS,
-          window.currentWorkoutData,
-          (typeof WorkoutManager !== 'undefined' && (WorkoutManager.data || WorkoutManager.workouts || WorkoutManager.currentWorkouts))
-        ];
-
-        for (const cand of globalCandidates) {
-          if (!cand || typeof cand !== 'object') continue;
-          const src = cand.workouts || cand.plan || cand;
-          if ((Array.isArray(src.A) && src.A.length) || (Array.isArray(src.B) && src.B.length) || (Array.isArray(src.C) && src.C.length)) {
-            ['A', 'B', 'C'].forEach(k => {
-              if (Array.isArray(src[k])) {
-                result[k] = src[k].map(normalizeExerciseItem).filter(Boolean);
-              }
-            });
-            return result;
-          }
-        }
-
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (!k || k.startsWith('weekly_workout_')) continue;
-          try {
-            const parsed = JSON.parse(localStorage.getItem(k));
-            if (parsed && typeof parsed === 'object') {
-              const src = parsed.workouts || parsed.plan || parsed;
-              if ((Array.isArray(src.A) && src.A.length) || (Array.isArray(src.B) && src.B.length) || (Array.isArray(src.C) && src.C.length)) {
-                ['A', 'B', 'C'].forEach(tab => {
-                  if (Array.isArray(src[tab])) {
-                    result[tab] = src[tab].map(normalizeExerciseItem).filter(Boolean);
-                  }
-                });
-                return result;
-              }
-            }
-          } catch (e) {}
-        }
-
-        ['A', 'B', 'C'].forEach(tab => {
-          const container = document.getElementById('list-' + tab);
-          if (!container) return;
-          Array.from(container.children).forEach(card => {
-            const titleEl = card.querySelector('h2, h3, h4, .exercise-title, [data-ex-name]');
-            const name = (card.getAttribute('data-ex-name') || titleEl?.textContent || '').trim();
-            if (!name) return;
-            const weightInputs = Array.from(card.querySelectorAll('input[type="number"], input[placeholder*="kg"], input.weight-input'));
-            const setWeights = weightInputs.map(inp => cleanWeightText(inp.value || inp.placeholder || ''));
-            const weightEl = card.querySelector('[data-weight], .weight-badge');
-            const repsEl = card.querySelector('[data-reps], .reps-badge');
-            const setEls = card.querySelectorAll('.series-row, [data-set-index], input[type="checkbox"]');
-            const baseW = setWeights[0] || cleanWeightText(weightEl?.textContent || '');
-            result[tab].push(normalizeExerciseItem({
-              name,
-              weight: baseW,
-              setWeights: setWeights.length ? setWeights : undefined,
-              reps: (repsEl?.textContent || '8-12').trim(),
-              sets: setEls.length > 0 ? Math.min(setEls.length, 6) : 3,
-              videoUrl: card.getAttribute('data-video-url') || ''
-            }));
-          });
-        });
-
-        return result;
-      }
-
       function normalizeWorkoutStructure(raw) {
         const plan = createEmptyPlan();
-        if (!raw || typeof raw !== 'object') return { plan, migrated: false };
+        if (!raw || typeof raw !== 'object') return { plan };
 
         const src = raw.workouts || raw.plan || raw.days || raw;
         let hasWeekly = false;
@@ -1257,7 +1214,6 @@
           }
         });
 
-        let migrated = false;
         if (!hasWeekly && (plan.A.length || plan.B.length || plan.C.length)) {
           plan.SEG = JSON.parse(JSON.stringify(plan.A));
           plan.TER = JSON.parse(JSON.stringify(plan.B));
@@ -1266,10 +1222,9 @@
           plan.SEX = JSON.parse(JSON.stringify(plan.B));
           plan.SAB = JSON.parse(JSON.stringify(plan.C));
           plan.DOM = [];
-          migrated = true;
         }
 
-        return { plan, migrated };
+        return { plan };
       }
 
       async function initializeEmptyWorkoutForUser(username) {
@@ -1281,83 +1236,104 @@
         } catch (e) {}
       }
 
-      async function loadForUser(username, isStudentView) {
+      async function loadForUser(username, isStudentView, forceReload) {
         if (!username || username.toLowerCase() === 'visitante') return;
-        targetUsername = username;
-
-        const banner = document.getElementById('editing-student-banner');
-        const bannerName = document.getElementById('editing-student-name');
-        if (banner && bannerName) {
-          banner.style.display = isStudentView ? 'flex' : 'none';
-          bannerName.textContent = username;
+        if (isLoadingUser) return;
+        if (!forceReload && targetUsername.toLowerCase() === username.toLowerCase() && hasAnyExercise(currentPlan)) {
+          renderAllDays();
+          return;
         }
 
-        const localKey = `weekly_workout_${slugifyUser(username)}`;
-        const isProtected = PROTECTED_USERS.includes(username.trim().toLowerCase());
-        let loaded = null;
-        let loadedPath = `data/workouts/${slugifyUser(username)}.json`;
-
-        for (const p of getCandidatePaths(username)) {
-          const found = await readGithubJson(p);
-          if (found && found.json) {
-            currentSha = found.sha;
-            loadedPath = found.path;
-            if (isProtected && !hasAnyExercise(found.json)) {
-              continue;
-            }
-            loaded = found.json;
-            break;
+        isLoadingUser = true;
+        try {
+          if (targetUsername.toLowerCase() !== username.toLowerCase()) {
+            hasUnsavedChanges = false;
+            updateUnsavedBadge();
           }
-        }
+          targetUsername = username;
 
-        if (!loaded) {
-          try {
-            const cached = JSON.parse(localStorage.getItem(localKey) || 'null');
-            if (cached && (!isProtected || hasAnyExercise(cached))) {
-              loaded = cached;
-            }
-          } catch (e) {}
-        }
-
-        if ((!loaded || !hasAnyExercise(loaded)) && isProtected) {
-          if (typeof WorkoutManager !== 'undefined' && typeof WorkoutManager.loadUserWorkout === 'function') {
-            try { await WorkoutManager.loadUserWorkout(username); } catch (e) {}
+          const banner = document.getElementById('editing-student-banner');
+          const bannerName = document.getElementById('editing-student-name');
+          if (banner && bannerName) {
+            banner.style.display = isStudentView ? 'flex' : 'none';
+            bannerName.textContent = username;
           }
-          const legacyRecovered = extractLegacyFromRuntimeAndDom();
-          if (hasAnyExercise(legacyRecovered)) {
-            loaded = legacyRecovered;
-          }
-        }
 
-        if (!loaded) {
-          currentPlan = createEmptyPlan();
-        } else {
-          const { plan, migrated } = normalizeWorkoutStructure(loaded);
-          currentPlan = plan;
-          if (migrated && hasAnyExercise(currentPlan)) {
-            localStorage.setItem(localKey, JSON.stringify(currentPlan));
+          const localKey = `weekly_workout_${slugifyUser(username)}`;
+          const isProtected = PROTECTED_USERS.includes(username.trim().toLowerCase());
+          let loaded = null;
+
+          if (hasUnsavedChanges) {
             try {
-              currentSha = await writeGithubJson(loadedPath, currentPlan, `Restaurar e mapear treino semanal ABC 2x de ${username}`, currentSha);
+              const draft = JSON.parse(localStorage.getItem(localKey) || 'null');
+              if (draft) loaded = draft;
             } catch (e) {}
           }
-        }
 
-        localStorage.setItem(localKey, JSON.stringify(currentPlan));
-        renderAllDays();
+          if (!loaded) {
+            for (const p of getCandidatePaths(username)) {
+              const found = await readGithubJson(p);
+              if (found && found.json) {
+                currentSha = found.sha;
+                if (isProtected && !hasAnyExercise(found.json)) continue;
+                loaded = found.json;
+                break;
+              }
+            }
+          }
+
+          if (!loaded) {
+            try {
+              const cached = JSON.parse(localStorage.getItem(localKey) || 'null');
+              if (cached && (!isProtected || hasAnyExercise(cached))) {
+                loaded = cached;
+              }
+            } catch (e) {}
+          }
+
+          if (!loaded) {
+            currentPlan = createEmptyPlan();
+          } else {
+            const { plan } = normalizeWorkoutStructure(loaded);
+            currentPlan = plan;
+          }
+
+          localStorage.setItem(localKey, JSON.stringify(currentPlan));
+          renderAllDays();
+        } finally {
+          isLoadingUser = false;
+        }
       }
 
-      async function saveCurrentUserWorkout(silent) {
-        if (!targetUsername) return;
-        const localKey = `weekly_workout_${slugifyUser(targetUsername)}`;
+      // ÚNICA FUNÇÃO QUE ENVIA A FICHA PARA O GITHUB (CHAMADA PELOS BOTÕES DE SALVAR)
+      async function pushWorkoutToGithub(silent) {
+        const user = resolveEffectiveUsername();
+        if (!user) return false;
+
+        const localKey = `weekly_workout_${slugifyUser(user)}`;
         localStorage.setItem(localKey, JSON.stringify(currentPlan));
 
-        const path = `data/workouts/${slugifyUser(targetUsername)}.json`;
+        const path = `data/workouts/${slugifyUser(user)}.json`;
         try {
-          currentSha = await writeGithubJson(path, currentPlan, `Salvar ficha semanal de ${targetUsername}`, currentSha);
-          if (!silent) AppUI.notify(`Ficha semanal e cargas de ${targetUsername} salvas!`);
+          currentSha = await writeGithubJson(path, currentPlan, `Salvar ficha semanal de ${user}`, currentSha);
+          hasUnsavedChanges = false;
+          updateUnsavedBadge();
+          if (!silent) AppUI.notify(`Ficha semanal de ${user} salva no GitHub!`);
+          return true;
         } catch (err) {
-          if (!silent) AppUI.notify('Cargas salvas no aparelho. Configure o Token GitHub para nuvem.');
+          if (!silent) AppUI.notify('Erro ao enviar para o GitHub. Verifique o Token.');
+          return false;
         }
+      }
+
+      // ESPELHAR SEMANA ABC 2x SOMENTE LOCALMENTE (AGUARDA BOTÃO SALVAR FICHA)
+      function syncAbcMirrorFromFirstHalf() {
+        currentPlan.QUI = JSON.parse(JSON.stringify(currentPlan.SEG || [])).map(ex => ({ ...ex, completedSets: [] }));
+        currentPlan.SEX = JSON.parse(JSON.stringify(currentPlan.TER || [])).map(ex => ({ ...ex, completedSets: [] }));
+        currentPlan.SAB = JSON.parse(JSON.stringify(currentPlan.QUA || [])).map(ex => ({ ...ex, completedSets: [] }));
+        persistLocalOnly();
+        renderAllDays();
+        AppUI.notify('QUI, SEX e SÁB copiados! Clique em "Salvar Ficha no GitHub" para gravar.');
       }
 
       function getActiveDayStats() {
@@ -1411,14 +1387,20 @@
         };
       }
 
+      // CHAMADA EXCLUSIVAMENTE PELO BOTÃO "REGISTRAR TREINO DO DIA"
       async function registerActiveDayLog() {
+        const user = resolveEffectiveUsername();
+        if (!user) {
+          AppUI.notify('Faça login antes de registrar o treino.');
+          return;
+        }
+
         const stats = getActiveDayStats();
         if (stats.doneSets === 0) {
           AppUI.notify('Marque ao menos uma série concluída antes de registrar.');
           return;
         }
 
-        const user = targetUsername || (document.getElementById('header-user-title')?.textContent || 'Usuario').trim();
         const slug = slugifyUser(user);
         const now = new Date();
         const yyyy = now.getFullYear();
@@ -1438,30 +1420,28 @@
           exercises: stats.completedExercises
         };
 
-        const historyKeys = [
-          `workout_history_${slug}`,
-          `workout_history_${user.toLowerCase()}`,
-          `history_${slug}`,
-          'workout_history'
-        ];
+        const primaryHistoryKey = `workout_history_${slug}`;
+        try {
+          const rawExisting = JSON.parse(localStorage.getItem(primaryHistoryKey) || '[]');
+          const arr = Array.isArray(rawExisting) ? rawExisting : Object.values(rawExisting || {});
+          const idx = arr.findIndex(item => item && item.date === dateKey);
+          if (idx >= 0) arr[idx] = logEntry;
+          else arr.push(logEntry);
+          localStorage.setItem(primaryHistoryKey, JSON.stringify(arr));
+        } catch (e) {
+          localStorage.setItem(primaryHistoryKey, JSON.stringify([logEntry]));
+        }
 
-        historyKeys.forEach(hKey => {
-          try {
-            const existing = JSON.parse(localStorage.getItem(hKey) || '[]');
-            if (Array.isArray(existing)) {
-              const idx = existing.findIndex(item => item && item.date === dateKey && (item.user || user).toLowerCase() === user.toLowerCase());
-              if (idx >= 0) existing[idx] = logEntry;
-              else existing.push(logEntry);
-              localStorage.setItem(hKey, JSON.stringify(existing));
-            } else if (existing && typeof existing === 'object') {
-              existing[dateKey] = logEntry;
-              localStorage.setItem(hKey, JSON.stringify(existing));
-            }
-          } catch (e) {}
-        });
+        // Desmarca séries concluídas antes de enviar a ficha limpa ao GitHub
+        if (Array.isArray(currentPlan[activeDay])) {
+          currentPlan[activeDay].forEach(ex => { ex.completedSets = []; });
+        }
 
-        await saveCurrentUserWorkout(true);
+        // Envia cargas atualizadas da ficha para o GitHub
+        await pushWorkoutToGithub(true);
 
+        // Envia registro do treino para o histórico/calendário no GitHub
+        let remoteSaved = false;
         const historyPath = `data/history/${slug}.json`;
         try {
           const existingRemote = await readGithubJson(historyPath);
@@ -1472,19 +1452,23 @@
           if (idx >= 0) remoteList[idx] = logEntry;
           else remoteList.push(logEntry);
           await writeGithubJson(historyPath, remoteList, `Registrar treino (${stats.label}) de ${user} em ${dateKey}`, existingRemote?.sha || null);
-        } catch (e) {}
-
-        if (Array.isArray(currentPlan[activeDay])) {
-          currentPlan[activeDay].forEach(ex => { ex.completedSets = []; });
-          localStorage.setItem(`weekly_workout_${slug}`, JSON.stringify(currentPlan));
-          renderAllDays();
+          remoteSaved = true;
+        } catch (e) {
+          remoteSaved = false;
         }
 
-        AppUI.notify(`Treino registrado no calendário! (${stats.doneSets} séries • ${stats.totalVolume} kg)`);
+        localStorage.setItem(`weekly_workout_${slug}`, JSON.stringify(currentPlan));
+        renderAllDays();
+
+        if (remoteSaved) {
+          AppUI.notify(`Treino registrado no calendário e enviado ao GitHub! (${stats.doneSets} séries • ${stats.totalVolume} kg)`);
+        } else {
+          AppUI.notify('Treino salvo localmente! Erro ao enviar ao GitHub (verifique Token).');
+        }
       }
 
-      // REORDENAR EXERCÍCIOS (SUBIR / DESCER NA LISTA DO DIA)
-      async function moveExercise(day, idx, direction) {
+      // REORDENAR SOMENTE LOCALMENTE (SEM COMMIT AUTOMÁTICO)
+      function moveExercise(day, idx, direction) {
         const list = currentPlan[day];
         if (!Array.isArray(list)) return;
         const newIdx = idx + direction;
@@ -1494,12 +1478,11 @@
         list[idx] = list[newIdx];
         list[newIdx] = temp;
 
+        persistLocalOnly();
         renderAllDays();
-        await saveCurrentUserWorkout(true);
-        AppUI.notify('Ordem dos exercícios atualizada!');
+        AppUI.notify('Ordem alterada! Clique em "Salvar Ficha no GitHub" para gravar.');
       }
 
-      // BUSCAR SUGESTÕES DE SUBSTITUIÇÃO PARA O EXERCÍCIO
       function findSubstitutesFor(ex) {
         const lower = String(ex.name || '').toLowerCase();
         const results = new Set(Array.isArray(ex.substitutes) ? ex.substitutes : []);
@@ -1528,7 +1511,6 @@
         return Array.from(results).slice(0, 8);
       }
 
-      // ABRIR MODAL DE SUBSTITUIÇÕES
       function openSwapForExercise(day, idx) {
         const ex = currentPlan[day] ? currentPlan[day][idx] : null;
         if (!ex) return;
@@ -1562,27 +1544,28 @@
         modal.style.display = 'flex';
       }
 
-      async function applySwap(day, idx, newName) {
+      // SUBSTITUIR SOMENTE LOCALMENTE (SEM COMMIT AUTOMÁTICO)
+      function applySwap(day, idx, newName) {
         if (!currentPlan[day] || !currentPlan[day][idx]) return;
         currentPlan[day][idx].name = newName;
         currentPlan[day][idx].completedSets = [];
 
         AppUI.closeSwap();
+        persistLocalOnly();
         renderAllDays();
-        await saveCurrentUserWorkout(true);
-        AppUI.notify(`Substituído por ${newName}`);
+        AppUI.notify(`Substituído por ${newName}. Clique em "Salvar Ficha no GitHub" para enviar.`);
       }
 
-      async function applyCustomSwap(day, idx) {
+      function applyCustomSwap(day, idx) {
         const inp = document.getElementById('custom-swap-name');
         const val = inp ? inp.value.trim() : '';
         if (!val) return;
-        await applySwap(day, idx, val);
+        applySwap(day, idx, val);
       }
 
       function renderAllDays() {
         const addBtn = document.getElementById('btn-add-ex');
-        if (addBtn && targetUsername) {
+        if (addBtn && resolveEffectiveUsername()) {
           addBtn.style.display = 'flex';
         }
 
@@ -1599,10 +1582,18 @@
                 </div>
                 <h4 class="text-sm font-black app-text-primary">Nenhum exercício em ${DAY_LABELS[day]}</h4>
                 <p class="text-xs app-text-secondary mt-1 mb-4">Este dia está livre ou aguardando montagem do treino.</p>
-                <button type="button" onclick="AppUI.openAddExercise('${day}')" class="modal-btn-primary max-w-xs mx-auto py-2.5 text-xs flex items-center justify-center gap-1.5 cursor-pointer">
-                  <i data-lucide="plus" class="w-4 h-4"></i>
-                  <span>Adicionar Exercício em ${day}</span>
-                </button>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-2 max-w-md mx-auto">
+                  <button type="button" onclick="AppUI.openAddExercise('${day}')" class="modal-btn-primary py-2.5 text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Adicionar Exercício em ${day}</span>
+                  </button>
+                  ${['QUI', 'SEX', 'SAB'].includes(day) ? `
+                    <button type="button" onclick="WeeklyWorkoutManager.syncAbcMirrorFromFirstHalf()" class="drawer-btn justify-center py-2.5 text-xs border-cyan-400/40 cursor-pointer">
+                      <i data-lucide="copy" class="w-4 h-4 text-brandCyan"></i>
+                      <span>Copiar de SEG/TER/QUA</span>
+                    </button>
+                  ` : ''}
+                </div>
               </div>
             `;
             return;
@@ -1690,6 +1681,7 @@
         }
       }
 
+      // ALTERAR CARGA SOMENTE LOCALMENTE (ENVIA AO GITHUB AO CLICAR NOS BOTÕES DE SALVAR)
       function updateSetWeight(day, exIdx, setIdx, newVal, skipRerender) {
         const list = currentPlan[day];
         if (!list || !list[exIdx]) return;
@@ -1704,29 +1696,14 @@
           ex.weight = cleaned;
         }
 
-        const pairMap = { SEG: 'QUI', QUI: 'SEG', TER: 'SEX', SEX: 'TER', QUA: 'SAB', SAB: 'QUA' };
-        const mirrorDay = pairMap[day];
-        if (mirrorDay && Array.isArray(currentPlan[mirrorDay])) {
-          const mirrorEx = currentPlan[mirrorDay].find(m => m.name.toLowerCase() === ex.name.toLowerCase());
-          if (mirrorEx) {
-            if (!Array.isArray(mirrorEx.setWeights) || mirrorEx.setWeights.length !== setsCount) {
-              mirrorEx.setWeights = Array.from({ length: setsCount }, () => cleanWeightText(mirrorEx.weight || ''));
-            }
-            mirrorEx.setWeights[setIdx] = cleaned;
-            if (setIdx === 0) mirrorEx.weight = cleaned;
-          }
-        }
-
-        if (targetUsername) {
-          localStorage.setItem(`weekly_workout_${slugifyUser(targetUsername)}`, JSON.stringify(currentPlan));
-        }
-
+        persistLocalOnly();
         updateDayKpis();
         if (!skipRerender) {
           renderAllDays();
         }
       }
 
+      // MARCAR SÉRIE SOMENTE LOCALMENTE
       function toggleSet(day, exIdx, setIdx) {
         const list = currentPlan[day];
         if (!list || !list[exIdx]) return;
@@ -1741,9 +1718,7 @@
             WorkoutManager.startRestTimer(60);
           }
         }
-        if (targetUsername) {
-          localStorage.setItem(`weekly_workout_${slugifyUser(targetUsername)}`, JSON.stringify(currentPlan));
-        }
+        persistLocalOnly();
         renderAllDays();
       }
 
@@ -1779,10 +1754,11 @@
       }
 
       function getTargetUsername() {
-        return targetUsername;
+        return resolveEffectiveUsername();
       }
 
-      async function confirmAddExercise() {
+      // ADICIONAR EXERCÍCIO SOMENTE LOCALMENTE (ENVIA AO GITHUB AO CLICAR EM SALVAR FICHA)
+      function confirmAddExercise() {
         const dayEl = document.getElementById('new-ex-day');
         const nameEl = document.getElementById('new-ex-name');
         const setsEl = document.getElementById('new-ex-sets');
@@ -1815,15 +1791,18 @@
 
         AppUI.closeAddExercise();
         AppUI.switchTab(day);
+        persistLocalOnly();
         renderAllDays();
-        await saveCurrentUserWorkout();
+        AppUI.notify('Exercício adicionado! Clique em "Salvar Ficha no GitHub" para gravar.');
       }
 
-      async function removeExercise(day, idx) {
+      // REMOVER EXERCÍCIO SOMENTE LOCALMENTE (ENVIA AO GITHUB AO CLICAR EM SALVAR FICHA)
+      function removeExercise(day, idx) {
         if (!Array.isArray(currentPlan[day])) return;
         currentPlan[day].splice(idx, 1);
+        persistLocalOnly();
         renderAllDays();
-        await saveCurrentUserWorkout();
+        AppUI.notify('Exercício removido! Clique em "Salvar Ficha no GitHub" para gravar.');
       }
 
       return {
@@ -1834,7 +1813,8 @@
         slugifyUser,
         loadForUser,
         initializeEmptyWorkoutForUser,
-        saveCurrentUserWorkout,
+        saveCurrentUserWorkout: pushWorkoutToGithub,
+        syncAbcMirrorFromFirstHalf,
         registerActiveDayLog,
         moveExercise,
         openSwapForExercise,
@@ -1850,7 +1830,7 @@
       };
     })();
 
-    // CONTROLE DE SESSÃO E SIDEBAR POR PAPEL
+    // CONTROLE DE SESSÃO E SIDEBAR POR PAPEL + REBIND DE BOTÕES CONTRA LISTENERS LEGADOS
     const AuthSyncBridge = (() => {
       let isRenderingSidebar = false;
 
@@ -1860,6 +1840,30 @@
         const username = titleEl ? titleEl.textContent.trim() : '';
         const role = badgeEl ? badgeEl.textContent.trim().toLowerCase() : 'deslogado';
         return { username, role };
+      }
+
+      function purgeLegacyListeners() {
+        const saveBtn = document.getElementById('btn-register-daily-workout');
+        if (saveBtn && saveBtn.parentNode) {
+          const cleanSaveBtn = saveBtn.cloneNode(true);
+          cleanSaveBtn.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            AppUI.saveWorkout();
+          };
+          saveBtn.parentNode.replaceChild(cleanSaveBtn, saveBtn);
+        }
+
+        const calBtn = document.getElementById('btn-header-calendar');
+        if (calBtn && calBtn.parentNode) {
+          const cleanCalBtn = calBtn.cloneNode(true);
+          cleanCalBtn.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            AppUI.openCalendar();
+          };
+          calBtn.parentNode.replaceChild(cleanCalBtn, calBtn);
+        }
       }
 
       async function renderRoleScopedSidebar(loggedUsername, loggedRole) {
@@ -1910,7 +1914,7 @@
       }
 
       async function selectStudentProfile(studentUsername) {
-        await WeeklyWorkoutManager.loadForUser(studentUsername, true);
+        await WeeklyWorkoutManager.loadForUser(studentUsername, true, true);
         AppUI.toggleDrawer(false);
         AppUI.notify(`Montando ficha semanal de ${studentUsername}`);
       }
@@ -1932,12 +1936,6 @@
           } catch (e) {}
         });
 
-        if (window.currentUser && typeof window.currentUser === 'object') {
-          if ((window.currentUser.username || window.currentUser.user || '').toLowerCase() === username.toLowerCase()) {
-            window.currentUser.role = cleanRole;
-          }
-        }
-
         const titleEl = document.getElementById('header-user-title');
         const badgeEl = document.getElementById('header-role-badge');
         const adminSec = document.getElementById('admin-actions-section');
@@ -1954,7 +1952,7 @@
         }
       }
 
-      async function syncNow() {
+      async function syncNow(forceReloadWorkout) {
         const { username } = getLoggedInfo();
         if (!username || username.toLowerCase() === 'visitante') return;
 
@@ -1967,33 +1965,23 @@
           renderRoleScopedSidebar(username, role);
         }
 
-        await WeeklyWorkoutManager.loadForUser(username, false);
+        await WeeklyWorkoutManager.loadForUser(username, false, Boolean(forceReloadWorkout));
       }
 
       window.addEventListener('DOMContentLoaded', () => {
-        const container = document.getElementById('profiles-container');
-        if (container) {
-          const obs = new MutationObserver(() => {
-            const { username, role } = getLoggedInfo();
-            if (!username || username.toLowerCase() === 'visitante') return;
-            if (role !== 'professor' && role !== 'fisioterapeuta') {
-              const wrap = document.getElementById('profiles-wrapper-section');
-              if (wrap) wrap.style.display = 'none';
-              if (container.innerHTML !== '') container.innerHTML = '';
-            }
-          });
-          obs.observe(container, { childList: true });
-        }
+        purgeLegacyListeners();
 
         const todayMap = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'];
         const todayCode = todayMap[new Date().getDay()] || 'SEG';
         AppUI.switchTab(todayCode);
 
-        setTimeout(syncNow, 400);
-        setTimeout(syncNow, 1300);
+        setTimeout(() => {
+          purgeLegacyListeners();
+          syncNow(true);
+        }, 450);
       });
 
-      return { syncNow, applyRoleToRuntime, renderRoleScopedSidebar, selectStudentProfile };
+      return { syncNow, applyRoleToRuntime, renderRoleScopedSidebar, selectStudentProfile, purgeLegacyListeners };
     })();
 
     // MODAL DE CONSULTA DE CADASTROS DO SISTEMA (PARA O ADMIN)
@@ -2072,27 +2060,6 @@
       let isInjecting = false;
 
       async function loadLibrary() {
-        if (typeof GithubStorage !== 'undefined') {
-          const reader = GithubStorage.readFile || GithubStorage.getFile || GithubStorage.loadJson;
-          if (typeof reader === 'function') {
-            try {
-              const res = await reader.call(GithubStorage, FILE_PATH);
-              if (res) {
-                librarySha = res.sha || librarySha;
-                const parsed = typeof res.content === 'string'
-                  ? JSON.parse(res.content)
-                  : (res.content || res);
-                const list = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
-                if (Array.isArray(list)) {
-                  libraryItems = list;
-                  localStorage.setItem(LOCAL_KEY, JSON.stringify(libraryItems));
-                  return libraryItems;
-                }
-              }
-            } catch (e) {}
-          }
-        }
-
         try {
           const resp = await fetch('./' + FILE_PATH + '?t=' + Date.now(), { cache: 'no-store' });
           if (resp.ok) {
@@ -2618,7 +2585,7 @@
           if (userEl) userEl.value = '';
           if (passEl) passEl.value = '';
           if (specEl) specEl.value = '';
-          await AuthSyncBridge.syncNow();
+          await AuthSyncBridge.syncNow(false);
           closeModal();
 
           const extra = (role === 'aluno' && professional) ? ` • Prof: ${professional}` : '';
@@ -2641,10 +2608,6 @@
   <script>
     const AppUI = (() => {
       function notify(msg) {
-        if (typeof showToast === 'function') {
-          showToast(msg);
-          return;
-        }
         const banner = document.getElementById('toast-banner');
         const text = document.getElementById('toast-message');
         if (!banner || !text) return;
@@ -2655,7 +2618,7 @@
         banner._timer = setTimeout(() => {
           banner.classList.add('hidden');
           banner.classList.remove('flex');
-        }, 2800);
+        }, 3000);
       }
 
       function toggleDrawer(forceState) {
@@ -2665,7 +2628,7 @@
           ? forceState
           : !overlay.classList.contains('active');
         overlay.classList.toggle('active', willOpen);
-        if (willOpen) AuthSyncBridge.syncNow();
+        if (willOpen) AuthSyncBridge.syncNow(false);
       }
 
       function switchTab(tab) {
@@ -2704,7 +2667,7 @@
         calContainer.innerHTML = '<p class="text-xs app-text-secondary">Carregando histórico...</p>';
         if (detailsEl) detailsEl.innerHTML = '';
 
-        const user = WeeklyWorkoutManager.getTargetUsername() || (document.getElementById('header-user-title')?.textContent || 'Usuario').trim();
+        const user = WeeklyWorkoutManager.getTargetUsername() || (document.getElementById('header-user-title')?.textContent || '').trim();
         const slug = WeeklyWorkoutManager.slugifyUser(user);
 
         const allLogsMap = new Map();
@@ -2727,7 +2690,7 @@
 
         try {
           const cfg = UsersRepository.getRepoConfig();
-          if (cfg.token) {
+          if (cfg.token && slug) {
             const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/data/history/${slug}.json?ref=${cfg.branch}&t=${Date.now()}`;
             const resp = await fetch(url, { headers: { Authorization: `token ${cfg.token}` }, cache: 'no-store' });
             if (resp.ok) {
@@ -2898,7 +2861,7 @@
       }
 
       async function saveTemplate() {
-        await WeeklyWorkoutManager.saveCurrentUserWorkout();
+        await WeeklyWorkoutManager.saveCurrentUserWorkout(false);
       }
 
       async function saveWorkout() {
@@ -3053,9 +3016,10 @@
         }
 
         setTimeout(async () => {
-          await AuthSyncBridge.syncNow();
+          AuthSyncBridge.purgeLegacyListeners();
+          await AuthSyncBridge.syncNow(true);
           safeSync();
-        }, 220);
+        }, 250);
       }
 
       async function biometricLogin() {
@@ -3064,9 +3028,10 @@
         if (typeof window.performBiometricLogin === 'function') {
           await window.performBiometricLogin();
           setTimeout(async () => {
-            await AuthSyncBridge.syncNow();
+            AuthSyncBridge.purgeLegacyListeners();
+            await AuthSyncBridge.syncNow(true);
             safeSync();
-          }, 240);
+          }, 260);
         } else {
           AppUI.notify('Face ID não configurado neste dispositivo.');
         }
@@ -3275,7 +3240,7 @@
 
           await UsersRepository.saveVault(updatedVault, `Atualizar permissão de ${targetUser} para ${newRole}`);
           AuthSyncBridge.applyRoleToRuntime(targetUser, newRole);
-          await AuthSyncBridge.syncNow();
+          await AuthSyncBridge.syncNow(false);
 
           AppUI.notify(`Permissão de ${targetUser} salva como ${newRole.toUpperCase()}!`);
           closeModal();
@@ -3327,7 +3292,7 @@
           }
 
           await UsersRepository.saveVault(updatedVault, `Excluir usuário ${targetUser}`);
-          await AuthSyncBridge.syncNow();
+          await AuthSyncBridge.syncNow(false);
 
           AppUI.notify(`Usuário ${targetUser} excluído com sucesso!`);
           closeModal();
@@ -3430,10 +3395,6 @@
       }
 
       async function toggle() {
-        if (typeof WakeLockManager !== 'undefined' && typeof WakeLockManager.toggle === 'function') {
-          await WakeLockManager.toggle();
-          return;
-        }
         if (!('wakeLock' in navigator)) {
           updateUI(!enabled);
           AppUI.notify(enabled ? 'Modo tela ativa ligado' : 'Modo tela ativa desligado');
