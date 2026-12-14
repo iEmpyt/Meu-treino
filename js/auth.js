@@ -1,4 +1,4 @@
-// Gerenciador de Autenticação, Criptografia AES-256-GCM e Biometria (WebAuthn)
+// Gerenciador de Autenticação, Criptografia PBKDF2 e Biometria (WebAuthn)
 const AuthManager = (() => {
   const VAULT_PATH = 'system/users_config.json';
   const SESSION_KEY = 'active_session';
@@ -56,6 +56,16 @@ const AuthManager = (() => {
     } catch (e) {}
 
     try {
+      const resp = await fetch('./' + VAULT_PATH + '?t=' + Date.now(), { cache: 'no-store' });
+      if (resp.ok) {
+        const parsed = await resp.json();
+        cachedVault = parsed;
+        localStorage.setItem('users_config_cache', JSON.stringify(parsed));
+        return { data: cachedVault, sha: null };
+      }
+    } catch (e) {}
+
+    try {
       const cached = localStorage.getItem('users_config_cache');
       if (cached) {
         cachedVault = JSON.parse(cached);
@@ -92,7 +102,12 @@ const AuthManager = (() => {
     const loginSec = document.getElementById('login-section');
     const adminSec = document.getElementById('admin-actions-section');
     const profSec = document.getElementById('prof-actions-section');
+    const setupModal = document.getElementById('admin-setup-modal');
 
+    if (setupModal) {
+      setupModal.classList.remove('active');
+      setupModal.style.display = 'none';
+    }
     if (titleEl) titleEl.textContent = username;
     if (badgeEl) badgeEl.textContent = role.toUpperCase();
     if (loginSec) loginSec.style.display = 'none';
@@ -151,7 +166,6 @@ const AuthManager = (() => {
     return found;
   }
 
-  // Alias exigido pelo js/app.js
   async function authenticate(username, password) {
     const user = await login(username, password);
     if (!user) throw new Error('Credenciais inválidas');
@@ -188,6 +202,22 @@ const AuthManager = (() => {
     }
     localStorage.setItem('users_config_cache', JSON.stringify(vaultObj));
     return newRecord;
+  }
+
+  // Método exigido pelo js/app.js no modal "Primeiro Acesso - Criar Acesso Master"
+  async function setupInitialAdmin(username, password) {
+    const user = (username || document.getElementById('setup-admin-user')?.value || '').trim();
+    const pass = password || document.getElementById('setup-admin-pass')?.value || '';
+    if (!user || !pass) throw new Error('Preencha usuário e senha');
+
+    const created = await registerUser(user, pass, 'admin');
+    const modal = document.getElementById('admin-setup-modal');
+    if (modal) {
+      modal.classList.remove('active');
+      modal.style.display = 'none';
+    }
+    applyAuthenticatedUI(created);
+    return created;
   }
 
   async function registerBiometric() {
@@ -291,7 +321,8 @@ const AuthManager = (() => {
     const { data } = await loadUsersVault();
     const users = extractUsersList(data);
 
-    if (!users.length) {
+    // Só abre o modal de Primeiro Acesso se realmente não houver nenhum usuário nem no servidor nem no cache
+    if (!users.length && !data) {
       const setupModal = document.getElementById('admin-setup-modal');
       if (setupModal) {
         setupModal.classList.add('active');
@@ -326,6 +357,8 @@ const AuthManager = (() => {
     init,
     login,
     authenticate,
+    setupInitialAdmin,
+    createInitialAdmin: setupInitialAdmin,
     logout,
     registerUser,
     registerBiometric,
@@ -357,13 +390,12 @@ window.confirmAdminSetup = async () => {
     return;
   }
 
-  const created = await AuthManager.registerUser(user, pass, 'admin');
-  const modal = document.getElementById('admin-setup-modal');
-  if (modal) {
-    modal.classList.remove('active');
-    modal.style.display = 'none';
+  try {
+    await AuthManager.setupInitialAdmin(user, pass);
+    if (typeof AppUI !== 'undefined') AppUI.notify('Acesso Master configurado!');
+  } catch (err) {
+    if (typeof AppUI !== 'undefined') AppUI.notify(err.message || 'Erro ao salvar acesso Master');
   }
-  await AuthManager.login(created.username, pass);
 };
 
 window.confirmRegisterUser = async () => {
