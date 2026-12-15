@@ -202,49 +202,35 @@
   "QUA": [],
   "QUI": [
     {
-      "name": "Cadeira extensora",
+      "name": "Puxador pulley - pegada aberta",
       "sets": 3,
       "reps": "8-12",
-      "weight": "10",
+      "weight": "15",
       "setWeights": [
-        "10",
-        "10",
-        "10"
+        "15",
+        "15",
+        "15"
       ],
       "videoUrl": "",
       "substitutes": [],
       "completedSets": []
     },
     {
-      "name": "Cadeira flexora",
+      "name": "Puxador pulley - pegada fechada",
       "sets": 3,
       "reps": "8-12",
-      "weight": "10",
+      "weight": "15",
       "setWeights": [
-        "10",
-        "10",
-        "10"
+        "15",
+        "15",
+        "15"
       ],
       "videoUrl": "",
       "substitutes": [],
       "completedSets": []
     },
     {
-      "name": "Leg press - 45º",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "40",
-      "setWeights": [
-        "40",
-        "40",
-        "40"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": []
-    },
-    {
-      "name": "Flexora em pé - Unilateral",
+      "name": "Remada sentada - Fechada",
       "sets": 3,
       "reps": "8-12",
       "weight": "5",
@@ -258,35 +244,7 @@
       "completedSets": []
     },
     {
-      "name": "Cadeira extensora",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "20",
-      "setWeights": [
-        "20",
-        "20",
-        "20"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": []
-    },
-    {
-      "name": "Cadeira abdutora",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "20",
-      "setWeights": [
-        "20",
-        "20",
-        "20"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": []
-    },
-    {
-      "name": "Máquina desenvolvimento - Ombros",
+      "name": "Remada sentada - Aberta",
       "sets": 3,
       "reps": "8-12",
       "weight": "5",
@@ -300,7 +258,21 @@
       "completedSets": []
     },
     {
-      "name": "Elevação lateral com halter",
+      "name": "Crucifixo invertido - Peck deck",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10",
+      "setWeights": [
+        "10",
+        "10",
+        "10"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Martelo com Halter",
       "sets": 3,
       "reps": "8-12",
       "weight": "4",
@@ -314,7 +286,7 @@
       "completedSets": []
     },
     {
-      "name": "Elevação frontal com halter",
+      "name": "Rosca com Halter",
       "sets": 3,
       "reps": "8-12",
       "weight": "4",
@@ -322,13 +294,112 @@
         "4",
         "4",
         "4"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Banco Scott - Barra W",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "2",
+      "setWeights": [
+        "2",
+        "2",
+        "2"
       ],
       "videoUrl": "",
       "substitutes": [],
       "completedSets": []
     }
   ],
-  "SEX": [],
+  "SEX": [
+    {
+      "name": "Supino inclinado",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "5",
+      "setWeights": [
+        "5",
+        "5",
+        "5"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Supino reto",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "5",
+      "setWeights": [
+        "5",
+        "5",
+        "5"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Crucifixo Peck deck",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10",
+      "setWeights": [
+        "10",
+        "10",
+        "10"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Tríceps pulley - cordinha",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10",
+      "setWeights": [
+        "10",
+        "10",
+        "10"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Tríceps pulley barrinha - Cross",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10",
+      "setWeights": [
+        "10",
+        "10",
+        "10"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Tríceps francês - halter",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "5",
+      "setWeights": [
+        "5",
+        "5",
+        "5"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    }
+  ],
   "SAB": [],
   "DOM": [],
   "A": [],
