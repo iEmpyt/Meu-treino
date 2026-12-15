@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T04:11:04.514Z",
+  "updatedAt": "2026-12-15T04:11:39.459Z",
   "exercises": [
     {
       "id": "ex_1797307186214",
@@ -33,6 +33,17 @@
       "notes": "",
       "createdBy": "Gabriel",
       "updatedAt": "2026-12-15T03:57:51.736Z"
+    },
+    {
+      "id": "ex_1797307899185",
+      "name": "Tríceps pulley - cordinha",
+      "muscleGroup": "Geral",
+      "defaultWeight": "",
+      "defaultReps": "8-12",
+      "videoUrl": "./assets/videos/triceps_pulley_-_cordinha_1797307896874.mp4",
+      "notes": "",
+      "createdBy": "Leticia",
+      "updatedAt": "2026-12-15T04:11:39.185Z"
     },
     {
       "id": "ex_1797307852430",
