@@ -56,6 +56,34 @@
       "videoUrl": "",
       "substitutes": [],
       "completedSets": []
+    },
+    {
+      "name": "Tríceps pulley barrinha - Cross",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10",
+      "setWeights": [
+        "10",
+        "10",
+        "10"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Tríceps francês - halter",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "5",
+      "setWeights": [
+        "5",
+        "5",
+        "5"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
     }
   ],
   "QUA": [],
