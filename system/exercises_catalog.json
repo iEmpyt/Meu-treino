@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2026-12-15T03:57:52.140Z",
+  "updatedAt": "2026-12-15T03:59:46.518Z",
   "exercises": [
+    {
+      "id": "ex_1797307186214",
+      "name": "Peck Deck (Crucifixo)",
+      "muscleGroup": "Peito",
+      "defaultWeight": "50",
+      "defaultReps": "8-12",
+      "videoUrl": "./assets/videos/peck_deck_crucifixo__1797307179457.mp4",
+      "notes": "",
+      "createdBy": "Gabriel",
+      "updatedAt": "2026-12-15T03:59:46.214Z"
+    },
     {
       "id": "ex_1797306845729",
       "name": "Supino Inclinado Máquina",
