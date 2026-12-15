@@ -1,0 +1,80 @@
+[
+  {
+    "date": "2026-12-15",
+    "timestamp": "2026-12-15T09:58:55.518Z",
+    "user": "Leticia",
+    "day": "TER",
+    "workoutName": "Terça • Treino B",
+    "setsCompleted": 18,
+    "totalSets": 18,
+    "volumeKg": 1620,
+    "exercises": [
+      {
+        "name": "Supino inclinado",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "5",
+          "5",
+          "5"
+        ]
+      },
+      {
+        "name": "Supino reto",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "5",
+          "5",
+          "5"
+        ]
+      },
+      {
+        "name": "Crucifixo Peck deck",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "10",
+          "10",
+          "10"
+        ]
+      },
+      {
+        "name": "Tríceps pulley - cordinha",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "10",
+          "10",
+          "10"
+        ]
+      },
+      {
+        "name": "Tríceps pulley barrinha - Cross",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "10",
+          "10",
+          "10"
+        ]
+      },
+      {
+        "name": "Tríceps francês - halter",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "5",
+          "5",
+          "5"
+        ]
+      }
+    ]
+  }
+]
