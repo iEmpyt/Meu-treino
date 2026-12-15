@@ -297,6 +297,34 @@
       "videoUrl": "",
       "substitutes": [],
       "completedSets": []
+    },
+    {
+      "name": "Elevação frontal - Halteres",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "4",
+      "setWeights": [
+        "4",
+        "4",
+        "4"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Elevação lateral - Halteres",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "4",
+      "setWeights": [
+        "4",
+        "4",
+        "4"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
     }
   ],
   "QUI": [
