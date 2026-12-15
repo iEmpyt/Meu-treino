@@ -1,0 +1,16 @@
+{
+  "updatedAt": "2026-12-15T03:54:06.096Z",
+  "exercises": [
+    {
+      "id": "ex_1797306845729",
+      "name": "Supino Inclinado Máquina",
+      "muscleGroup": "Peito",
+      "defaultWeight": "25",
+      "defaultReps": "8-12",
+      "videoUrl": "./assets/videos/supino_inclinado_maquina_1797306835744.mp4",
+      "notes": "",
+      "createdBy": "Gabriel",
+      "updatedAt": "2026-12-15T03:54:05.729Z"
+    }
+  ]
+}
