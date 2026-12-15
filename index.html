@@ -2178,7 +2178,32 @@
         if (!raw) return [];
         if (Array.isArray(raw)) return raw;
         if (Array.isArray(raw.exercises)) return raw.exercises;
+        if (Array.isArray(raw.items)) return raw.items;
+        if (Array.isArray(raw.catalog)) return raw.catalog;
+        if (Array.isArray(raw.data)) return raw.data;
+        if (typeof raw === 'object') {
+          const values = Object.values(raw).filter(
+            v => v && typeof v === 'object' && !Array.isArray(v) && (v.name || v.nome)
+          );
+          if (values.length > 0) return values;
+        }
         return [];
+      }
+
+      function normalizeRecord(item) {
+        if (!item || typeof item !== 'object') return null;
+        const name = String(item.name || item.nome || item.exercise || item.title || '').trim();
+        if (!name) return null;
+        return {
+          ...item,
+          id: item.id || `ex_${slugify(name)}`,
+          name,
+          muscleGroup: String(item.muscleGroup || item.muscle || item.grupo || 'Geral').trim() || 'Geral',
+          defaultWeight: String(item.defaultWeight || item.weight || item.carga || '').trim(),
+          defaultReps: String(item.defaultReps || item.reps || item.repeticoes || '8-12').trim() || '8-12',
+          videoUrl: String(item.videoUrl || item.video || item.url || '').trim(),
+          notes: String(item.notes || item.observacoes || item.dicas || '').trim()
+        };
       }
 
       async function readRemoteCatalog() {
@@ -2193,7 +2218,7 @@
             if (data.sha) lastSha = data.sha;
             if (data.content) {
               const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
-              return extractArray(JSON.parse(decoded));
+              return extractArray(JSON.parse(decoded)).map(normalizeRecord).filter(Boolean);
             }
           }
         } catch (e) {}
@@ -2201,7 +2226,7 @@
         try {
           const resp = await fetch(`./${CATALOG_PATH}?t=${Date.now()}`, { cache: 'no-store' });
           if (resp.ok) {
-            return extractArray(await resp.json());
+            return extractArray(await resp.json()).map(normalizeRecord).filter(Boolean);
           }
         } catch (e) {}
 
@@ -2298,20 +2323,40 @@
         return `./${filePath}`;
       }
 
+      function readAllLocalFallbacks() {
+        const merged = new Map();
+        const keys = ['exercises_catalog_cache', 'exercises_library_cache', 'exercise_catalog', 'global_exercises'];
+        keys.forEach(k => {
+          try {
+            const raw = JSON.parse(localStorage.getItem(k) || 'null');
+            extractArray(raw).map(normalizeRecord).filter(Boolean).forEach(item => {
+              merged.set(normalizeText(item.name), item);
+            });
+          } catch (e) {}
+        });
+        return Array.from(merged.values());
+      }
+
       async function loadAll(force = false) {
         if (!force && catalogCache.length > 0) return catalogCache;
 
         const remote = await readRemoteCatalog();
-        if (remote) {
+        const localFallback = readAllLocalFallbacks();
+
+        if (remote && remote.length > 0) {
           catalogCache = remote;
           localStorage.setItem('exercises_catalog_cache', JSON.stringify(catalogCache));
           return catalogCache;
         }
 
-        try {
-          const cached = JSON.parse(localStorage.getItem('exercises_catalog_cache') || '[]');
-          if (Array.isArray(cached)) catalogCache = cached;
-        } catch (e) {}
+        if (localFallback.length > 0) {
+          catalogCache = localFallback;
+          return catalogCache;
+        }
+
+        if (remote) {
+          catalogCache = remote;
+        }
 
         return catalogCache;
       }
@@ -2335,6 +2380,10 @@
         if (!name) throw new Error('Informe o nome do exercício.');
 
         await loadAll(true);
+        if (catalogCache.length === 0) {
+          const fallback = readAllLocalFallbacks();
+          if (fallback.length > 0) catalogCache = fallback;
+        }
 
         let finalVideoUrl = String(data.videoUrl || '').trim();
         if (data.videoFile) {
