@@ -849,7 +849,6 @@
   <script src="js/config.js?v=32"></script>
   <script src="js/github-storage.js?v=32"></script>
   <script src="js/auth.js?v=32"></script>
-  <!-- <script src="js/exercise-catalog.js?v=32"></script> -->
   <script src="js/workout.js?v=32"></script>
   <script src="js/assessment.js?v=32"></script>
   <script src="js/app.js?v=32"></script>
@@ -2124,7 +2123,7 @@
     })();
   </script>
 
-  <!-- MÓDULO EMBUTIDO DO CATÁLOGO GLOBAL DE EXERCÍCIOS (ELIMINA ERRO 404 EXTERNO) -->
+  <!-- MÓDULO EMBUTIDO DO CATÁLOGO GLOBAL DE EXERCÍCIOS -->
   <script>
     const ExerciseCatalog = (() => {
       const CATALOG_PATH = 'system/exercises_catalog.json';
@@ -2390,6 +2389,349 @@
         saveExercise,
         removeExercise,
         canManageCatalog
+      };
+    })();
+  </script>
+
+  <!-- BIBLIOTECA DE EXERCÍCIOS CONECTADA AO CATÁLOGO GLOBAL + LIGHTBOX DE VÍDEO -->
+  <script>
+    const ExerciseLibrary = (() => {
+      let libraryItems = [];
+      let isInjecting = false;
+
+      async function loadLibrary(force = false) {
+        if (typeof ExerciseCatalog !== 'undefined') {
+          libraryItems = await ExerciseCatalog.loadAll(force);
+          localStorage.setItem('exercises_library_cache', JSON.stringify(libraryItems));
+          return libraryItems;
+        }
+        try {
+          const cached = localStorage.getItem('exercises_library_cache');
+          if (cached) libraryItems = JSON.parse(cached);
+        } catch (e) {}
+        return libraryItems;
+      }
+
+      async function openModal(prefillName) {
+        AppUI.toggleDrawer(false);
+        const modal = document.getElementById('exercise-library-modal');
+        if (!modal) return;
+        modal.classList.add('active');
+        modal.style.display = 'flex';
+        await loadLibrary(true);
+        renderLibraryList();
+
+        const nameEl = document.getElementById('lib-ex-name');
+        if (nameEl && typeof prefillName === 'string' && prefillName.trim()) {
+          nameEl.value = prefillName.trim();
+        }
+      }
+
+      function closeModal() {
+        const modal = document.getElementById('exercise-library-modal');
+        if (modal) {
+          modal.classList.remove('active');
+          modal.style.display = 'none';
+        }
+      }
+
+      function renderLibraryList() {
+        const container = document.getElementById('lib-exercises-list');
+        if (!container) return;
+
+        if (!libraryItems.length) {
+          container.innerHTML = '<p class="text-[11px] app-text-muted">Nenhum exercício global cadastrado ainda.</p>';
+          return;
+        }
+
+        container.innerHTML = libraryItems.map((item, idx) => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10">
+            <div class="min-w-0">
+              <span class="block text-xs font-extrabold app-text-primary truncate">${item.name}</span>
+              <span class="block text-[10px] app-text-secondary truncate">
+                ${item.muscleGroup || item.muscle || 'Geral'}${item.defaultWeight ? ` • ${item.defaultWeight} kg` : ''} • ${item.defaultReps || '8-12'}${item.createdBy ? ` • Por: ${item.createdBy}` : ''}
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${item.videoUrl ? `
+                <button type="button" onclick="ExerciseLibrary.openVideoByIndex(${idx})" title="Assistir vídeo" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center text-brandCyan cursor-pointer">
+                  <i data-lucide="play-circle" class="w-4 h-4"></i>
+                </button>
+              ` : ''}
+              <button type="button" onclick="ExerciseLibrary.removeExercise(${idx})" title="Remover do catálogo global" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center text-rose-400 cursor-pointer">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      async function saveExercise() {
+        const nameEl = document.getElementById('lib-ex-name');
+        const muscleEl = document.getElementById('lib-ex-muscle');
+        const weightEl = document.getElementById('lib-ex-weight');
+        const repsEl = document.getElementById('lib-ex-reps');
+        const urlEl = document.getElementById('lib-ex-video-url');
+        const fileEl = document.getElementById('lib-ex-video-file');
+        const notesEl = document.getElementById('lib-ex-notes');
+        const btn = document.getElementById('btn-save-lib-ex');
+
+        const name = nameEl ? nameEl.value.trim() : '';
+        if (!name) return;
+
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Salvando para todos os usuários...';
+        }
+
+        try {
+          const videoFile = (fileEl && fileEl.files && fileEl.files[0]) ? fileEl.files[0] : null;
+
+          await ExerciseCatalog.saveExercise({
+            name,
+            muscleGroup: muscleEl ? muscleEl.value.trim() : 'Geral',
+            defaultWeight: weightEl ? weightEl.value.trim() : '',
+            defaultReps: repsEl ? repsEl.value.trim() : '8-12',
+            videoUrl: urlEl ? urlEl.value.trim() : '',
+            videoFile,
+            notes: notesEl ? notesEl.value.trim() : ''
+          });
+
+          await loadLibrary(false);
+          renderLibraryList();
+          refreshAllCardVideoButtons();
+
+          if (nameEl) nameEl.value = '';
+          if (muscleEl) muscleEl.value = '';
+          if (weightEl) weightEl.value = '';
+          if (urlEl) urlEl.value = '';
+          if (fileEl) fileEl.value = '';
+          if (notesEl) notesEl.value = '';
+
+          AppUI.notify('Exercício e vídeo salvos no catálogo global!');
+        } catch (err) {
+          AppUI.notify(err.message || 'Erro ao salvar no catálogo global.');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Salvar Exercício';
+          }
+        }
+      }
+
+      async function removeExercise(idx) {
+        const item = libraryItems[idx];
+        if (!item) return;
+
+        try {
+          await ExerciseCatalog.removeExercise(item.id || item.name);
+          await loadLibrary(false);
+          renderLibraryList();
+          refreshAllCardVideoButtons();
+          AppUI.notify('Exercício removido do catálogo global.');
+        } catch (err) {
+          AppUI.notify(err.message || 'Erro ao remover exercício.');
+        }
+      }
+
+      function populateAddModalDropdown() {
+        const box = document.getElementById('library-quick-pick-box');
+        const sel = document.getElementById('library-quick-pick');
+        if (!box || !sel) return;
+
+        if (!libraryItems.length) {
+          box.style.display = 'none';
+          return;
+        }
+
+        box.style.display = 'block';
+        sel.innerHTML = '<option value="">-- Selecionar do catálogo global --</option>' +
+          libraryItems.map((item, idx) => {
+            const w = item.defaultWeight || item.weight;
+            const g = item.muscleGroup || item.muscle;
+            return `<option value="${idx}">${item.name}${g ? ` [${g}]` : ''}${w ? ` (${w} kg)` : ''}</option>`;
+          }).join('');
+      }
+
+      function fillAddModalFromLibrary() {
+        const sel = document.getElementById('library-quick-pick');
+        if (!sel || sel.value === '') return;
+        const item = libraryItems[Number(sel.value)];
+        if (!item) return;
+
+        const nameEl = document.getElementById('new-ex-name');
+        const weightEl = document.getElementById('new-ex-weight');
+        const repsEl = document.getElementById('new-ex-reps');
+        const videoEl = document.getElementById('new-ex-video');
+
+        if (nameEl) nameEl.value = item.name || '';
+        if (weightEl) weightEl.value = item.defaultWeight || item.weight || '';
+        if (repsEl) repsEl.value = item.defaultReps || item.reps || '8-12';
+        if (videoEl) videoEl.value = item.videoUrl || '';
+      }
+
+      function buildEmbedHtml(url) {
+        if (!url) return '<p class="text-xs text-white/70 p-4">Nenhum vídeo vinculado.</p>';
+
+        const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+        if (ytMatch && ytMatch[1]) {
+          return `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0" title="Demonstração" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        }
+
+        const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+        if (vimeoMatch && vimeoMatch[1]) {
+          return `<iframe class="w-full h-full" src="https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+        }
+
+        return `<video class="w-full h-full object-contain bg-black" src="${url}" controls autoplay playsinline></video>`;
+      }
+
+      function openVideo(title, url, notes) {
+        const modal = document.getElementById('video-lightbox-modal');
+        const titleEl = document.getElementById('video-lightbox-title');
+        const stageEl = document.getElementById('video-lightbox-stage');
+        const notesEl = document.getElementById('video-lightbox-notes');
+        if (!modal || !stageEl) return;
+
+        if (titleEl) titleEl.textContent = title || 'Demonstração do Exercício';
+        stageEl.innerHTML = buildEmbedHtml(url);
+
+        if (notesEl) {
+          if (notes) {
+            notesEl.textContent = notes;
+            notesEl.classList.remove('hidden');
+          } else {
+            notesEl.classList.add('hidden');
+          }
+        }
+
+        modal.classList.add('active');
+        modal.style.display = 'flex';
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function openVideoByIndex(idx) {
+        const item = libraryItems[idx];
+        if (item) openVideo(item.name, item.videoUrl, item.notes);
+      }
+
+      function closeVideo() {
+        const modal = document.getElementById('video-lightbox-modal');
+        const stageEl = document.getElementById('video-lightbox-stage');
+        if (stageEl) stageEl.innerHTML = '';
+        if (modal) {
+          modal.classList.remove('active');
+          modal.style.display = 'none';
+        }
+      }
+
+      function extractExerciseName(card) {
+        const explicit = card.getAttribute('data-ex-name');
+        if (explicit) return explicit.trim();
+        return 'Exercício';
+      }
+
+      function findVideoForExerciseName(name) {
+        if (!name) return null;
+        if (typeof ExerciseCatalog !== 'undefined') {
+          const match = ExerciseCatalog.findByName(name);
+          if (match && match.videoUrl) return match;
+        }
+        const clean = name.trim().toLowerCase();
+        return libraryItems.find(item => item.videoUrl && item.name.trim().toLowerCase() === clean) || null;
+      }
+
+      function refreshAllCardVideoButtons() {
+        document.querySelectorAll('.ex-video-footer-wrap').forEach(el => el.remove());
+        injectVideoButtonsInCards();
+      }
+
+      function injectVideoButtonsInCards() {
+        const lists = document.querySelectorAll('#list-SEG, #list-TER, #list-QUA, #list-QUI, #list-SEX, #list-SAB, #list-DOM');
+        let addedAny = false;
+
+        lists.forEach(list => {
+          Array.from(list.children).forEach(card => {
+            if (card.querySelector('.ex-video-footer-wrap')) return;
+            if (!card.getAttribute('data-ex-name')) return;
+
+            const rawTitle = extractExerciseName(card);
+            const matched = findVideoForExerciseName(rawTitle);
+            const inlineVideo = (matched && matched.videoUrl) || card.getAttribute('data-video-url') || '';
+            const notes = (matched && matched.notes) || '';
+            const hasVideo = Boolean(inlineVideo);
+
+            const footerWrap = document.createElement('div');
+            footerWrap.className = 'ex-video-footer-wrap mt-2.5 pt-2 border-t border-white/10 flex items-center justify-end';
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = hasVideo
+              ? 'btn-ex-video-lightbox glass-icon-btn px-3 h-8 rounded-xl inline-flex items-center gap-1.5 text-[11px] font-extrabold text-brandCyan border-cyan-400/40 active:scale-95 cursor-pointer'
+              : 'btn-ex-video-lightbox glass-icon-btn px-3 h-8 rounded-xl inline-flex items-center gap-1.5 text-[11px] font-bold app-text-muted opacity-75 hover:opacity-100 active:scale-95 cursor-pointer';
+
+            btn.innerHTML = hasVideo
+              ? '<i data-lucide="play-circle" class="w-3.5 h-3.5 stroke-[2.25]"></i><span>Ver Execução</span>'
+              : '<i data-lucide="video" class="w-3.5 h-3.5 stroke-[2]"></i><span>Sem Vídeo</span>';
+
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (hasVideo) {
+                openVideo(rawTitle, inlineVideo, notes);
+              } else {
+                const canEdit = typeof ExerciseCatalog !== 'undefined' && ExerciseCatalog.canManageCatalog();
+                if (canEdit) {
+                  openModal(rawTitle);
+                } else {
+                  AppUI.notify('Este exercício ainda não possui vídeo cadastrado.');
+                }
+              }
+            });
+
+            footerWrap.appendChild(btn);
+            card.appendChild(footerWrap);
+            addedAny = true;
+          });
+        });
+
+        if (addedAny && window.lucide) lucide.createIcons();
+      }
+
+      async function init() {
+        await loadLibrary(true);
+        refreshAllCardVideoButtons();
+
+        const lists = ['list-SEG', 'list-TER', 'list-QUA', 'list-QUI', 'list-SEX', 'list-SAB', 'list-DOM']
+          .map(id => document.getElementById(id))
+          .filter(Boolean);
+        const obs = new MutationObserver(() => {
+          if (isInjecting) return;
+          isInjecting = true;
+          requestAnimationFrame(() => {
+            injectVideoButtonsInCards();
+            isInjecting = false;
+          });
+        });
+        lists.forEach(el => obs.observe(el, { childList: true }));
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+
+      return {
+        loadLibrary,
+        openModal,
+        closeModal,
+        saveExercise,
+        removeExercise,
+        populateAddModalDropdown,
+        fillAddModalFromLibrary,
+        openVideo,
+        openVideoByIndex,
+        closeVideo,
+        injectVideoButtonsInCards,
+        refreshAllCardVideoButtons
       };
     })();
   </script>
@@ -3469,18 +3811,16 @@
       });
     })();
   </script>
-
+  <!-- CONTROLE DA TELA DE ABERTURA (3 SEGUNDOS COM FADE) -->
   <script>
     (function () {
       const splash = document.getElementById('app-splash-screen');
       if (!splash) return;
 
-      // Inicia o fade-out em 2.5s para finalizar exatamente aos 3.0s
       setTimeout(() => {
         splash.classList.add('splash-fade-out');
       }, 2500);
 
-      // Remove da árvore de interação aos 3.1s
       setTimeout(() => {
         splash.style.display = 'none';
       }, 3100);
