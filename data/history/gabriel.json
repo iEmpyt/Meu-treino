@@ -87,5 +87,31 @@
         ]
       }
     ]
+  },
+  {
+    "id": "2026-12-15_MANHA",
+    "date": "2026-12-15",
+    "period": "MANHA",
+    "periodLabel": "Treino da Manhã",
+    "timestamp": "2026-12-15T10:59:33.381Z",
+    "user": "Gabriel",
+    "day": "TER",
+    "workoutName": "Terça • Treino B (Treino da Manhã)",
+    "setsCompleted": 3,
+    "totalSets": 9,
+    "volumeKg": 780,
+    "exercises": [
+      {
+        "name": "Supino Inclinado Máquina",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "20",
+          "20",
+          "25"
+        ]
+      }
+    ]
   }
 ]
