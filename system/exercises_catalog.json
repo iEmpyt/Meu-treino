@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T04:10:52.737Z",
+  "updatedAt": "2026-12-15T04:11:00.070Z",
   "exercises": [
     {
       "id": "ex_1797307186214",
@@ -44,17 +44,6 @@
       "notes": "",
       "createdBy": "Gabriel",
       "updatedAt": "2026-12-15T04:06:48.001Z"
-    },
-    {
-      "id": "ex_1797307466380",
-      "name": "Tríceps Pulley - Barra",
-      "muscleGroup": "Peito",
-      "defaultWeight": "27",
-      "defaultReps": "8-12",
-      "videoUrl": "./assets/videos/triceps_pulley_-_barra_1797307462600.mp4",
-      "notes": "",
-      "createdBy": "Gabriel",
-      "updatedAt": "2026-12-15T04:04:26.380Z"
     },
     {
       "id": "ex_1797307852430",
