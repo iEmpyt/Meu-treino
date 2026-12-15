@@ -1,0 +1,226 @@
+// Catálogo Global de Exercícios Compartilhado entre Admin, Personal e Alunos
+const ExerciseCatalog = (() => {
+  const CATALOG_PATH = 'system/exercises_catalog.json';
+  const CACHE_KEY = 'global_exercises_catalog_v1';
+  let catalogItems = [];
+
+  function normalizeName(name) {
+    return String(name || '')
+      .trim()
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function extractYoutubeId(url) {
+    if (!url) return '';
+    const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+    const match = String(url).match(regExp);
+    return match ? match[1] : '';
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || '');
+        const base64 = result.includes(',') ? result.split(',')[1] : result;
+        resolve(base64);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function uploadVideoFile(file, exerciseName) {
+    const safeSlug = normalizeName(exerciseName)
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '') || 'exercicio';
+    const ext = (file.name.split('.').pop() || 'mp4').toLowerCase();
+    const remotePath = `assets/videos/${safeSlug}-${Date.now()}.${ext}`;
+
+    if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.uploadBinary === 'function') {
+      const base64Content = await fileToBase64(file);
+      await GithubStorage.uploadBinary(remotePath, base64Content, `Upload vídeo global: ${exerciseName}`);
+      return './' + remotePath;
+    }
+
+    throw new Error('Serviço de upload de vídeo indisponível.');
+  }
+
+  function canManageCatalog() {
+    const user = typeof AuthManager !== 'undefined' && typeof AuthManager.getCurrentUser === 'function'
+      ? AuthManager.getCurrentUser()
+      : null;
+    const badgeRole = (document.getElementById('header-role-badge')?.textContent || '').trim().toLowerCase();
+    const role = (user?.role || badgeRole || '').toLowerCase();
+    return ['admin', 'professor', 'personal', 'fisioterapeuta'].includes(role);
+  }
+
+  // Carrega o catálogo global do servidor (via Cloudflare Worker Proxy) e atualiza cache local
+  async function loadAll(forceRefresh = false) {
+    if (!forceRefresh && catalogItems.length > 0) return catalogItems;
+
+    try {
+      if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.fetchFile === 'function') {
+        const file = await GithubStorage.fetchFile(CATALOG_PATH);
+        if (file && file.content) {
+          const parsed = JSON.parse(file.content);
+          catalogItems = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
+          localStorage.setItem(CACHE_KEY, JSON.stringify(catalogItems));
+          return catalogItems;
+        }
+      }
+    } catch (e) {
+      console.warn('Falha ao buscar catálogo remoto, tentando arquivo estático/cache:', e);
+    }
+
+    try {
+      const resp = await fetch('./' + CATALOG_PATH + '?t=' + Date.now(), { cache: 'no-store' });
+      if (resp.ok) {
+        const parsed = await resp.json();
+        catalogItems = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
+        localStorage.setItem(CACHE_KEY, JSON.stringify(catalogItems));
+        return catalogItems;
+      }
+    } catch (e) {}
+
+    try {
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached) catalogItems = JSON.parse(cached);
+    } catch (e) {}
+
+    return catalogItems;
+  }
+
+  // Cadastra ou atualiza um exercício globalmente para todos os perfis
+  async function saveExercise(exerciseData) {
+    if (!canManageCatalog()) {
+      throw new Error('Apenas Admin ou Personal podem cadastrar exercícios globais.');
+    }
+
+    const cleanName = String(exerciseData.name || '').trim();
+    if (!cleanName) throw new Error('Informe o nome do exercício.');
+
+    let finalVideoUrl = String(exerciseData.videoUrl || '').trim();
+    if (exerciseData.videoFile) {
+      finalVideoUrl = await uploadVideoFile(exerciseData.videoFile, cleanName);
+    }
+
+    let sha = null;
+    let currentList = [];
+
+    if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.fetchFile === 'function') {
+      const existingFile = await GithubStorage.fetchFile(CATALOG_PATH).catch(() => null);
+      if (existingFile && existingFile.content) {
+        sha = existingFile.sha;
+        const parsed = JSON.parse(existingFile.content);
+        currentList = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
+      }
+    }
+
+    const user = typeof AuthManager !== 'undefined' ? AuthManager.getCurrentUser() : null;
+    const authorName = user?.username || (document.getElementById('header-user-title')?.textContent || 'Admin').trim();
+
+    const record = {
+      id: exerciseData.id || 'ex_' + Date.now(),
+      name: cleanName,
+      muscleGroup: String(exerciseData.muscleGroup || exerciseData.muscle || 'Geral').trim(),
+      videoUrl: finalVideoUrl,
+      videoId: extractYoutubeId(finalVideoUrl),
+      notes: String(exerciseData.notes || '').trim(),
+      defaultWeight: String(exerciseData.defaultWeight || exerciseData.weight || '').trim().replace(/\s*kg$/i, ''),
+      defaultSets: Number(exerciseData.defaultSets || exerciseData.sets) || 3,
+      defaultReps: String(exerciseData.defaultReps || exerciseData.reps || '8-12').trim(),
+      createdBy: authorName,
+      updatedAt: new Date().toISOString()
+    };
+
+    const idx = currentList.findIndex(item => normalizeName(item.name) === normalizeName(cleanName));
+    if (idx >= 0) {
+      currentList[idx] = { ...currentList[idx], ...record, id: currentList[idx].id };
+    } else {
+      currentList.push(record);
+    }
+
+    const payload = {
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      exercises: currentList
+    };
+
+    if (typeof GithubStorage !== 'undefined') {
+      await GithubStorage.writeFile(
+        CATALOG_PATH,
+        JSON.stringify(payload, null, 2),
+        `Catálogo Global: ${cleanName} (${authorName})`,
+        sha
+      );
+    }
+
+    catalogItems = currentList;
+    localStorage.setItem(CACHE_KEY, JSON.stringify(catalogItems));
+    return record;
+  }
+
+  // Remove um exercício do catálogo global (apenas Admin / Personal)
+  async function removeExercise(exerciseNameOrId) {
+    if (!canManageCatalog()) {
+      throw new Error('Sem permissão para excluir do catálogo global.');
+    }
+
+    let sha = null;
+    let currentList = [];
+
+    if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.fetchFile === 'function') {
+      const existingFile = await GithubStorage.fetchFile(CATALOG_PATH).catch(() => null);
+      if (existingFile && existingFile.content) {
+        sha = existingFile.sha;
+        const parsed = JSON.parse(existingFile.content);
+        currentList = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
+      }
+    }
+
+    const targetNorm = normalizeName(exerciseNameOrId);
+    const filtered = currentList.filter(
+      item => item.id !== exerciseNameOrId && normalizeName(item.name) !== targetNorm
+    );
+
+    const payload = {
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      exercises: filtered
+    };
+
+    if (typeof GithubStorage !== 'undefined') {
+      await GithubStorage.writeFile(
+        CATALOG_PATH,
+        JSON.stringify(payload, null, 2),
+        `Remover do catálogo global: ${exerciseNameOrId}`,
+        sha
+      );
+    }
+
+    catalogItems = filtered;
+    localStorage.setItem(CACHE_KEY, JSON.stringify(catalogItems));
+    return true;
+  }
+
+  // Busca vídeo/detalhes de um exercício pelo nome (para exibir na ficha de qualquer aluno)
+  function findByName(name) {
+    const target = normalizeName(name);
+    if (!target) return null;
+    return catalogItems.find(item => normalizeName(item.name) === target) || null;
+  }
+
+  return {
+    loadAll,
+    saveExercise,
+    removeExercise,
+    findByName,
+    canManageCatalog,
+    getAll: () => catalogItems
+  };
+})();
+
+window.ExerciseCatalog = ExerciseCatalog;
