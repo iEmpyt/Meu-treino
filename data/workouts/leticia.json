@@ -527,7 +527,134 @@
       "completedSets": []
     }
   ],
-  "SAB": [],
+  "SAB": [
+    {
+      "name": "Cadeira extensora",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "20",
+      "setWeights": [
+        "20",
+        "20",
+        "20"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Cadeira flexora",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "20",
+      "setWeights": [
+        "20",
+        "20",
+        "20"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Flexora em pé - Unilateral",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "5",
+      "setWeights": [
+        "5",
+        "5",
+        "5"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Leg press 45º",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "30",
+      "setWeights": [
+        "30",
+        "30",
+        "30"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Cadeira abdutora",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "20",
+      "setWeights": [
+        "20",
+        "20",
+        "20"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Cadeira adutora",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "20",
+      "setWeights": [
+        "20",
+        "20",
+        "20"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Desenvolvimento máquina - Ombros",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "5",
+      "setWeights": [
+        "5",
+        "5",
+        "5"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Elevação frontal - Halteres",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "4",
+      "setWeights": [
+        "4",
+        "4",
+        "4"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Elevação lateral - Halteres",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "4",
+      "setWeights": [
+        "4",
+        "4",
+        "4"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    }
+  ],
   "DOM": [],
   "A": [],
   "B": [],
