@@ -1510,6 +1510,22 @@
 
         const primaryHistoryKey = `workout_history_${slug}`;
         try {
+          const checkArr = JSON.parse(localStorage.getItem(primaryHistoryKey) || '[]');
+          const alreadyHasSlot = Array.isArray(checkArr) && checkArr.find(matchesSameSlot);
+          if (alreadyHasSlot) {
+            const otherLabel = periodCode === 'MANHA' ? 'Treino da Tarde' : 'Treino da Manhã';
+            const overwrite = window.confirm(
+              `Já existe um "${periodLabel}" (${alreadyHasSlot.workoutName || 'registrado'}) salvo hoje.
+
+` +
+              `• Clique em OK para SUBSTITUIR o ${periodLabel}.
+` +
+              `• Clique em Cancelar se você quiser mudar a pílula para "${otherLabel}" e salvar os dois treinos separados.`
+            );
+            if (!overwrite) return;
+          }
+        } catch (e) {}
+        try {
           const rawExisting = JSON.parse(localStorage.getItem(primaryHistoryKey) || '[]');
           const arr = Array.isArray(rawExisting) ? rawExisting : Object.values(rawExisting || {});
           const idx = arr.findIndex(matchesSameSlot);
@@ -1834,6 +1850,7 @@
 
       function setSessionPeriod(period) {
         sessionPeriod = period === 'TARDE' ? 'TARDE' : 'MANHA';
+        try { sessionStorage.setItem('selected_workout_period', sessionPeriod); } catch (e) {}
         document.querySelectorAll('.period-pill-btn').forEach(btn => {
           const isSelected = btn.getAttribute('data-period') === sessionPeriod;
           btn.classList.toggle('bg-cyan-500/25', isSelected);
@@ -2085,7 +2102,8 @@
         const todayMap = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'];
         const todayCode = todayMap[new Date().getDay()] || 'SEG';
         AppUI.switchTab(todayCode);
-        WeeklyWorkoutManager.setSessionPeriod(new Date().getHours() < 12 ? 'MANHA' : 'TARDE');
+        const savedPeriod = sessionStorage.getItem('selected_workout_period');
+        WeeklyWorkoutManager.setSessionPeriod(savedPeriod || (new Date().getHours() < 12 ? 'MANHA' : 'TARDE'));
 
         setTimeout(() => {
           purgeLegacyListeners();
