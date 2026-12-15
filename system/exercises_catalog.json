@@ -1,6 +1,17 @@
 {
-  "updatedAt": "2026-12-15T04:11:39.459Z",
+  "updatedAt": "2026-12-15T04:12:28.072Z",
   "exercises": [
+    {
+      "id": "ex_1797307947663",
+      "name": "Crucifixo Peck deck",
+      "muscleGroup": "Peito",
+      "defaultWeight": "10",
+      "defaultReps": "8-12",
+      "videoUrl": "./assets/videos/crucifixo_peck_deck_1797307942032.mp4",
+      "notes": "",
+      "createdBy": "Leticia",
+      "updatedAt": "2026-12-15T04:12:27.663Z"
+    },
     {
       "id": "ex_1797307186214",
       "name": "Peck Deck (Crucifixo)",
