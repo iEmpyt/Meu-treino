@@ -1,38 +1,16 @@
 [
   {
     "date": "2026-12-14",
-    "timestamp": "2026-12-14T20:32:46.366Z",
+    "timestamp": "2026-12-15T02:57:24.203Z",
     "user": "Gabriel",
-    "day": "SEG",
-    "workoutName": "Segunda • Treino A",
+    "day": "QUA",
+    "workoutName": "Quarta • Treino C",
     "setsCompleted": 21,
-    "totalSets": 21,
-    "volumeKg": 5580,
+    "totalSets": 30,
+    "volumeKg": 15840,
     "exercises": [
       {
-        "name": "Puxada Frontal Aberta",
-        "setsCompleted": 3,
-        "totalSets": 3,
-        "reps": "8-12",
-        "weights": [
-          "45",
-          "45",
-          "45"
-        ]
-      },
-      {
-        "name": "Remada Baixa Triângulo",
-        "setsCompleted": 3,
-        "totalSets": 3,
-        "reps": "8-12",
-        "weights": [
-          "20",
-          "20",
-          "20"
-        ]
-      },
-      {
-        "name": "Puxada Fechada Supinada",
+        "name": "Cadeira extensora",
         "setsCompleted": 3,
         "totalSets": 3,
         "reps": "8-12",
@@ -43,47 +21,69 @@
         ]
       },
       {
-        "name": "Remada Curvada / Maq.",
+        "name": "Cadeira extensora",
         "setsCompleted": 3,
         "totalSets": 3,
         "reps": "8-12",
         "weights": [
-          "20",
-          "20",
-          "20"
+          "40",
+          "40",
+          "40"
         ]
       },
       {
-        "name": "Rosca Scott Barra W",
+        "name": "Leg press 45º",
         "setsCompleted": 3,
         "totalSets": 3,
         "reps": "8-12",
         "weights": [
-          "10 kg/lado",
-          "10 kg/lado",
-          "10 kg/lado"
+          "130",
+          "130",
+          "130"
         ]
       },
       {
-        "name": "Rosca Direta Barra",
+        "name": "Flexora em pé - Unilateral",
         "setsCompleted": 3,
         "totalSets": 3,
         "reps": "8-12",
         "weights": [
-          "10 kg/lado",
-          "10 kg/lado",
-          "10 kg/lado"
+          "10",
+          "10",
+          "10"
         ]
       },
       {
-        "name": "Rosca Martelo",
+        "name": "Hack inclinado",
         "setsCompleted": 3,
         "totalSets": 3,
         "reps": "8-12",
         "weights": [
-          "10 kg/lado",
-          "10 kg/lado",
-          "10 kg/lado"
+          "100",
+          "100",
+          "100"
+        ]
+      },
+      {
+        "name": "Cadeira adutora",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "60",
+          "60",
+          "60"
+        ]
+      },
+      {
+        "name": "Cadeira abdutora",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "60",
+          "60",
+          "60"
         ]
       }
     ]
