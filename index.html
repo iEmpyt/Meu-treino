@@ -391,12 +391,20 @@
     </div>
   </main>
 
-  <!-- CÁPSULA FLUTUANTE DE REGISTRAR TREINO RENTE À BASE (OCULTA SEM LOGIN) -->
+  <!-- CÁPSULA FLUTUANTE DE REGISTRAR TREINO RENTE À BASE (MANHÃ / TARDE) -->
   <div id="bottom-save-bar" style="display: none;" class="footer-safe fixed bottom-0 left-0 right-0 z-30 px-4">
-    <div class="max-w-4xl mx-auto">
-      <button type="button" id="btn-register-daily-workout" onclick="AppUI.saveWorkout()" class="btn-primary-action w-full py-3 px-5 rounded-full font-black text-xs tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer">
-        <i data-lucide="check-circle" class="w-4 h-4 stroke-[2.5]"></i>
-        <span>REGISTRAR TREINO DO DIA</span>
+    <div class="max-w-4xl mx-auto flex items-center gap-2">
+      <div id="workout-period-switch" class="glass-dock p-1 rounded-full flex items-center shrink-0 border border-white/15" role="group" aria-label="Período do treino">
+        <button type="button" data-period="MANHA" onclick="WeeklyWorkoutManager.setSessionPeriod('MANHA')" class="period-pill-btn px-3 py-2 rounded-full text-[11px] font-black tracking-wide transition cursor-pointer bg-cyan-500/25 text-brandCyan border border-cyan-400/40">
+          ☀️ Manhã
+        </button>
+        <button type="button" data-period="TARDE" onclick="WeeklyWorkoutManager.setSessionPeriod('TARDE')" class="period-pill-btn px-3 py-2 rounded-full text-[11px] font-black tracking-wide transition cursor-pointer app-text-secondary">
+          🌇 Tarde
+        </button>
+      </div>
+      <button type="button" id="btn-register-daily-workout" onclick="AppUI.saveWorkout()" class="btn-primary-action flex-1 py-3 px-4 rounded-full font-black text-xs tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer">
+        <i data-lucide="check-circle" class="w-4 h-4 stroke-[2.5] shrink-0"></i>
+        <span id="btn-register-daily-label" class="truncate">REGISTRAR MANHÃ</span>
       </button>
     </div>
   </div>
@@ -819,7 +827,7 @@
           <input type="text" id="new-ex-reps" class="field-input" placeholder="Reps (8-12)" value="8-12">
           <input type="text" id="new-ex-weight" class="field-input" placeholder="Carga (kg)" required>
         </div>
-        <input type="url" id="new-ex-video" class="field-input mb-3" placeholder="Link do Vídeo Demonstrativo (Opcional)">
+        <input type="text" id="new-ex-video" class="field-input mb-3" placeholder="Link ou caminho do Vídeo (Opcional)">
         <button type="submit" id="btn-confirm-add-ex" class="modal-btn-primary cursor-pointer">Adicionar ao Dia</button>
         <button type="button" onclick="AppUI.closeAddExercise()" class="modal-btn-ghost cursor-pointer">Cancelar</button>
       </form>
@@ -1071,6 +1079,7 @@
       };
 
       let activeDay = 'SEG';
+      let sessionPeriod = new Date().getHours() < 12 ? 'MANHA' : 'TARDE';
       let targetUsername = '';
       let currentPlan = createEmptyPlan();
       let currentSha = null;
@@ -1474,24 +1483,36 @@
         const mm = String(now.getMonth() + 1).padStart(2, '0');
         const dd = String(now.getDate()).padStart(2, '0');
         const dateKey = `${yyyy}-${mm}-${dd}`;
+        const periodCode = sessionPeriod === 'TARDE' ? 'TARDE' : 'MANHA';
+        const periodLabel = periodCode === 'TARDE' ? 'Treino da Tarde' : 'Treino da Manhã';
+        const entryId = `${dateKey}_${periodCode}`;
 
         const logEntry = {
+          id: entryId,
           date: dateKey,
+          period: periodCode,
+          periodLabel,
           timestamp: now.toISOString(),
           user,
           day: stats.day,
-          workoutName: stats.label,
+          workoutName: `${stats.label} (${periodLabel})`,
           setsCompleted: stats.doneSets,
           totalSets: stats.totalSets,
           volumeKg: stats.totalVolume,
           exercises: stats.completedExercises
         };
 
+        const matchesSameSlot = (item) => {
+          if (!item || item.date !== dateKey) return false;
+          const itemPeriod = item.period || 'MANHA';
+          return itemPeriod === periodCode;
+        };
+
         const primaryHistoryKey = `workout_history_${slug}`;
         try {
           const rawExisting = JSON.parse(localStorage.getItem(primaryHistoryKey) || '[]');
           const arr = Array.isArray(rawExisting) ? rawExisting : Object.values(rawExisting || {});
-          const idx = arr.findIndex(item => item && item.date === dateKey);
+          const idx = arr.findIndex(matchesSameSlot);
           if (idx >= 0) arr[idx] = logEntry;
           else arr.push(logEntry);
           localStorage.setItem(primaryHistoryKey, JSON.stringify(arr));
@@ -1515,10 +1536,10 @@
           let remoteList = Array.isArray(existingRemote?.json)
             ? existingRemote.json
             : (Array.isArray(existingRemote?.json?.logs) ? existingRemote.json.logs : []);
-          const idx = remoteList.findIndex(item => item && item.date === dateKey);
+          const idx = remoteList.findIndex(matchesSameSlot);
           if (idx >= 0) remoteList[idx] = logEntry;
           else remoteList.push(logEntry);
-          await writeGithubJson(historyPath, remoteList, `Registrar treino (${stats.label}) de ${user} em ${dateKey}`, existingRemote?.sha || null);
+          await writeGithubJson(historyPath, remoteList, `Registrar ${periodLabel} (${stats.label}) de ${user} em ${dateKey}`, existingRemote?.sha || null);
           remoteSaved = true;
         } catch (e) {
           remoteSaved = false;
@@ -1528,9 +1549,9 @@
         renderAllDays();
 
         if (remoteSaved) {
-          AppUI.notify(`Treino registrado no calendário! (${stats.doneSets} séries • ${stats.totalVolume} kg)`);
+          AppUI.notify(`${periodLabel} registrado! (${stats.doneSets} séries • ${stats.totalVolume} kg)`);
         } else {
-          AppUI.notify('Treino salvo localmente! Falha ao sincronizar com o servidor.');
+          AppUI.notify(`${periodLabel} salvo localmente! Falha ao sincronizar com o servidor.`);
         }
       }
 
@@ -1811,6 +1832,22 @@
         if (fText) fText.textContent = stats.label;
       }
 
+      function setSessionPeriod(period) {
+        sessionPeriod = period === 'TARDE' ? 'TARDE' : 'MANHA';
+        document.querySelectorAll('.period-pill-btn').forEach(btn => {
+          const isSelected = btn.getAttribute('data-period') === sessionPeriod;
+          btn.classList.toggle('bg-cyan-500/25', isSelected);
+          btn.classList.toggle('text-brandCyan', isSelected);
+          btn.classList.toggle('border', isSelected);
+          btn.classList.toggle('border-cyan-400/40', isSelected);
+          btn.classList.toggle('app-text-secondary', !isSelected);
+        });
+        const labelEl = document.getElementById('btn-register-daily-label');
+        if (labelEl) {
+          labelEl.textContent = sessionPeriod === 'TARDE' ? 'REGISTRAR TARDE' : 'REGISTRAR MANHÃ';
+        }
+      }
+
       function setActiveDay(day) {
         if (DAYS.includes(day)) {
           activeDay = day;
@@ -1896,6 +1933,7 @@
         renderAllDays,
         updateSetWeight,
         toggleSet,
+        setSessionPeriod,
         setActiveDay,
         getActiveDay,
         confirmAddExercise,
@@ -2047,6 +2085,7 @@
         const todayMap = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'];
         const todayCode = todayMap[new Date().getDay()] || 'SEG';
         AppUI.switchTab(todayCode);
+        WeeklyWorkoutManager.setSessionPeriod(new Date().getHours() < 12 ? 'MANHA' : 'TARDE');
 
         setTimeout(() => {
           purgeLegacyListeners();
@@ -2990,7 +3029,18 @@
         const user = WeeklyWorkoutManager.getTargetUsername() || (document.getElementById('header-user-title')?.textContent || '').trim();
         const slug = WeeklyWorkoutManager.slugifyUser(user);
 
-        const allLogsMap = new Map();
+        const logsByDate = new Map();
+        const upsertLogBySlot = (item) => {
+          if (!item || !item.date) return;
+          const slot = item.period || 'MANHA';
+          const list = logsByDate.get(item.date) || [];
+          const idx = list.findIndex(x => (x.period || 'MANHA') === slot);
+          if (idx >= 0) list[idx] = item;
+          else list.push(item);
+          list.sort((a, b) => ((a.period || 'MANHA') === 'MANHA' ? -1 : 1));
+          logsByDate.set(item.date, list);
+        };
+
         const candidateKeys = [
           `workout_history_${slug}`,
           `workout_history_${user.toLowerCase()}`,
@@ -3002,9 +3052,7 @@
           try {
             const parsed = JSON.parse(localStorage.getItem(k) || '[]');
             const arr = Array.isArray(parsed) ? parsed : Object.values(parsed || {});
-            arr.forEach(item => {
-              if (item && item.date) allLogsMap.set(item.date, item);
-            });
+            arr.forEach(upsertLogBySlot);
           } catch (e) {}
         });
 
@@ -3017,12 +3065,13 @@
               const fileData = await resp.json();
               const decoded = JSON.parse(decodeURIComponent(escape(atob(fileData.content.replace(/\n/g, '')))));
               const arr = Array.isArray(decoded) ? decoded : (decoded.logs || []);
-              arr.forEach(item => {
-                if (item && item.date) allLogsMap.set(item.date, item);
-              });
+              arr.forEach(upsertLogBySlot);
             }
           }
         } catch (e) {}
+
+        let totalSessionsCount = 0;
+        logsByDate.forEach(list => { totalSessionsCount += list.length; });
 
         const now = new Date();
         const year = now.getFullYear();
@@ -3034,7 +3083,7 @@
         let gridHtml = `
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-black uppercase tracking-wider text-brandCyan capitalize">${monthName}</span>
-            <span class="text-[11px] font-bold app-text-secondary">${allLogsMap.size} treino(s) registrado(s)</span>
+            <span class="text-[11px] font-bold app-text-secondary">${totalSessionsCount} sessão(ões) registrada(s)</span>
           </div>
           <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-black app-text-muted mb-1">
             <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
@@ -3048,18 +3097,19 @@
 
         for (let d = 1; d <= daysInMonth; d++) {
           const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-          const log = allLogsMap.get(dateStr);
+          const dayLogs = logsByDate.get(dateStr) || [];
           const isToday = d === now.getDate();
 
           gridHtml += `
             <button type="button"
               data-cal-date="${dateStr}"
-              class="cal-day-btn h-9 rounded-xl text-xs font-black flex items-center justify-center border transition cursor-pointer ${
-                log
+              class="cal-day-btn h-9 rounded-xl text-xs font-black flex flex-col items-center justify-center border transition cursor-pointer ${
+                dayLogs.length > 0
                   ? 'bg-emerald-500/25 border-emerald-400 text-emerald-300'
                   : (isToday ? 'border-cyan-400/60 app-text-primary bg-white/5' : 'border-white/10 app-text-secondary bg-white/[0.02]')
               }">
-              ${d}
+              <span>${d}</span>
+              ${dayLogs.length > 1 ? '<span class="text-[8px] leading-none text-cyan-300 font-black">2x</span>' : ''}
             </button>
           `;
         }
@@ -3068,19 +3118,19 @@
 
         function renderDayDetail(dateStr) {
           if (!detailsEl) return;
-          const log = allLogsMap.get(dateStr);
-          if (!log || !Array.isArray(log.exercises)) {
+          const dayLogs = logsByDate.get(dateStr) || [];
+          if (!dayLogs.length) {
             detailsEl.innerHTML = `<p class="text-xs app-text-muted text-center">Nenhum treino registrado em ${dateStr}.</p>`;
             return;
           }
-          detailsEl.innerHTML = `
+          detailsEl.innerHTML = `<div class="space-y-2.5 max-h-56 overflow-y-auto pr-0.5">` + dayLogs.map(log => `
             <div class="p-3 rounded-2xl bg-white/5 border border-emerald-500/30 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-black text-emerald-400">${log.workoutName || 'Treino Concluído'}</span>
                 <span class="text-[11px] font-bold app-text-secondary">${log.date} • ${log.volumeKg || 0} kg</span>
               </div>
-              <div class="space-y-1 max-h-44 overflow-y-auto pr-0.5">
-                ${log.exercises.map(ex => `
+              <div class="space-y-1">
+                ${(log.exercises || []).map(ex => `
                   <div class="text-[11px] flex items-center justify-between gap-2 app-text-primary">
                     <span class="truncate font-bold">• ${ex.name}</span>
                     <span class="shrink-0 app-text-secondary">${ex.setsCompleted}/${ex.totalSets} séries (${(ex.weights || []).join('/')} kg)</span>
@@ -3088,7 +3138,7 @@
                 `).join('')}
               </div>
             </div>
-          `;
+          `).join('') + `</div>`;
         }
 
         calContainer.querySelectorAll('.cal-day-btn').forEach(btn => {
