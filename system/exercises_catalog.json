@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T03:54:06.096Z",
+  "updatedAt": "2026-12-15T03:57:52.140Z",
   "exercises": [
     {
       "id": "ex_1797306845729",
@@ -11,6 +11,17 @@
       "notes": "",
       "createdBy": "Gabriel",
       "updatedAt": "2026-12-15T03:54:05.729Z"
+    },
+    {
+      "id": "ex_1797307071736",
+      "name": "Supino Reto Barra",
+      "muscleGroup": "Peito",
+      "defaultWeight": "25",
+      "defaultReps": "8-12",
+      "videoUrl": "./assets/videos/supino_reto_barra_1797307067020.mp4",
+      "notes": "",
+      "createdBy": "Gabriel",
+      "updatedAt": "2026-12-15T03:57:51.736Z"
     }
   ]
 }
