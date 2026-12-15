@@ -141,48 +141,6 @@
       "videoUrl": "",
       "substitutes": [],
       "completedSets": []
-    },
-    {
-      "name": "Tríceps Pulley",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "25",
-      "setWeights": [
-        "25",
-        "25",
-        "25"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": []
-    },
-    {
-      "name": "Tríceps Corda",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "20",
-      "setWeights": [
-        "20",
-        "20",
-        "20"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": []
-    },
-    {
-      "name": "Tríceps Testa",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "8 kg/lado",
-      "setWeights": [
-        "8 kg/lado",
-        "8 kg/lado",
-        "8 kg/lado"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": []
     }
   ],
   "QUA": [
