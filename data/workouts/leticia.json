@@ -229,20 +229,6 @@
       "completedSets": []
     },
     {
-      "name": "Leg press 45º",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "30",
-      "setWeights": [
-        "30",
-        "30",
-        "30"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": []
-    },
-    {
       "name": "Flexora em pé - Unilateral",
       "sets": 3,
       "reps": "8-12",
@@ -251,6 +237,20 @@
         "5",
         "5",
         "5"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Leg press 45º",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "30",
+      "setWeights": [
+        "30",
+        "30",
+        "30"
       ],
       "videoUrl": "",
       "substitutes": [],
