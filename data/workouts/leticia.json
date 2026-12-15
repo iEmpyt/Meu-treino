@@ -255,6 +255,20 @@
       "videoUrl": "",
       "substitutes": [],
       "completedSets": []
+    },
+    {
+      "name": "Cadeira abdutora",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "20",
+      "setWeights": [
+        "20",
+        "20",
+        "20"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
     }
   ],
   "QUI": [
