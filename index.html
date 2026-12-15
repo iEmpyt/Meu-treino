@@ -3542,5 +3542,22 @@
       });
     })();
   </script>
+
+  <script>
+    (function () {
+      const splash = document.getElementById('app-splash-screen');
+      if (!splash) return;
+
+      // Inicia o fade-out em 2.5s para finalizar exatamente aos 3.0s
+      setTimeout(() => {
+        splash.classList.add('splash-fade-out');
+      }, 2500);
+
+      // Remove da árvore de interação aos 3.1s
+      setTimeout(() => {
+        splash.style.display = 'none';
+      }, 3100);
+    })();
+  </script>
 </body>
 </html>
