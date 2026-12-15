@@ -104,11 +104,11 @@
       "name": "Supino Reto Barra",
       "sets": 3,
       "reps": "8-12",
-      "weight": "16 kg/lado",
+      "weight": "17",
       "setWeights": [
-        "16 kg/lado",
-        "16 kg/lado",
-        "16 kg/lado"
+        "17",
+        "17",
+        "17"
       ],
       "videoUrl": "",
       "substitutes": [],
@@ -118,10 +118,10 @@
       "name": "Supino Inclinado Máquina",
       "sets": 3,
       "reps": "8-12",
-      "weight": "25",
+      "weight": "20",
       "setWeights": [
-        "25",
-        "25",
+        "20",
+        "20",
         "25"
       ],
       "videoUrl": "",
