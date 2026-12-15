@@ -11,13 +11,13 @@
   <meta id="meta-theme-color" name="theme-color" content="#0B0B0D">
 
   <!-- ÍCONE OFICIAL PARA TELA DE INÍCIO DO IPHONE (IOS) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=26">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=26">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=32">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./assets/apple-touch-icon.png?v=32">
 
   <!-- FAVICON E MANIFEST PWA -->
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=26">
-  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=26">
-  <link rel="manifest" href="./manifest.json?v=26">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/apple-touch-icon.png?v=32">
+  <link rel="shortcut icon" href="./assets/apple-touch-icon.png?v=32">
+  <link rel="manifest" href="./manifest.json?v=32">
 
   <!-- APLICAR TEMA ANTES DA RENDERIZAÇÃO PARA EVITAR PISCAR -->
   <script>
@@ -58,7 +58,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="stylesheet" href="css/custom.css?v=26">
+  <link rel="stylesheet" href="css/custom.css?v=32">
 
   <!-- PROTEÇÃO CONTRA CAMADAS INVISÍVEIS E ESTILO COMPACTO DAS ABAS SEMANAIS -->
   <style>
@@ -185,7 +185,7 @@
 
         <div class="flex items-center justify-center">
           <div class="glass-icon-btn w-12 h-12 rounded-2xl overflow-hidden flex items-center justify-center">
-            <img src="./assets/apple-touch-icon.png?v=26" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <img src="./assets/apple-touch-icon.png?v=32" alt="Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div style="display: none;" class="w-full h-full items-center justify-center text-brandCyan">
               <i data-lucide="activity" class="w-5 h-5"></i>
             </div>
@@ -340,7 +340,7 @@
       <div>
         <div class="flex items-center justify-between pb-3 mb-3 drawer-divider">
           <div class="flex items-center gap-2.5">
-            <img src="./assets/apple-touch-icon.png?v=26" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
+            <img src="./assets/apple-touch-icon.png?v=32" alt="Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15">
             <h2 class="text-sm font-black tracking-tight app-text-primary">Painel do Sistema</h2>
           </div>
           <button type="button" onclick="AppUI.toggleDrawer(false)" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center app-text-secondary cursor-pointer">
@@ -457,7 +457,7 @@
             </button>
             <button type="button" onclick="ExerciseLibrary.openModal()" class="drawer-btn border-cyan-400/40 cursor-pointer">
               <i data-lucide="dumbbell" class="w-4 h-4 text-brandCyan shrink-0"></i>
-              <span>Cadastrar Exercícios & Vídeos</span>
+              <span>Catálogo Global de Exercícios</span>
             </button>
             <button type="button" onclick="AppUI.saveTemplate()" class="drawer-btn cursor-pointer">
               <i data-lucide="bookmark-check" class="w-4 h-4 text-brandMagenta shrink-0"></i>
@@ -484,7 +484,7 @@
             </button>
             <button type="button" onclick="ExerciseLibrary.openModal()" class="drawer-btn border-cyan-400/40 cursor-pointer">
               <i data-lucide="dumbbell" class="w-4 h-4 text-brandCyan shrink-0"></i>
-              <span>Cadastrar Exercícios & Vídeos</span>
+              <span>Catálogo Global de Exercícios</span>
             </button>
             <button type="button" onclick="AppUI.saveTemplate()" class="drawer-btn cursor-pointer">
               <i data-lucide="bookmark-check" class="w-4 h-4 text-brandMagenta shrink-0"></i>
@@ -533,12 +533,15 @@
     </div>
   </div>
 
-  <!-- MODAL: CADASTRAR EXERCÍCIOS E VÍDEOS DEMONSTRATIVOS -->
+  <!-- MODAL: CADASTRAR EXERCÍCIOS E VÍDEOS NO CATÁLOGO GLOBAL -->
   <div id="exercise-library-modal" class="modal-overlay" style="z-index: 115;" onclick="ExerciseLibrary.closeModal()">
     <div class="modal-sheet max-w-lg w-full" onclick="event.stopPropagation()">
-      <h3 class="text-base font-black app-text-primary mb-1">Cadastrar Exercício & Vídeo</h3>
+      <div class="flex items-center justify-between gap-2 mb-1">
+        <h3 class="text-base font-black app-text-primary">Catálogo Global de Exercícios</h3>
+        <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/35 text-cyan-400">Visível para Todos</span>
+      </div>
       <p class="text-xs app-text-secondary mb-3.5 leading-relaxed">
-        Salva na biblioteca do servidor e vincula o vídeo demonstrativo ao botão do exercício na ficha.
+        Salva no catálogo compartilhado do servidor e libera o vídeo demonstrativo para todos os alunos e instrutores.
       </p>
 
       <form onsubmit="event.preventDefault(); ExerciseLibrary.saveExercise();" autocomplete="off">
@@ -585,7 +588,7 @@
       </form>
 
       <div class="mt-4 pt-3 drawer-top-divider">
-        <span class="block text-[10px] font-black uppercase tracking-widest app-text-muted mb-2">Exercícios Cadastrados na Biblioteca</span>
+        <span class="block text-[10px] font-black uppercase tracking-widest app-text-muted mb-2">Exercícios no Catálogo Global</span>
         <div id="lib-exercises-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
       </div>
     </div>
@@ -739,7 +742,7 @@
         </div>
 
         <div id="library-quick-pick-box" class="mb-2.5" style="display: none;">
-          <label class="block text-[11px] font-bold app-text-secondary mb-1">Escolher da Biblioteca Cadastrada:</label>
+          <label class="block text-[11px] font-bold app-text-secondary mb-1">Escolher do Catálogo Global:</label>
           <select id="library-quick-pick" onchange="ExerciseLibrary.fillAddModalFromLibrary()" class="field-input"></select>
         </div>
 
@@ -776,26 +779,13 @@
   </div>
 
   <!-- SCRIPTS MODULARES -->
-  <script src="js/config.js?v=29"></script>
-  <script src="js/github-storage.js?v=29"></script>
-  <script src="js/auth.js?v=31"></script>
-  <script src="js/workout.js?v=29"></script>
-  <script src="js/assessment.js?v=29"></script>
-  <script>
-
-    
-    if (typeof window.AuthManager === 'undefined') {
-      console.warn('AuthManager não carregou via js/auth.js - ativando fallback');
-      window.AuthManager = {
-        init: async () => {},
-        login: async () => false,
-        logout: () => {},
-        isAuthenticated: () => false
-      };
-    }
-    var AuthManager = window.AuthManager;
-  </script>
-  <script src="js/app.js?v=28"></script>
+  <script src="js/config.js?v=32"></script>
+  <script src="js/github-storage.js?v=32"></script>
+  <script src="js/auth.js?v=32"></script>
+  <script src="js/exercise-catalog.js?v=32"></script>
+  <script src="js/workout.js?v=32"></script>
+  <script src="js/assessment.js?v=32"></script>
+  <script src="js/app.js?v=32"></script>
 
   <!-- REPOSITÓRIO UNIFICADO DE USUÁRIOS VIA CLOUDFLARE WORKER PROXY -->
   <script>
@@ -1498,14 +1488,20 @@
         const lower = String(ex.name || '').toLowerCase();
         const results = new Set(Array.isArray(ex.substitutes) ? ex.substitutes : []);
 
-        try {
-          const lib = JSON.parse(localStorage.getItem('exercises_library_cache') || '[]');
-          lib.forEach(item => {
-            if (item && item.name && item.name.toLowerCase() !== lower) {
+        // Puxa sugestões do Catálogo Global compartilhado (priorizando o mesmo grupo muscular)
+        if (typeof ExerciseCatalog !== 'undefined') {
+          const globalItems = ExerciseCatalog.getAll();
+          const currentMatch = ExerciseCatalog.findByName(ex.name);
+          const targetMuscle = currentMatch ? (currentMatch.muscleGroup || '').toLowerCase() : '';
+
+          globalItems.forEach(item => {
+            if (!item || !item.name || item.name.toLowerCase() === lower) return;
+            const itemMuscle = (item.muscleGroup || '').toLowerCase();
+            if (!targetMuscle || !itemMuscle || itemMuscle === targetMuscle) {
               results.add(item.name);
             }
           });
-        } catch (e) {}
+        }
 
         Object.keys(DEFAULT_SUBSTITUTIONS).forEach(key => {
           if (lower.includes(key)) {
@@ -1519,7 +1515,7 @@
           ['Supino Reto Halteres', 'Puxada Frontal', 'Leg Press 45°', 'Elevação Lateral', 'Rosca Direta', 'Tríceps Pulley'].forEach(item => results.add(item));
         }
 
-        return Array.from(results).slice(0, 8);
+        return Array.from(results).slice(0, 10);
       }
 
       function openSwapForExercise(day, idx) {
@@ -2061,106 +2057,23 @@
     })();
   </script>
 
-  <!-- BIBLIOTECA DE EXERCÍCIOS EM JSON + LIGHTBOX DE VÍDEO + BOTÃO NO FINAL DAS SÉRIES -->
+  <!-- BIBLIOTECA DE EXERCÍCIOS CONECTADA AO CATÁLOGO GLOBAL + LIGHTBOX DE VÍDEO -->
   <script>
     const ExerciseLibrary = (() => {
-      const FILE_PATH = 'system/exercises_library.json';
-      const LOCAL_KEY = 'exercises_library_cache';
       let libraryItems = [];
-      let librarySha = null;
       let isInjecting = false;
 
-      async function loadLibrary() {
+      async function loadLibrary(force = false) {
+        if (typeof ExerciseCatalog !== 'undefined') {
+          libraryItems = await ExerciseCatalog.loadAll(force);
+          localStorage.setItem('exercises_library_cache', JSON.stringify(libraryItems));
+          return libraryItems;
+        }
         try {
-          const { proxyUrl } = UsersRepository.getRepoConfig();
-          const resp = await fetch(`${proxyUrl}/${FILE_PATH}?t=${Date.now()}`, { cache: 'no-store' });
-          if (resp.ok) {
-            const data = await resp.json();
-            if (data.sha) librarySha = data.sha;
-            if (data.content) {
-              const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
-              const parsed = JSON.parse(decoded);
-              const list = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
-              if (Array.isArray(list)) {
-                libraryItems = list;
-                localStorage.setItem(LOCAL_KEY, JSON.stringify(libraryItems));
-                return libraryItems;
-              }
-            }
-          }
-        } catch (e) {}
-
-        try {
-          const resp = await fetch('./' + FILE_PATH + '?t=' + Date.now(), { cache: 'no-store' });
-          if (resp.ok) {
-            const parsed = await resp.json();
-            const list = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
-            if (Array.isArray(list)) {
-              libraryItems = list;
-              localStorage.setItem(LOCAL_KEY, JSON.stringify(libraryItems));
-              return libraryItems;
-            }
-          }
-        } catch (e) {}
-
-        try {
-          const cached = localStorage.getItem(LOCAL_KEY);
+          const cached = localStorage.getItem('exercises_library_cache');
           if (cached) libraryItems = JSON.parse(cached);
         } catch (e) {}
-
         return libraryItems;
-      }
-
-      async function persistLibrary() {
-        const payload = {
-          updatedAt: new Date().toISOString(),
-          exercises: libraryItems
-        };
-        localStorage.setItem(LOCAL_KEY, JSON.stringify(libraryItems));
-
-        if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.writeFile === 'function') {
-          const res = await GithubStorage.writeFile(
-            FILE_PATH,
-            JSON.stringify(payload, null, 2),
-            'Atualizar biblioteca de exercícios e vídeos',
-            librarySha
-          );
-          if (res && res.content && res.content.sha) {
-            librarySha = res.content.sha;
-          }
-        }
-      }
-
-      function fileToBase64(file) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => {
-            const result = String(reader.result || '');
-            const base64 = result.includes(',') ? result.split(',')[1] : result;
-            resolve(base64);
-          };
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
-      }
-
-      async function uploadVideoToServer(file, exerciseName) {
-        const safeSlug = exerciseName
-          .toLowerCase()
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .replace(/[^a-z0-9]+/g, '-')
-          .replace(/(^-|-$)/g, '') || 'exercicio';
-        const ext = (file.name.split('.').pop() || 'mp4').toLowerCase();
-        const remotePath = `assets/videos/${safeSlug}-${Date.now()}.${ext}`;
-
-        if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.uploadBinary === 'function') {
-          const base64Content = await fileToBase64(file);
-          await GithubStorage.uploadBinary(remotePath, base64Content, `Upload vídeo ${exerciseName}`);
-          return './' + remotePath;
-        }
-
-        return URL.createObjectURL(file);
       }
 
       async function openModal(prefillName) {
@@ -2169,7 +2082,7 @@
         if (!modal) return;
         modal.classList.add('active');
         modal.style.display = 'flex';
-        await loadLibrary();
+        await loadLibrary(true);
         renderLibraryList();
 
         const nameEl = document.getElementById('lib-ex-name');
@@ -2191,15 +2104,17 @@
         if (!container) return;
 
         if (!libraryItems.length) {
-          container.innerHTML = '<p class="text-[11px] app-text-muted">Nenhum exercício cadastrado ainda.</p>';
+          container.innerHTML = '<p class="text-[11px] app-text-muted">Nenhum exercício global cadastrado ainda.</p>';
           return;
         }
 
         container.innerHTML = libraryItems.map((item, idx) => `
-          <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 border border-white/10">
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10">
             <div class="min-w-0">
               <span class="block text-xs font-extrabold app-text-primary truncate">${item.name}</span>
-              <span class="block text-[10px] app-text-secondary truncate">${item.muscle || 'Geral'}${item.weight ? ` • ${item.weight} kg` : ''} • ${item.reps || '8-12'}</span>
+              <span class="block text-[10px] app-text-secondary truncate">
+                ${item.muscleGroup || item.muscle || 'Geral'}${item.defaultWeight ? ` • ${item.defaultWeight} kg` : ''} • ${item.defaultReps || '8-12'}${item.createdBy ? ` • Por: ${item.createdBy}` : ''}
+              </span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               ${item.videoUrl ? `
@@ -2207,7 +2122,7 @@
                   <i data-lucide="play-circle" class="w-4 h-4"></i>
                 </button>
               ` : ''}
-              <button type="button" onclick="ExerciseLibrary.removeExercise(${idx})" title="Remover" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center text-rose-400 cursor-pointer">
+              <button type="button" onclick="ExerciseLibrary.removeExercise(${idx})" title="Remover do catálogo global" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center text-rose-400 cursor-pointer">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
               </button>
             </div>
@@ -2232,36 +2147,23 @@
 
         if (btn) {
           btn.disabled = true;
-          btn.textContent = 'Salvando no servidor...';
+          btn.textContent = 'Salvando para todos os usuários...';
         }
 
         try {
-          let videoUrl = urlEl ? urlEl.value.trim() : '';
-          if (fileEl && fileEl.files && fileEl.files[0]) {
-            videoUrl = await uploadVideoToServer(fileEl.files[0], name);
-          }
+          const videoFile = (fileEl && fileEl.files && fileEl.files[0]) ? fileEl.files[0] : null;
 
-          await loadLibrary();
-
-          const record = {
-            id: 'ex_' + Date.now(),
+          await ExerciseCatalog.saveExercise({
             name,
-            muscle: muscleEl ? muscleEl.value.trim() : '',
-            weight: weightEl ? weightEl.value.trim().replace(/\s*kg$/i, '') : '',
-            reps: repsEl ? repsEl.value.trim() : '8-12',
-            videoUrl,
-            notes: notesEl ? notesEl.value.trim() : '',
-            updatedAt: new Date().toISOString()
-          };
+            muscleGroup: muscleEl ? muscleEl.value.trim() : 'Geral',
+            defaultWeight: weightEl ? weightEl.value.trim() : '',
+            defaultReps: repsEl ? repsEl.value.trim() : '8-12',
+            videoUrl: urlEl ? urlEl.value.trim() : '',
+            videoFile,
+            notes: notesEl ? notesEl.value.trim() : ''
+          });
 
-          const existingIdx = libraryItems.findIndex(x => x.name.toLowerCase() === name.toLowerCase());
-          if (existingIdx >= 0) {
-            libraryItems[existingIdx] = { ...libraryItems[existingIdx], ...record };
-          } else {
-            libraryItems.push(record);
-          }
-
-          await persistLibrary();
+          await loadLibrary(false);
           renderLibraryList();
           refreshAllCardVideoButtons();
 
@@ -2272,9 +2174,9 @@
           if (fileEl) fileEl.value = '';
           if (notesEl) notesEl.value = '';
 
-          AppUI.notify('Exercício e vídeo salvos!');
+          AppUI.notify('Exercício e vídeo salvos no catálogo global!');
         } catch (err) {
-          AppUI.notify('Erro ao salvar exercício no servidor.');
+          AppUI.notify(err.message || 'Erro ao salvar no catálogo global.');
         } finally {
           if (btn) {
             btn.disabled = false;
@@ -2284,11 +2186,18 @@
       }
 
       async function removeExercise(idx) {
-        libraryItems.splice(idx, 1);
-        await persistLibrary();
-        renderLibraryList();
-        refreshAllCardVideoButtons();
-        AppUI.notify('Exercício removido da biblioteca.');
+        const item = libraryItems[idx];
+        if (!item) return;
+
+        try {
+          await ExerciseCatalog.removeExercise(item.id || item.name);
+          await loadLibrary(false);
+          renderLibraryList();
+          refreshAllCardVideoButtons();
+          AppUI.notify('Exercício removido do catálogo global.');
+        } catch (err) {
+          AppUI.notify(err.message || 'Erro ao remover exercício.');
+        }
       }
 
       function populateAddModalDropdown() {
@@ -2302,8 +2211,12 @@
         }
 
         box.style.display = 'block';
-        sel.innerHTML = '<option value="">-- Selecionar exercício cadastrado --</option>' +
-          libraryItems.map((item, idx) => `<option value="${idx}">${item.name}${item.weight ? ` (${item.weight} kg)` : ''}</option>`).join('');
+        sel.innerHTML = '<option value="">-- Selecionar do catálogo global --</option>' +
+          libraryItems.map((item, idx) => {
+            const w = item.defaultWeight || item.weight;
+            const g = item.muscleGroup || item.muscle;
+            return `<option value="${idx}">${item.name}${g ? ` [${g}]` : ''}${w ? ` (${w} kg)` : ''}</option>`;
+          }).join('');
       }
 
       function fillAddModalFromLibrary() {
@@ -2318,8 +2231,8 @@
         const videoEl = document.getElementById('new-ex-video');
 
         if (nameEl) nameEl.value = item.name || '';
-        if (weightEl) weightEl.value = item.weight || '';
-        if (repsEl) repsEl.value = item.reps || '8-12';
+        if (weightEl) weightEl.value = item.defaultWeight || item.weight || '';
+        if (repsEl) repsEl.value = item.defaultReps || item.reps || '8-12';
         if (videoEl) videoEl.value = item.videoUrl || '';
       }
 
@@ -2386,6 +2299,10 @@
 
       function findVideoForExerciseName(name) {
         if (!name) return null;
+        if (typeof ExerciseCatalog !== 'undefined') {
+          const match = ExerciseCatalog.findByName(name);
+          if (match && match.videoUrl) return match;
+        }
         const clean = name.trim().toLowerCase();
         return libraryItems.find(item => item.videoUrl && item.name.trim().toLowerCase() === clean) || null;
       }
@@ -2406,7 +2323,7 @@
 
             const rawTitle = extractExerciseName(card);
             const matched = findVideoForExerciseName(rawTitle);
-            const inlineVideo = card.getAttribute('data-video-url') || (matched && matched.videoUrl) || '';
+            const inlineVideo = (matched && matched.videoUrl) || card.getAttribute('data-video-url') || '';
             const notes = (matched && matched.notes) || '';
             const hasVideo = Boolean(inlineVideo);
 
@@ -2428,9 +2345,7 @@
               if (hasVideo) {
                 openVideo(rawTitle, inlineVideo, notes);
               } else {
-                const adminSec = document.getElementById('admin-actions-section');
-                const profSec = document.getElementById('prof-actions-section');
-                const canEdit = (adminSec && adminSec.style.display !== 'none') || (profSec && profSec.style.display !== 'none');
+                const canEdit = typeof ExerciseCatalog !== 'undefined' && ExerciseCatalog.canManageCatalog();
                 if (canEdit) {
                   openModal(rawTitle);
                 } else {
@@ -2449,8 +2364,8 @@
       }
 
       async function init() {
-        await loadLibrary();
-        injectVideoButtonsInCards();
+        await loadLibrary(true);
+        refreshAllCardVideoButtons();
 
         const lists = ['list-SEG', 'list-TER', 'list-QUA', 'list-QUI', 'list-SEX', 'list-SAB', 'list-DOM']
           .map(id => document.getElementById(id))
@@ -2810,7 +2725,7 @@
       }
 
       async function openAddExercise(forcedDay) {
-        await ExerciseLibrary.loadLibrary();
+        await ExerciseLibrary.loadLibrary(true);
         ExerciseLibrary.populateAddModalDropdown();
 
         const daySelect = document.getElementById('new-ex-day');
@@ -3028,6 +2943,8 @@
         setTimeout(async () => {
           AuthSyncBridge.purgeLegacyListeners();
           await AuthSyncBridge.syncNow(true);
+          await ExerciseLibrary.loadLibrary(true);
+          ExerciseLibrary.refreshAllCardVideoButtons();
           safeSync();
         }, 250);
       }
@@ -3040,6 +2957,8 @@
           setTimeout(async () => {
             AuthSyncBridge.purgeLegacyListeners();
             await AuthSyncBridge.syncNow(true);
+            await ExerciseLibrary.loadLibrary(true);
+            ExerciseLibrary.refreshAllCardVideoButtons();
             safeSync();
           }, 260);
         } else {
