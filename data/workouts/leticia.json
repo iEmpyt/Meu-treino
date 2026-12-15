@@ -1,0 +1,69 @@
+{
+  "SEG": [],
+  "TER": [
+    {
+      "name": "Supino inclinado",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "5",
+      "setWeights": [
+        "5",
+        "5",
+        "5"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Supino reto",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "5",
+      "setWeights": [
+        "5",
+        "5",
+        "5"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Crucifixo Peck deck",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10",
+      "setWeights": [
+        "10",
+        "10",
+        "10"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Tríceps pulley - cordinha",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10",
+      "setWeights": [
+        "10",
+        "10",
+        "10"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    }
+  ],
+  "QUA": [],
+  "QUI": [],
+  "SEX": [],
+  "SAB": [],
+  "DOM": [],
+  "A": [],
+  "B": [],
+  "C": []
+}
