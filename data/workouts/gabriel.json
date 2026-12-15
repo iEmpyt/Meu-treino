@@ -243,6 +243,20 @@
       "completedSets": []
     },
     {
+      "name": "Hack inclinado",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "100",
+      "setWeights": [
+        "100",
+        "100",
+        "100"
+      ],
+      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/484ceb4e-bfd4-4a12-85da-25bb10fb0f5c",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
       "name": "Cadeira adutora",
       "sets": 3,
       "reps": "8-12",
