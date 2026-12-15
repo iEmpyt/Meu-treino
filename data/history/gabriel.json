@@ -93,14 +93,25 @@
     "date": "2026-12-15",
     "period": "MANHA",
     "periodLabel": "Treino da Manhã",
-    "timestamp": "2026-12-15T10:59:33.381Z",
+    "timestamp": "2026-12-15T11:51:07.955Z",
     "user": "Gabriel",
     "day": "TER",
     "workoutName": "Terça • Treino B (Treino da Manhã)",
-    "setsCompleted": 3,
-    "totalSets": 9,
-    "volumeKg": 780,
+    "setsCompleted": 18,
+    "totalSets": 18,
+    "volumeKg": 5712,
     "exercises": [
+      {
+        "name": "Supino Reto Barra",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "17",
+          "17",
+          "17"
+        ]
+      },
       {
         "name": "Supino Inclinado Máquina",
         "setsCompleted": 3,
@@ -110,6 +121,50 @@
           "20",
           "20",
           "25"
+        ]
+      },
+      {
+        "name": "Peck Deck (Crucifixo)",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "45",
+          "50",
+          "55"
+        ]
+      },
+      {
+        "name": "Tríceps pulley - cordinha",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "30",
+          "30",
+          "30"
+        ]
+      },
+      {
+        "name": "Tríceps pulley barrinha - Cross",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "30",
+          "30",
+          "30"
+        ]
+      },
+      {
+        "name": "Tríceps Francês",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "10",
+          "10",
+          "10"
         ]
       }
     ]
