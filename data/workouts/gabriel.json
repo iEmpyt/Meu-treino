@@ -329,6 +329,20 @@
       "completedSets": []
     },
     {
+      "name": "Remada Baixa Triângulo",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "20",
+      "setWeights": [
+        "20",
+        "20",
+        "20"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
       "name": "Puxada Fechada Supinada",
       "sets": 3,
       "reps": "8-12",
@@ -343,28 +357,14 @@
       "completedSets": []
     },
     {
-      "name": "Remada Baixa Triângulo",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "15",
-      "setWeights": [
-        "15",
-        "15",
-        "15"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": []
-    },
-    {
       "name": "Remada Curvada / Maq.",
       "sets": 3,
       "reps": "8-12",
-      "weight": "15",
+      "weight": "20",
       "setWeights": [
-        "15",
-        "15",
-        "15"
+        "20",
+        "20",
+        "20"
       ],
       "videoUrl": "",
       "substitutes": [],
@@ -415,20 +415,6 @@
   ],
   "SEX": [
     {
-      "name": "Supino Inclinado Máquina",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "25",
-      "setWeights": [
-        "25",
-        "25",
-        "25"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": []
-    },
-    {
       "name": "Supino Reto Barra",
       "sets": 3,
       "reps": "8-12",
@@ -437,6 +423,20 @@
         "16 kg/lado",
         "16 kg/lado",
         "16 kg/lado"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Supino Inclinado Máquina",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "25",
+      "setWeights": [
+        "25",
+        "25",
+        "25"
       ],
       "videoUrl": "",
       "substitutes": [],
@@ -501,7 +501,35 @@
   ],
   "SAB": [
     {
-      "name": "Leg Press 45°",
+      "name": "Cadeira extensora",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "40",
+      "setWeights": [
+        "40",
+        "40",
+        "40"
+      ],
+      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/0ba6ec38-d7da-4a23-894b-0b2bc789d611",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Cadeira extensora",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "40",
+      "setWeights": [
+        "40",
+        "40",
+        "40"
+      ],
+      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/0ba6ec38-d7da-4a23-894b-0b2bc789d611",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Leg press 45º",
       "sets": 3,
       "reps": "8-12",
       "weight": "130",
@@ -510,40 +538,54 @@
         "130",
         "130"
       ],
-      "videoUrl": "",
+      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/41029a2a-5d12-44da-9163-d4a03fd6a5d5",
       "substitutes": [],
       "completedSets": []
     },
     {
-      "name": "Cadeira Extensora",
+      "name": "Flexora em pé - Unilateral",
       "sets": 3,
       "reps": "8-12",
-      "weight": "50",
+      "weight": "10",
       "setWeights": [
-        "50",
-        "50",
-        "50"
+        "10",
+        "10",
+        "10"
       ],
-      "videoUrl": "",
+      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/baaf2770-46e3-4eda-bb66-ac643d2b6846",
       "substitutes": [],
       "completedSets": []
     },
     {
-      "name": "Mesa Flexora",
+      "name": "Cadeira adutora",
       "sets": 3,
       "reps": "8-12",
-      "weight": "50",
+      "weight": "60",
       "setWeights": [
-        "50",
-        "50",
-        "50"
+        "60",
+        "60",
+        "60"
       ],
-      "videoUrl": "",
+      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/7beafe23-437f-4b59-a823-bcc65b6deb3a",
       "substitutes": [],
       "completedSets": []
     },
     {
-      "name": "Desenvolvimento Máquina",
+      "name": "Cadeira abdutora",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "60",
+      "setWeights": [
+        "60",
+        "60",
+        "60"
+      ],
+      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/245d441d-ed64-45bb-b1b5-fa19e1ada46a",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Desenvolvimento máquina - Ombros",
       "sets": 3,
       "reps": "8-12",
       "weight": "15",
@@ -552,35 +594,35 @@
         "15",
         "15"
       ],
-      "videoUrl": "",
+      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/9da5b473-65f8-471b-8f36-232d8782f37c",
       "substitutes": [],
       "completedSets": []
     },
     {
-      "name": "Elevação Lateral",
+      "name": "Elevação frontal - Halteres",
       "sets": 3,
       "reps": "8-12",
-      "weight": "6 kg/halter",
+      "weight": "10",
       "setWeights": [
-        "6 kg/halter",
-        "6 kg/halter",
-        "6 kg/halter"
+        "10",
+        "10",
+        "10"
       ],
-      "videoUrl": "",
+      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/26a2a47c-933a-4bf8-a73d-5a1b6b160b66",
       "substitutes": [],
       "completedSets": []
     },
     {
-      "name": "Peck Deck Inverso",
+      "name": "Elevação lateral - Halteres",
       "sets": 3,
       "reps": "8-12",
-      "weight": "25",
+      "weight": "10",
       "setWeights": [
-        "25",
-        "25",
-        "25"
+        "10",
+        "10",
+        "10"
       ],
-      "videoUrl": "",
+      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/535f9e74-bdd4-49bf-8fe7-ace9f0b06e8f",
       "substitutes": [],
       "completedSets": []
     }
