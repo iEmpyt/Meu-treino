@@ -187,20 +187,6 @@
   ],
   "QUA": [
     {
-      "name": "Leg Press 45°",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "130",
-      "setWeights": [
-        "130",
-        "130",
-        "130"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": []
-    },
-    {
       "name": "Cadeira Extensora",
       "sets": 3,
       "reps": "8-12",
@@ -267,6 +253,20 @@
         "25"
       ],
       "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Leg press 45º",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "130",
+      "setWeights": [
+        "130",
+        "130",
+        "130"
+      ],
+      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/41029a2a-5d12-44da-9163-d4a03fd6a5d5",
       "substitutes": [],
       "completedSets": []
     }
