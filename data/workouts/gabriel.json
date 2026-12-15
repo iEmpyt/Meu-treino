@@ -132,13 +132,55 @@
       "name": "Peck Deck (Crucifixo)",
       "sets": 3,
       "reps": "8-12",
-      "weight": "35",
+      "weight": "45",
       "setWeights": [
-        "35",
-        "35",
-        "35"
+        "45",
+        "50",
+        "55"
       ],
       "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Tríceps pulley - cordinha",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "30",
+      "setWeights": [
+        "30",
+        "30",
+        "30"
+      ],
+      "videoUrl": "./assets/videos/triceps_pulley_-_cordinha_1797307896874.mp4",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Tríceps pulley barrinha - Cross",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "30",
+      "setWeights": [
+        "30",
+        "30",
+        "30"
+      ],
+      "videoUrl": "./assets/videos/triceps_pulley_barrinha_-_cross_1797307849361.mp4",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Tríceps Francês",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10",
+      "setWeights": [
+        "10",
+        "10",
+        "10"
+      ],
+      "videoUrl": "./assets/videos/triceps_frances_1797332561341.mp4",
       "substitutes": [],
       "completedSets": []
     }
