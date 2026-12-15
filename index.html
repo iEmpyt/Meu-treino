@@ -325,16 +325,33 @@
           <button type="button" onclick="AppUI.saveTemplate()" class="text-[11px] font-black text-brandCyan underline shrink-0 cursor-pointer">Salvar Ficha</button>
         </div>
 
-        <!-- BOTÃO RÁPIDO PARA ENVIAR ALTERAÇÕES DA FICHA AO GITHUB SOMENTE SOB DEMANDA -->
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <span id="unsaved-workout-badge" style="display: none;" class="text-[11px] font-bold text-amber-400 flex items-center gap-1">
-            <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+        <!-- BARRA UNIFICADA DE AÇÕES DO TREINO (PERÍODO + REGISTRAR TREINO + SALVAR FICHA) -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div id="workout-period-switch" class="glass-dock p-1 rounded-xl inline-flex items-center shrink-0 border border-white/15" role="group" aria-label="Período do treino">
+            <button type="button" data-period="MANHA" onclick="WeeklyWorkoutManager.setSessionPeriod('MANHA')" class="period-pill-btn px-2.5 py-1.5 rounded-lg text-[11px] font-black tracking-wide transition cursor-pointer bg-cyan-500/25 text-brandCyan border border-cyan-400/40">
+              ☀️ Manhã
+            </button>
+            <button type="button" data-period="TARDE" onclick="WeeklyWorkoutManager.setSessionPeriod('TARDE')" class="period-pill-btn px-2.5 py-1.5 rounded-lg text-[11px] font-black tracking-wide transition cursor-pointer app-text-secondary">
+              🌇 Tarde
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 ml-auto">
+            <button type="button" id="btn-register-daily-workout" onclick="AppUI.saveWorkout()" class="btn-primary-action py-2 px-3 rounded-xl font-black text-[11px] tracking-wide inline-flex items-center gap-1.5 active:scale-95 transition cursor-pointer">
+              <i data-lucide="check-circle" class="w-3.5 h-3.5 stroke-[2.5] shrink-0"></i>
+              <span id="btn-register-daily-label">Salvar Treino (Manhã)</span>
+            </button>
+
+            <button type="button" onclick="AppUI.saveTemplate()" class="glass-icon-btn px-3 py-2 rounded-xl text-[11px] font-black text-brandCyan border-cyan-400/40 inline-flex items-center gap-1.5 active:scale-95 transition cursor-pointer">
+              <i data-lucide="cloud-upload" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>Salvar Ficha</span>
+            </button>
+          </div>
+
+          <span id="unsaved-workout-badge" style="display: none;" class="w-full text-[11px] font-bold text-amber-400 items-center gap-1">
+            <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0"></i>
             <span>Alterações locais não enviadas</span>
           </span>
-          <button type="button" onclick="AppUI.saveTemplate()" class="ml-auto glass-icon-btn px-3.5 py-2 rounded-xl text-[11px] font-black text-brandCyan border-cyan-400/40 inline-flex items-center gap-1.5 active:scale-95 cursor-pointer">
-            <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
-            <span>Salvar Ficha</span>
-          </button>
         </div>
 
         <!-- PAINEL DE MÉTRICAS LIQUID GLASS SUAVE -->
@@ -391,23 +408,7 @@
     </div>
   </main>
 
-  <!-- CÁPSULA FLUTUANTE DE REGISTRAR TREINO RENTE À BASE (MANHÃ / TARDE) -->
-  <div id="bottom-save-bar" style="display: none;" class="footer-safe fixed bottom-0 left-0 right-0 z-30 px-4">
-    <div class="max-w-4xl mx-auto flex items-center gap-2">
-      <div id="workout-period-switch" class="glass-dock p-1 rounded-full flex items-center shrink-0 border border-white/15" role="group" aria-label="Período do treino">
-        <button type="button" data-period="MANHA" onclick="WeeklyWorkoutManager.setSessionPeriod('MANHA')" class="period-pill-btn px-3 py-2 rounded-full text-[11px] font-black tracking-wide transition cursor-pointer bg-cyan-500/25 text-brandCyan border border-cyan-400/40">
-          ☀️ Manhã
-        </button>
-        <button type="button" data-period="TARDE" onclick="WeeklyWorkoutManager.setSessionPeriod('TARDE')" class="period-pill-btn px-3 py-2 rounded-full text-[11px] font-black tracking-wide transition cursor-pointer app-text-secondary">
-          🌇 Tarde
-        </button>
-      </div>
-      <button type="button" id="btn-register-daily-workout" onclick="AppUI.saveWorkout()" class="btn-primary-action flex-1 py-3 px-4 rounded-full font-black text-xs tracking-wider flex items-center justify-center gap-2 active:scale-[0.98] transition cursor-pointer">
-        <i data-lucide="check-circle" class="w-4 h-4 stroke-[2.5] shrink-0"></i>
-        <span id="btn-register-daily-label" class="truncate">REGISTRAR MANHÃ</span>
-      </button>
-    </div>
-  </div>
+
 
   <!-- MENU LATERAL (DRAWER) -->
   <div id="drawer-overlay" class="drawer-overlay" onclick="AppUI.toggleDrawer(false)">
@@ -1853,6 +1854,7 @@
         try { sessionStorage.setItem('selected_workout_period', sessionPeriod); } catch (e) {}
         document.querySelectorAll('.period-pill-btn').forEach(btn => {
           const isSelected = btn.getAttribute('data-period') === sessionPeriod;
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
           btn.classList.toggle('bg-cyan-500/25', isSelected);
           btn.classList.toggle('text-brandCyan', isSelected);
           btn.classList.toggle('border', isSelected);
@@ -1861,7 +1863,7 @@
         });
         const labelEl = document.getElementById('btn-register-daily-label');
         if (labelEl) {
-          labelEl.textContent = sessionPeriod === 'TARDE' ? 'REGISTRAR TARDE' : 'REGISTRAR MANHÃ';
+          labelEl.textContent = sessionPeriod === 'TARDE' ? 'Salvar Treino (Tarde)' : 'Salvar Treino (Manhã)';
         }
       }
 
@@ -1992,6 +1994,15 @@
           };
           calBtn.parentNode.replaceChild(cleanCalBtn, calBtn);
         }
+
+        document.querySelectorAll('.period-pill-btn').forEach(btn => {
+          const periodVal = btn.getAttribute('data-period') === 'TARDE' ? 'TARDE' : 'MANHA';
+          btn.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            WeeklyWorkoutManager.setSessionPeriod(periodVal);
+          };
+        });
       }
 
       async function renderRoleScopedSidebar(loggedUsername, loggedRole) {
@@ -3302,7 +3313,6 @@
         const loggedIn = isUserAuthenticated();
         const lockedScreen = document.getElementById('auth-locked-screen');
         const workspace = document.getElementById('authenticated-workspace');
-        const saveBar = document.getElementById('bottom-save-bar');
         const navDock = document.getElementById('main-nav-dock');
         const calBtn = document.getElementById('btn-header-calendar');
         const addBtn = document.getElementById('btn-add-ex');
@@ -3316,7 +3326,6 @@
 
         if (lockedScreen) lockedScreen.style.display = loggedIn ? 'none' : 'flex';
         if (workspace) workspace.style.display = loggedIn ? 'block' : 'none';
-        if (saveBar) saveBar.style.display = loggedIn ? 'block' : 'none';
         if (addBtn) addBtn.style.display = loggedIn ? 'flex' : 'none';
         if (navDock) {
           navDock.style.opacity = loggedIn ? '1' : '0.45';
