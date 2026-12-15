@@ -199,7 +199,64 @@
       "completedSets": []
     }
   ],
-  "QUA": [],
+  "QUA": [
+    {
+      "name": "Cadeira extensora",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "20",
+      "setWeights": [
+        "20",
+        "20",
+        "20"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Cadeira flexora",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "20",
+      "setWeights": [
+        "20",
+        "20",
+        "20"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Leg press 45º",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "30",
+      "setWeights": [
+        "30",
+        "30",
+        "30"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Flexora em pé - Unilateral",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "5",
+      "setWeights": [
+        "5",
+        "5",
+        "5"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    }
+  ],
   "QUI": [
     {
       "name": "Puxador pulley - pegada aberta",
