@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T04:04:26.690Z",
+  "updatedAt": "2026-12-15T04:06:48.307Z",
   "exercises": [
     {
       "id": "ex_1797307186214",
@@ -33,6 +33,17 @@
       "notes": "",
       "createdBy": "Gabriel",
       "updatedAt": "2026-12-15T03:57:51.736Z"
+    },
+    {
+      "id": "ex_1797307608001",
+      "name": "Treinos pulley - Corda",
+      "muscleGroup": "Peito",
+      "defaultWeight": "30",
+      "defaultReps": "8-12",
+      "videoUrl": "./assets/videos/treinos_pulley_-_corda_1797307604008.mp4",
+      "notes": "",
+      "createdBy": "Gabriel",
+      "updatedAt": "2026-12-15T04:06:48.001Z"
     },
     {
       "id": "ex_1797307466380",
