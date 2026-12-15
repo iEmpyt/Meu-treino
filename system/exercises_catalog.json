@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T04:06:48.307Z",
+  "updatedAt": "2026-12-15T04:10:52.737Z",
   "exercises": [
     {
       "id": "ex_1797307186214",
@@ -55,6 +55,17 @@
       "notes": "",
       "createdBy": "Gabriel",
       "updatedAt": "2026-12-15T04:04:26.380Z"
+    },
+    {
+      "id": "ex_1797307852430",
+      "name": "Tríceps pulley barrinha - Cross",
+      "muscleGroup": "Geral",
+      "defaultWeight": "",
+      "defaultReps": "8-12",
+      "videoUrl": "./assets/videos/triceps_pulley_barrinha_-_cross_1797307849361.mp4",
+      "notes": "",
+      "createdBy": "Leticia",
+      "updatedAt": "2026-12-15T04:10:52.430Z"
     }
   ]
 }
