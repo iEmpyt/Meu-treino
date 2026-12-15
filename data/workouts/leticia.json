@@ -1,5 +1,118 @@
 {
-  "SEG": [],
+  "SEG": [
+    {
+      "name": "Puxador pulley - pegada aberta",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "15",
+      "setWeights": [
+        "15",
+        "15",
+        "15"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Puxador pulley - pegada fechada",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "15",
+      "setWeights": [
+        "15",
+        "15",
+        "15"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Remada sentada - Fechada",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "5",
+      "setWeights": [
+        "5",
+        "5",
+        "5"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Remada sentada - Aberta",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "5",
+      "setWeights": [
+        "5",
+        "5",
+        "5"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Crucifixo invertido - Peck deck",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10",
+      "setWeights": [
+        "10",
+        "10",
+        "10"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Martelo com Halter",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "4",
+      "setWeights": [
+        "4",
+        "4",
+        "4"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Rosca com Halter",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "4",
+      "setWeights": [
+        "4",
+        "4",
+        "4"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    },
+    {
+      "name": "Banco Scott - Barra W",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "2",
+      "setWeights": [
+        "2",
+        "2",
+        "2"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": []
+    }
+  ],
   "TER": [
     {
       "name": "Supino inclinado",
