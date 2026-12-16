@@ -76,5 +76,119 @@
         ]
       }
     ]
+  },
+  {
+    "id": "2026-12-16_MANHA",
+    "date": "2026-12-16",
+    "period": "MANHA",
+    "periodLabel": "Treino da Manhã",
+    "timestamp": "2026-12-16T09:37:19.176Z",
+    "user": "Leticia",
+    "day": "QUA",
+    "workoutName": "Quarta • Treino C (Treino da Manhã)",
+    "setsCompleted": 27,
+    "totalSets": 27,
+    "volumeKg": 4608,
+    "exercises": [
+      {
+        "name": "Cadeira extensora",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "20",
+          "20",
+          "20"
+        ]
+      },
+      {
+        "name": "Cadeira flexora",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "20",
+          "20",
+          "20"
+        ]
+      },
+      {
+        "name": "Flexora em pé - Unilateral",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "5",
+          "5",
+          "5"
+        ]
+      },
+      {
+        "name": "Leg press 45º",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "30",
+          "30",
+          "30"
+        ]
+      },
+      {
+        "name": "Cadeira abdutora",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "20",
+          "20",
+          "20"
+        ]
+      },
+      {
+        "name": "Cadeira adutora",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "20",
+          "20",
+          "20"
+        ]
+      },
+      {
+        "name": "Desenvolvimento máquina - Ombros",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "5",
+          "5",
+          "5"
+        ]
+      },
+      {
+        "name": "Elevação frontal - Halteres",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "4",
+          "4",
+          "4"
+        ]
+      },
+      {
+        "name": "Elevação lateral - Halteres",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "4",
+          "4",
+          "4"
+        ]
+      }
+    ]
   }
 ]
