@@ -1,51 +1,68 @@
 const IMPORT_BTN = document.getElementById('btn-import-catalog');
 const IMPORT_INPUT = document.getElementById('input-import-catalog');
 const CATALOG_STORAGE_KEY = 'heal_exercises_catalog';
+const CATALOG_REMOTE_PATH = 'system/exercises_catalog.json';
 
-// Normaliza cada item para o padrão do catálogo
+// Normaliza cada item para o padrão oficial do catálogo (system/exercises_catalog.json)
 function normalizarExercicio(item, index) {
-  const nome = String(item.nome || item.name || '').trim();
-  if (!nome) return null;
+  const name = String(item.name || item.nome || '').trim();
+  if (!name) return null;
 
   return {
     id: item.id || `imp_${Date.now()}_${index}`,
-    nome,
-    grupo: String(item.grupo || item.group || 'Geral').trim(),
-    equipamento: String(item.equipamento || item.equipment || 'Livre').trim(),
-    series: Number(item.series ?? 3),
-    repeticoes: String(item.repeticoes || item.reps || '8-12'),
-    peso: Number(item.peso ?? 0),
-    ...(item.video ? { video: item.video } : {}),
-    ...(item.obs ? { obs: item.obs } : {})
+    name,
+    muscleGroup: String(item.muscleGroup || item.grupo || item.group || 'Geral').trim(),
+    defaultWeight: String(item.defaultWeight ?? item.peso ?? '').trim(),
+    defaultReps: String(item.defaultReps || item.repeticoes || item.reps || '8-12').trim(),
+    videoUrl: String(item.videoUrl || item.video || '').trim(),
+    notes: String(item.notes || item.obs || '').trim()
   };
 }
 
-// Lê o catálogo atual salvo localmente
-function lerCatalogoLocal() {
+// Lê o catálogo atual no servidor (via GithubStorage) com fallback local
+async function lerCatalogoAtual() {
+  if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.readJson === 'function') {
+    try {
+      const remote = await GithubStorage.readJson(CATALOG_REMOTE_PATH);
+      if (remote && Array.isArray(remote.exercises)) return remote.exercises;
+      if (Array.isArray(remote)) return remote;
+    } catch (err) {
+      console.warn('Não foi possível ler o catálogo remoto, usando cache local:', err);
+    }
+  }
+
   try {
     const raw = localStorage.getItem(CATALOG_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : (parsed.exercises || []);
   } catch {
     return [];
   }
 }
 
-// Mescla sem duplicar por id ou nome (case-insensitive)
+// Mescla sem duplicar por nome (case-insensitive)
 function mesclarCatalogos(atual, novos) {
   const mapa = new Map();
 
   atual.forEach((ex) => {
-    const chave = (ex.nome || ex.id).toLowerCase().trim();
-    mapa.set(chave, ex);
+    const nome = String(ex.name || ex.nome || ex.id || '').toLowerCase().trim();
+    if (nome) mapa.set(nome, ex);
   });
 
   let adicionados = 0;
   let atualizados = 0;
 
   novos.forEach((ex) => {
-    const chave = ex.nome.toLowerCase().trim();
+    const chave = ex.name.toLowerCase().trim();
     if (mapa.has(chave)) {
-      mapa.set(chave, { ...mapa.get(chave), ...ex });
+      const existente = mapa.get(chave);
+      mapa.set(chave, {
+        ...existente,
+        ...ex,
+        id: existente.id || ex.id,
+        videoUrl: ex.videoUrl || existente.videoUrl || ''
+      });
       atualizados++;
     } else {
       mapa.set(chave, ex);
@@ -75,34 +92,46 @@ function feedbackBotao(texto, estado = '') {
     setTimeout(() => {
       IMPORT_BTN.classList.remove('is-success', 'is-error');
       label.textContent = original;
-    }, 2600);
+    }, 3000);
   }
 }
 
-// Hook para persistir no seu backend / Cloudflare Worker (GitHub exercises_catalog.json)
+// Persiste no GitHub via Cloudflare Worker Proxy (GithubStorage)
 async function salvarCatalogoNoServidor(listaCompleta) {
+  const payload = {
+    updatedAt: new Date().toISOString(),
+    exercises: listaCompleta
+  };
+
   if (typeof window.saveExercisesCatalog === 'function') {
     await window.saveExercisesCatalog(listaCompleta);
     return;
   }
 
-  // Fallback: salva apenas no navegador até você plugar a função/rota do Worker
-  console.info('Catálogo salvo no localStorage. Conecte window.saveExercisesCatalog para enviar ao Worker.');
+  if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.saveJson === 'function') {
+    await GithubStorage.saveJson(
+      CATALOG_REMOTE_PATH,
+      payload,
+      `Importar catálogo (${listaCompleta.length} exercícios)`
+    );
+    return;
+  }
+
+  throw new Error('GithubStorage não está disponível para salvar no servidor.');
 }
 
 async function processarArquivoJSON(file) {
   if (!file) return;
 
-  feedbackBotao('Lendo arquivo...', 'loading');
+  feedbackBotao('Importando...', 'loading');
 
   try {
     const texto = await file.text();
     const parsed = JSON.parse(texto);
 
-    // Aceita tanto array direto [...] quanto objeto { exercicios: [...] } / { exercises: [...] }
     const bruto = Array.isArray(parsed)
       ? parsed
-      : parsed.exercicios || parsed.exercises || parsed.catalog;
+      : parsed.exercises || parsed.exercicios || parsed.catalog;
 
     if (!Array.isArray(bruto)) {
       throw new Error('O JSON precisa ser uma lista de exercícios.');
@@ -116,10 +145,15 @@ async function processarArquivoJSON(file) {
       throw new Error('Nenhum exercício válido encontrado no JSON.');
     }
 
-    const atual = lerCatalogoLocal();
+    const atual = await lerCatalogoAtual();
     const { lista, adicionados, atualizados } = mesclarCatalogos(atual, normalizados);
 
-    localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify(lista));
+    const payload = {
+      updatedAt: new Date().toISOString(),
+      exercises: lista
+    };
+
+    localStorage.setItem(CATALOG_STORAGE_KEY, JSON.stringify(payload));
     await salvarCatalogoNoServidor(lista);
 
     // Avisa o restante do app para re-renderizar o catálogo/filtros
@@ -132,7 +166,7 @@ async function processarArquivoJSON(file) {
     feedbackBotao(`+${adicionados} novos • ${atualizados} atual.`, 'success');
   } catch (err) {
     console.error('Erro ao importar catálogo:', err);
-    feedbackBotao('Erro no JSON', 'error');
+    feedbackBotao('Erro ao importar', 'error');
   } finally {
     if (IMPORT_INPUT) IMPORT_INPUT.value = '';
   }
