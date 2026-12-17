@@ -48,7 +48,7 @@ const GithubStorage = (() => {
   async function getFileMeta(path) {
     const { proxyUrl } = getConfig();
     const cleanPath = normalizePath(path);
-    const url = `\${proxyUrl}/${cleanPath}?t=${Date.now()}`;
+    const url = `${proxyUrl}/${cleanPath}?t=${Date.now()}`;
 
     const resp = await fetch(url, {
       method: 'GET',
@@ -60,7 +60,54 @@ const GithubStorage = (() => {
 
     if (!resp.ok) {
       const err = await resp.json().catch(() => ({}));
-      throw new Error(err.error || err.message || `Erro HTTP \${resp.status} ao ler ${cleanPath}`); }  const data = await resp.json(); const content = data && data.content ? decodeBase64Utf8(data.content) : ''; return { sha: data.sha \vert{}\vert{} null, content, raw: data }; }  // Lê apenas o conteúdo em texto de um arquivo async function readFile(path) { const meta = await getFileMeta(path); return meta ? meta.content : null; }  // Lê e faz parse automático de JSON async function readJson(path) { const text = await readFile(path); if (!text) return null; try { return JSON.parse(text); } catch (e) { return null; } }  // Grava texto/JSON no repositório via Proxy (resolve SHA automaticamente e tenta novamente em caso de conflito 409/422) async function writeFile(path, content, commitMessage, knownSha = null, isAlreadyBase64 = false) { const { proxyUrl, branch } = getConfig(); const cleanPath = normalizePath(path);  let sha = knownSha \vert{}\vert{} null; if (!sha) { try { const existing = await getFileMeta(cleanPath); if (existing && existing.sha) sha = existing.sha; } catch (e) {} }  const serialized = typeof content === 'string' ? content : JSON.stringify(content, null, 2); const encodedContent = isAlreadyBase64 ? serialized : encodeBase64Utf8(serialized);  const sendPut = async (useSha) => { const body = { message: commitMessage \vert{}\vert{} `Atualizar ${cleanPath}`,
+      throw new Error(err.error || err.message || `Erro HTTP ${resp.status} ao ler ${cleanPath}`);
+    }
+
+    const data = await resp.json();
+    const content = data && data.content ? decodeBase64Utf8(data.content) : '';
+    return {
+      sha: data.sha || null,
+      content,
+      raw: data
+    };
+  }
+
+  // Lê apenas o conteúdo em texto de um arquivo
+  async function readFile(path) {
+    const meta = await getFileMeta(path);
+    return meta ? meta.content : null;
+  }
+
+  // Lê e faz parse automático de JSON
+  async function readJson(path) {
+    const text = await readFile(path);
+    if (!text) return null;
+    try {
+      return JSON.parse(text);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Grava texto/JSON no repositório via Proxy (resolve SHA automaticamente e tenta novamente em caso de conflito 409/422)
+  async function writeFile(path, content, commitMessage, knownSha = null, isAlreadyBase64 = false) {
+    const { proxyUrl, branch } = getConfig();
+    const cleanPath = normalizePath(path);
+
+    let sha = knownSha || null;
+    if (!sha) {
+      try {
+        const existing = await getFileMeta(cleanPath);
+        if (existing && existing.sha) sha = existing.sha;
+      } catch (e) {}
+    }
+
+    const serialized = typeof content === 'string' ? content : JSON.stringify(content, null, 2);
+    const encodedContent = isAlreadyBase64 ? serialized : encodeBase64Utf8(serialized);
+
+    const sendPut = async (useSha) => {
+      const body = {
+        message: commitMessage || `Atualizar ${cleanPath}`,
         content: encodedContent,
         branch
       };
@@ -85,7 +132,7 @@ const GithubStorage = (() => {
 
     if (!resp.ok) {
       const err = await resp.json().catch(() => ({}));
-      throw new Error(err.error || err.message || `Erro HTTP ${resp.status} ao salvar${cleanPath}`);
+      throw new Error(err.error || err.message || `Erro HTTP ${resp.status} ao salvar ${cleanPath}`);
     }
 
     return resp.json();
@@ -115,4 +162,38 @@ const GithubStorage = (() => {
       sha = existing.sha;
     }
 
-    const resp = await fetch(`${proxyUrl}/${clean
+    const resp = await fetch(`${proxyUrl}/${cleanPath}`, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify({
+        message: commitMessage || `Remover ${cleanPath}`,
+        sha,
+        branch
+      })
+    });
+
+    if (resp.status === 404) return false;
+
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.error || err.message || `Erro HTTP ${resp.status} ao remover ${cleanPath}`);
+    }
+
+    return true;
+  }
+
+  return {
+    getConfig,
+    getFileMeta,
+    readFile,
+    readJson,
+    writeFile,
+    saveFile,
+    saveJson,
+    uploadBinary,
+    deleteFile
+  };
+})();
