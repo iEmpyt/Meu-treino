@@ -710,3 +710,239 @@ html.light .calendar-cell.trained {
   border-color: #0284C7;
   color: #FFFFFF;
 }
+
+/* =====================================================================
+   ATUALIZAÇÕES: BOTÃO TELA LIGADA (WAKE LOCK) + CATÁLOGO DE EXERCÍCIOS
+   Integrado aos tokens Liquid Glass (Tema Escuro e Tema Claro)
+   ===================================================================== */
+
+/* BOTÃO TELA LIGADA (WAKE LOCK) */
+.wake-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(160deg, var(--glass-fill-top) 0%, var(--glass-fill-bottom) 100%);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-specular),
+    0 2px 8px var(--glass-shadow);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.15s ease;
+}
+
+.wake-btn:hover {
+  color: var(--text-primary);
+  border-color: color-mix(in srgb, var(--accent-active) 42%, var(--glass-border));
+}
+
+.wake-btn:active {
+  transform: scale(0.96);
+}
+
+.wake-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wake-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--text-muted);
+  transition: background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.wake-btn.is-active {
+  color: var(--text-primary);
+  border-color: color-mix(in srgb, var(--accent-active) 60%, var(--glass-border));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent-active) 22%, var(--glass-fill-top)) 0%,
+    var(--glass-fill-bottom) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 var(--glass-specular),
+    0 4px 14px -4px var(--accent-glow);
+}
+
+.wake-btn.is-active .wake-dot {
+  background: var(--accent-active);
+  box-shadow: 0 0 8px var(--accent-glow-strong);
+}
+
+/* BUSCA DO CATÁLOGO */
+.search-box {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.75rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-inner-box);
+  box-shadow: inset 0 1px 0 var(--glass-specular);
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.search-box::placeholder {
+  color: var(--text-muted);
+}
+
+.search-box:focus {
+  border-color: var(--accent-active);
+}
+
+/* BARRA DE FILTROS POR GRUPO MUSCULAR */
+.filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filter-tag {
+  padding: 0.44rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(180deg, var(--glass-fill-top) 0%, var(--glass-fill-bottom) 100%);
+  box-shadow: inset 0 1px 0 var(--glass-specular);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.filter-tag:hover:not(.active) {
+  color: var(--text-primary);
+  border-color: color-mix(in srgb, var(--accent-active) 38%, var(--glass-border));
+}
+
+.filter-tag.active {
+  color: #FFFFFF;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent-active) 48%, rgba(255, 255, 255, 0.14)) 0%,
+    color-mix(in srgb, var(--accent-active) 30%, rgba(14, 14, 18, 0.72)) 100%
+  );
+  border-color: color-mix(in srgb, var(--accent-active) 68%, var(--glass-border));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 3px 10px -2px var(--accent-glow);
+}
+
+html.light .filter-tag.active {
+  background: var(--accent-active);
+  border-color: var(--accent-active);
+  color: #FFFFFF;
+}
+
+/* GRADE E CARDS DO CATÁLOGO DE EXERCÍCIOS */
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0.75rem;
+}
+
+.exercise-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border-radius: 1rem;
+  background: linear-gradient(150deg, var(--glass-fill-top) 0%, var(--glass-fill-bottom) 100%);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-specular),
+    0 8px 22px -12px var(--glass-shadow);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+}
+
+.exercise-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent-active) 38%, var(--glass-border));
+}
+
+.exercise-card h4 {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.exercise-meta {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.add-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.weight-input {
+  width: 72px;
+  padding: 0.45rem 0.5rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--glass-inner-border);
+  background: var(--glass-inner-box);
+  box-shadow: inset 0 1px 0 var(--glass-specular);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.weight-input:focus {
+  border-color: var(--accent-active);
+}
+
+.add-btn {
+  flex: 1;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--accent-active) 65%, rgba(255, 255, 255, 0.2));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent-active) 48%, rgba(255, 255, 255, 0.14)) 0%,
+    color-mix(in srgb, var(--accent-active) 30%, rgba(14, 14, 18, 0.78)) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 4px 12px -4px var(--accent-glow);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: filter 0.18s ease, transform 0.15s ease;
+}
+
+html.light .add-btn {
+  background: var(--accent-active);
+  border-color: var(--accent-active);
+  color: #FFFFFF;
+}
+
+.add-btn:hover {
+  filter: brightness(1.06);
+}
+
+.add-btn:active {
+  transform: scale(0.96);
+}
