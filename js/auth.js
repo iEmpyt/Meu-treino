@@ -45,12 +45,21 @@ const AuthManager = (() => {
 
   async function loadUsersVault() {
     try {
-      if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.fetchFile === 'function') {
-        const file = await GithubStorage.fetchFile(VAULT_PATH);
-        if (file && file.content) {
-          cachedVault = JSON.parse(file.content);
-          localStorage.setItem('users_config_cache', file.content);
-          return { data: cachedVault, sha: file.sha };
+      if (typeof GithubStorage !== 'undefined') {
+        const reader =
+          typeof GithubStorage.getFileMeta === 'function'
+            ? GithubStorage.getFileMeta
+            : typeof GithubStorage.fetchFile === 'function'
+              ? GithubStorage.fetchFile
+              : null;
+
+        if (reader) {
+          const file = await reader(VAULT_PATH);
+          if (file && file.content) {
+            cachedVault = JSON.parse(file.content);
+            localStorage.setItem('users_config_cache', file.content);
+            return { data: cachedVault, sha: file.sha };
+          }
         }
       }
     } catch (e) {}
@@ -74,6 +83,11 @@ const AuthManager = (() => {
     } catch (e) {}
 
     return { data: null, sha: null };
+  }
+
+  async function loadUsers() {
+    const { data } = await loadUsersVault();
+    return extractUsersList(data);
   }
 
   function extractUsersList(vaultData) {
@@ -366,7 +380,8 @@ const AuthManager = (() => {
     isAuthenticated,
     getCurrentUser,
     getSession,
-    loadUsersVault
+    loadUsersVault,
+    loadUsers
   };
 })();
 
