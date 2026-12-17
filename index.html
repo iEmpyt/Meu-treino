@@ -58,7 +58,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="stylesheet" href="css/custom.css?v=32">
+  <link rel="stylesheet" href="css/custom.css?v=33">
 
   <!-- PROTEÇÃO CONTRA CAMADAS INVISÍVEIS E ESTILO COMPACTO DAS ABAS SEMANAIS -->
   <style>
@@ -816,29 +816,53 @@
     </div>
   </div>
 
-  <!-- MODAL: ADICIONAR EXERCÍCIO NO DIA DA SEMANA -->
+  <!-- MODAL: ADICIONAR EXERCÍCIO NO DIA DA SEMANA (CATÁLOGO + MANUAL) -->
   <div id="add-modal" class="modal-overlay" style="z-index: 110;" onclick="AppUI.closeAddExercise()">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h3 id="add-modal-title" class="text-base font-black app-text-primary mb-3">Adicionar Exercício</h3>
-      <form onsubmit="event.preventDefault(); WeeklyWorkoutManager.confirmAddExercise();">
-        <div class="mb-2.5">
-          <label class="block text-[11px] font-bold app-text-secondary mb-1">Dia da Semana:</label>
-          <select id="new-ex-day" class="field-input">
-            <option value="SEG">Segunda-feira (SEG)</option>
-            <option value="TER">Terça-feira (TER)</option>
-            <option value="QUA">Quarta-feira (QUA)</option>
-            <option value="QUI">Quinta-feira (QUI)</option>
-            <option value="SEX">Sexta-feira (SEX)</option>
-            <option value="SAB">Sábado (SÁB)</option>
-            <option value="DOM">Domingo (DOM)</option>
-          </select>
+    <div class="modal-sheet max-w-2xl w-full" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <h3 id="add-modal-title" class="text-base font-black app-text-primary truncate">Adicionar Exercício</h3>
+          <span id="catalog-picker-count" class="shrink-0 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/35 text-brandCyan">0 itens</span>
         </div>
+        <button type="button" onclick="AppUI.closeAddExercise()" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center app-text-secondary shrink-0 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
 
-        <div id="library-quick-pick-box" class="mb-2.5" style="display: none;">
-          <label class="block text-[11px] font-bold app-text-secondary mb-1">Escolher do Catálogo Global:</label>
-          <select id="library-quick-pick" onchange="ExerciseLibrary.fillAddModalFromLibrary()" class="field-input"></select>
-        </div>
+      <div class="mb-3">
+        <label class="block text-[11px] font-bold app-text-secondary mb-1">Dia da Semana:</label>
+        <select id="new-ex-day" class="field-input">
+          <option value="SEG">Segunda-feira (SEG)</option>
+          <option value="TER">Terça-feira (TER)</option>
+          <option value="QUA">Quarta-feira (QUA)</option>
+          <option value="QUI">Quinta-feira (QUI)</option>
+          <option value="SEX">Sexta-feira (SEX)</option>
+          <option value="SAB">Sábado (SÁB)</option>
+          <option value="DOM">Domingo (DOM)</option>
+        </select>
+      </div>
 
+      <!-- SELETOR DE MODO: CATÁLOGO GLOBAL vs MANUAL -->
+      <div class="add-modal-tabs grid grid-cols-2 gap-1 p-1 rounded-xl mb-3" role="tablist">
+        <button type="button" id="add-mode-catalog" data-mode="catalog" onclick="ExerciseLibrary.setAddModalMode('catalog')" class="add-mode-btn active cursor-pointer" role="tab" aria-selected="true">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+          <span>Catálogo Global</span>
+        </button>
+        <button type="button" id="add-mode-manual" data-mode="manual" onclick="ExerciseLibrary.setAddModalMode('manual')" class="add-mode-btn cursor-pointer" role="tab" aria-selected="false">
+          <i data-lucide="pencil-line" class="w-3.5 h-3.5"></i>
+          <span>Manual</span>
+        </button>
+      </div>
+
+      <!-- PAINEL 1: CATÁLOGO GLOBAL COM BUSCA, FILTROS E CARDS -->
+      <div id="add-panel-catalog">
+        <input type="search" id="catalog-picker-search" class="search-box" placeholder="Buscar exercício ou grupo muscular..." oninput="ExerciseLibrary.filterCatalogPicker()">
+        <div id="catalog-picker-filters" class="filters-bar"></div>
+        <div id="catalog-picker-grid" class="exercise-grid catalog-picker-scroll"></div>
+      </div>
+
+      <!-- PAINEL 2: CADASTRO MANUAL -->
+      <form id="add-panel-manual" style="display: none;" onsubmit="event.preventDefault(); WeeklyWorkoutManager.confirmAddExercise();">
         <input type="text" id="new-ex-name" class="field-input mb-2.5" placeholder="Nome do Exercício *" required>
         <div class="grid grid-cols-3 gap-2 mb-2.5">
           <input type="number" id="new-ex-sets" class="field-input" placeholder="Séries (3)" value="3" min="1" max="10">
@@ -847,8 +871,9 @@
         </div>
         <input type="text" id="new-ex-video" class="field-input mb-3" placeholder="Link ou caminho do Vídeo (Opcional)">
         <button type="submit" id="btn-confirm-add-ex" class="modal-btn-primary cursor-pointer">Adicionar ao Dia</button>
-        <button type="button" onclick="AppUI.closeAddExercise()" class="modal-btn-ghost cursor-pointer">Cancelar</button>
       </form>
+
+      <button type="button" onclick="AppUI.closeAddExercise()" class="modal-btn-ghost mt-3 cursor-pointer">Fechar</button>
     </div>
   </div>
 
@@ -1939,6 +1964,31 @@
         AppUI.notify('Exercício adicionado! Clique em "Salvar Ficha" para gravar.');
       }
 
+      // ADICIONAR DIRETO DO SELETOR DO CATÁLOGO GLOBAL (ENVIA AO SERVIDOR AO CLICAR EM SALVAR FICHA)
+      function addFromCatalog(day, item, weightOverride) {
+        if (!item || !item.name) return false;
+        const targetDay = DAYS.includes(day) ? day : activeDay;
+        const setsCount = Number(item.sets) || 3;
+        const cleanedWeight = cleanWeightText(weightOverride !== undefined ? weightOverride : (item.defaultWeight || item.weight || ''));
+
+        if (!Array.isArray(currentPlan[targetDay])) currentPlan[targetDay] = [];
+        currentPlan[targetDay].push({
+          name: item.name,
+          sets: setsCount,
+          reps: String(item.defaultReps || item.reps || '8-12').trim() || '8-12',
+          weight: cleanedWeight,
+          setWeights: Array.from({ length: setsCount }, () => cleanedWeight),
+          videoUrl: String(item.videoUrl || '').trim(),
+          substitutes: [],
+          completedSets: []
+        });
+
+        persistLocalOnly();
+        renderAllDays();
+        AppUI.notify(`${item.name} adicionado em ${targetDay}!`);
+        return true;
+      }
+
       // REMOVER EXERCÍCIO SOMENTE LOCALMENTE (ENVIA AO SERVIDOR AO CLICAR EM SALVAR FICHA)
       function removeExercise(day, idx) {
         if (!Array.isArray(currentPlan[day])) return;
@@ -1970,6 +2020,7 @@
         setActiveDay,
         getActiveDay,
         confirmAddExercise,
+        addFromCatalog,
         removeExercise
       };
     })();
@@ -2667,40 +2718,168 @@
         }
       }
 
-      function populateAddModalDropdown() {
-        const box = document.getElementById('library-quick-pick-box');
-        const sel = document.getElementById('library-quick-pick');
-        if (!box || !sel) return;
+      let activeCatalogGroup = 'ALL';
+      let activeCatalogSearch = '';
 
-        if (!libraryItems.length) {
-          box.style.display = 'none';
+      function normalizeFilterText(str) {
+        return String(str || '')
+          .trim()
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function escapeAttr(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function setAddModalMode(mode) {
+        const isCatalog = mode !== 'manual';
+        const catPanel = document.getElementById('add-panel-catalog');
+        const manPanel = document.getElementById('add-panel-manual');
+        const catBtn = document.getElementById('add-mode-catalog');
+        const manBtn = document.getElementById('add-mode-manual');
+
+        if (catPanel) catPanel.style.display = isCatalog ? 'block' : 'none';
+        if (manPanel) manPanel.style.display = isCatalog ? 'none' : 'block';
+        if (catBtn) {
+          catBtn.classList.toggle('active', isCatalog);
+          catBtn.setAttribute('aria-selected', isCatalog ? 'true' : 'false');
+        }
+        if (manBtn) {
+          manBtn.classList.toggle('active', !isCatalog);
+          manBtn.setAttribute('aria-selected', !isCatalog ? 'true' : 'false');
+        }
+        if (isCatalog) renderCatalogPicker();
+      }
+
+      function setCatalogFilterGroup(group) {
+        activeCatalogGroup = group || 'ALL';
+        renderCatalogPicker();
+      }
+
+      function filterCatalogPicker() {
+        const searchEl = document.getElementById('catalog-picker-search');
+        activeCatalogSearch = searchEl ? searchEl.value : '';
+        renderCatalogPicker();
+      }
+
+      function renderCatalogPicker() {
+        const filtersEl = document.getElementById('catalog-picker-filters');
+        const gridEl = document.getElementById('catalog-picker-grid');
+        const countEl = document.getElementById('catalog-picker-count');
+        if (!filtersEl || !gridEl) return;
+
+        const groupsSet = new Set();
+        libraryItems.forEach(item => {
+          const g = String(item.muscleGroup || item.muscle || 'Geral').trim();
+          if (g) groupsSet.add(g);
+        });
+        const groups = Array.from(groupsSet).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+        if (activeCatalogGroup !== 'ALL' && !groups.includes(activeCatalogGroup)) {
+          activeCatalogGroup = 'ALL';
+        }
+
+        filtersEl.innerHTML = [
+          `<button type="button" class="filter-tag ${activeCatalogGroup === 'ALL' ? 'active' : ''}" onclick="ExerciseLibrary.setCatalogFilterGroup('ALL')">Todos</button>`,
+          ...groups.map(g => {
+            const safe = escapeAttr(g);
+            const jsSafe = g.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            return `<button type="button" class="filter-tag ${activeCatalogGroup === g ? 'active' : ''}" onclick="ExerciseLibrary.setCatalogFilterGroup('${jsSafe}')">${safe}</button>`;
+          })
+        ].join('');
+
+        const qNorm = normalizeFilterText(activeCatalogSearch);
+        const filtered = libraryItems
+          .map((item, idx) => ({ item, idx }))
+          .filter(({ item }) => {
+            const g = String(item.muscleGroup || item.muscle || 'Geral').trim();
+            if (activeCatalogGroup !== 'ALL' && g !== activeCatalogGroup) return false;
+            if (!qNorm) return true;
+            return (
+              normalizeFilterText(item.name).includes(qNorm) ||
+              normalizeFilterText(g).includes(qNorm)
+            );
+          });
+
+        if (countEl) {
+          countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'itens'}`;
+        }
+
+        if (!filtered.length) {
+          gridEl.innerHTML = `
+            <div class="col-span-full text-center py-6 px-3 rounded-2xl bg-white/5 border border-white/10">
+              <p class="text-xs font-bold app-text-secondary mb-2.5">${libraryItems.length ? 'Nenhum exercício encontrado para essa busca.' : 'Catálogo global ainda vazio.'}</p>
+              <button type="button" onclick="ExerciseLibrary.setAddModalMode('manual')" class="drawer-btn justify-center max-w-xs mx-auto border-cyan-400/40 cursor-pointer">
+                <i data-lucide="pencil-line" class="w-4 h-4 text-brandCyan"></i>
+                <span>Cadastrar manualmente</span>
+              </button>
+            </div>
+          `;
+          if (window.lucide) lucide.createIcons();
           return;
         }
 
-        box.style.display = 'block';
-        sel.innerHTML = '<option value="">-- Selecionar do catálogo global --</option>' +
-          libraryItems.map((item, idx) => {
-            const w = item.defaultWeight || item.weight;
-            const g = item.muscleGroup || item.muscle;
-            return `<option value="${idx}">${item.name}${g ? ` [${g}]` : ''}${w ? ` (${w} kg)` : ''}</option>`;
-          }).join('');
+        gridEl.innerHTML = filtered.map(({ item, idx }) => {
+          const g = String(item.muscleGroup || item.muscle || 'Geral').trim();
+          const reps = String(item.defaultReps || item.reps || '8-12').trim();
+          const w = String(item.defaultWeight || item.weight || '').replace(/\s*kg$/i, '').trim();
+          const hasVideo = Boolean(item.videoUrl);
+          return `
+            <div class="exercise-card">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="exercise-muscle-badge">${escapeAttr(g)}</span>
+                  <h4 class="leading-snug mt-1">${escapeAttr(item.name)}</h4>
+                  <div class="exercise-meta">3× • ${escapeAttr(reps)} reps</div>
+                </div>
+                ${hasVideo ? `
+                  <button type="button" onclick="ExerciseLibrary.openVideoByIndex(${idx})" title="Ver execução" class="glass-icon-btn w-8 h-8 rounded-lg flex items-center justify-center text-brandCyan shrink-0 cursor-pointer">
+                    <i data-lucide="play-circle" class="w-4 h-4"></i>
+                  </button>
+                ` : ''}
+              </div>
+              <div class="add-row">
+                <input type="text" inputmode="decimal" id="picker-weight-${idx}" class="weight-input" value="${escapeAttr(w)}" placeholder="kg" aria-label="Carga em kg">
+                <button type="button" onclick="ExerciseLibrary.addFromCatalogPicker(${idx}, this)" class="add-btn">+ Adicionar</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function addFromCatalogPicker(idx, btnEl) {
+        const item = libraryItems[idx];
+        if (!item) return;
+        const dayEl = document.getElementById('new-ex-day');
+        const targetDay = (dayEl && dayEl.value) || WeeklyWorkoutManager.getActiveDay() || 'SEG';
+        const wEl = document.getElementById(`picker-weight-${idx}`);
+        const weightVal = wEl ? wEl.value.trim() : (item.defaultWeight || item.weight || '');
+
+        const ok = WeeklyWorkoutManager.addFromCatalog(targetDay, item, weightVal);
+        if (ok && btnEl) {
+          const original = btnEl.textContent;
+          btnEl.textContent = 'Adicionado ✓';
+          btnEl.classList.add('is-added');
+          btnEl.disabled = true;
+          setTimeout(() => {
+            btnEl.textContent = original;
+            btnEl.classList.remove('is-added');
+            btnEl.disabled = false;
+          }, 950);
+        }
+      }
+
+      function populateAddModalDropdown() {
+        setAddModalMode(libraryItems.length ? 'catalog' : 'manual');
+        renderCatalogPicker();
       }
 
       function fillAddModalFromLibrary() {
-        const sel = document.getElementById('library-quick-pick');
-        if (!sel || sel.value === '') return;
-        const item = libraryItems[Number(sel.value)];
-        if (!item) return;
-
-        const nameEl = document.getElementById('new-ex-name');
-        const weightEl = document.getElementById('new-ex-weight');
-        const repsEl = document.getElementById('new-ex-reps');
-        const videoEl = document.getElementById('new-ex-video');
-
-        if (nameEl) nameEl.value = item.name || '';
-        if (weightEl) weightEl.value = item.defaultWeight || item.weight || '';
-        if (repsEl) repsEl.value = item.defaultReps || item.reps || '8-12';
-        if (videoEl) videoEl.value = item.videoUrl || '';
+        renderCatalogPicker();
       }
 
       function buildEmbedHtml(url) {
@@ -2858,6 +3037,11 @@
         removeExercise,
         populateAddModalDropdown,
         fillAddModalFromLibrary,
+        setAddModalMode,
+        setCatalogFilterGroup,
+        filterCatalogPicker,
+        renderCatalogPicker,
+        addFromCatalogPicker,
         openVideo,
         openVideoByIndex,
         closeVideo,
@@ -3974,6 +4158,7 @@
       if (typeof ExerciseLibrary !== 'undefined') {
         await ExerciseLibrary.loadLibrary(true);
         ExerciseLibrary.refreshAllCardVideoButtons();
+        ExerciseLibrary.renderCatalogPicker();
       }
       if (typeof AppUI !== 'undefined') {
         AppUI.notify('Catálogo global atualizado com os exercícios importados!');
