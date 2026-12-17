@@ -167,6 +167,18 @@
       border-color: #00D2FF;
       box-shadow: 0 0 0 2px rgba(0, 210, 255, 0.25);
     }
+    .drawer-btn.is-loading {
+      opacity: 0.72;
+      pointer-events: none;
+    }
+    .drawer-btn.is-success {
+      border-color: rgba(132, 204, 22, 0.65) !important;
+      color: #84CC16 !important;
+    }
+    .drawer-btn.is-error {
+      border-color: rgba(248, 113, 113, 0.65) !important;
+      color: #f87171 !important;
+    }
   </style>
 </head>
 <body class="app-body flex flex-col overflow-hidden antialiased selection:bg-cyan-400/30">
@@ -535,6 +547,11 @@
               <i data-lucide="dumbbell" class="w-4 h-4 text-brandCyan shrink-0"></i>
               <span>Catálogo Global de Exercícios</span>
             </button>
+            <button type="button" id="btn-import-catalog" class="drawer-btn border-lime-400/40 cursor-pointer">
+              <i data-lucide="upload" class="w-4 h-4 text-brandLime shrink-0"></i>
+              <span>Importar exercícios (.json)</span>
+            </button>
+            <input id="input-import-catalog" type="file" accept=".json,application/json" hidden>
             <button type="button" onclick="AppUI.saveTemplate()" class="drawer-btn cursor-pointer">
               <i data-lucide="bookmark-check" class="w-4 h-4 text-brandMagenta shrink-0"></i>
               <span>Salvar Ficha Base do Perfil</span>
@@ -1516,11 +1533,8 @@
           if (alreadyHasSlot) {
             const otherLabel = periodCode === 'MANHA' ? 'Treino da Tarde' : 'Treino da Manhã';
             const overwrite = window.confirm(
-              `Já existe um "${periodLabel}" (${alreadyHasSlot.workoutName || 'registrado'}) salvo hoje.
-
-` +
-              `• Clique em OK para SUBSTITUIR o ${periodLabel}.
-` +
+              `Já existe um "${periodLabel}" (${alreadyHasSlot.workoutName || 'registrado'}) salvo hoje.\n\n` +
+              `• Clique em OK para SUBSTITUIR o ${periodLabel}.\n` +
               `• Clique em Cancelar se você quiser mudar a pílula para "${otherLabel}" e salvar os dois treinos separados.`
             );
             if (!overwrite) return;
@@ -3951,6 +3965,20 @@
         splash.style.display = 'none';
       }, 3100);
     })();
+  </script>
+
+  <!-- IMPORTAÇÃO EM LOTE PARA O CATÁLOGO GLOBAL -->
+  <script src="js/importar-catalogo.js?v=32" defer></script>
+  <script>
+    document.addEventListener('heal:catalog-updated', async () => {
+      if (typeof ExerciseLibrary !== 'undefined') {
+        await ExerciseLibrary.loadLibrary(true);
+        ExerciseLibrary.refreshAllCardVideoButtons();
+      }
+      if (typeof AppUI !== 'undefined') {
+        AppUI.notify('Catálogo global atualizado com os exercícios importados!');
+      }
+    });
   </script>
 </body>
 </html>
