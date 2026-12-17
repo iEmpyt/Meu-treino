@@ -163,6 +163,91 @@ const ExerciseCatalog = (() => {
     return record;
   }
 
+  // Importa vários exercícios em lote em um único commit no GitHub
+  async function importBulk(rawItems) {
+    if (!canManageCatalog()) {
+      throw new Error('Apenas Admin ou Personal podem importar exercícios globais.');
+    }
+
+    if (!Array.isArray(rawItems) || rawItems.length === 0) {
+      throw new Error('Nenhum exercício válido encontrado para importar.');
+    }
+
+    let sha = null;
+    let currentList = [];
+
+    if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.fetchFile === 'function') {
+      const existingFile = await GithubStorage.fetchFile(CATALOG_PATH).catch(() => null);
+      if (existingFile && existingFile.content) {
+        sha = existingFile.sha;
+        const parsed = JSON.parse(existingFile.content);
+        currentList = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
+      }
+    }
+
+    const user = typeof AuthManager !== 'undefined' ? AuthManager.getCurrentUser() : null;
+    const authorName = user?.username || (document.getElementById('header-user-title')?.textContent || 'Admin').trim();
+    const nowIso = new Date().toISOString();
+
+    let added = 0;
+    let updated = 0;
+
+    rawItems.forEach((item, index) => {
+      const cleanName = String(item.name || item.nome || '').trim();
+      if (!cleanName) return;
+
+      const finalVideoUrl = String(item.videoUrl || item.video || '').trim();
+      const record = {
+        id: item.id || `ex_${Date.now()}_${index}`,
+        name: cleanName,
+        muscleGroup: String(item.muscleGroup || item.muscle || item.grupo || 'Geral').trim(),
+        videoUrl: finalVideoUrl,
+        videoId: extractYoutubeId(finalVideoUrl),
+        notes: String(item.notes || item.obs || '').trim(),
+        defaultWeight: String(item.defaultWeight ?? item.weight ?? item.peso ?? '').trim().replace(/\s*kg$/i, ''),
+        defaultSets: Number(item.defaultSets ?? item.sets ?? item.series) || 3,
+        defaultReps: String(item.defaultReps || item.reps || item.repeticoes || '8-12').trim(),
+        createdBy: authorName,
+        updatedAt: nowIso
+      };
+
+      const idx = currentList.findIndex(ex => normalizeName(ex.name) === normalizeName(cleanName));
+      if (idx >= 0) {
+        currentList[idx] = { ...currentList[idx], ...record, id: currentList[idx].id };
+        updated++;
+      } else {
+        currentList.push(record);
+        added++;
+      }
+    });
+
+    const payload = {
+      version: 1,
+      updatedAt: nowIso,
+      exercises: currentList
+    };
+
+    if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.writeFile === 'function') {
+      await GithubStorage.writeFile(
+        CATALOG_PATH,
+        JSON.stringify(payload, null, 2),
+        `Importação em lote: +${added} novos, ${updated} atualizados (${authorName})`,
+        sha
+      );
+    }
+
+    catalogItems = currentList;
+    localStorage.setItem(CACHE_KEY, JSON.stringify(catalogItems));
+
+    document.dispatchEvent(
+      new CustomEvent('heal:catalog-updated', {
+        detail: { exercises: catalogItems, added, updated }
+      })
+    );
+
+    return { total: catalogItems.length, added, updated };
+  }
+
   // Remove um exercício do catálogo global (apenas Admin / Personal)
   async function removeExercise(exerciseNameOrId) {
     if (!canManageCatalog()) {
@@ -216,6 +301,7 @@ const ExerciseCatalog = (() => {
   return {
     loadAll,
     saveExercise,
+    importBulk,
     removeExercise,
     findByName,
     canManageCatalog,
@@ -224,3 +310,74 @@ const ExerciseCatalog = (() => {
 })();
 
 window.ExerciseCatalog = ExerciseCatalog;
+js/importar-catalogo.js (67 linhas — lê o .json selecionado no menu lateral, valida permissão via ExerciseCatalog.canManageCatalog() e chama ExerciseCatalog.importBulk):
+
+
+importar-catalogo
+(() => {
+  const IMPORT_BTN = document.getElementById('btn-import-catalog');
+  const IMPORT_INPUT = document.getElementById('input-import-catalog');
+
+  function feedbackBotao(texto, estado = '') {
+    if (!IMPORT_BTN) return;
+    const label = IMPORT_BTN.querySelector('span');
+    if (!label) return;
+
+    const original = 'Importar exercícios (.json)';
+    IMPORT_BTN.classList.remove('is-success', 'is-error', 'is-loading');
+    if (estado) IMPORT_BTN.classList.add(`is-${estado}`);
+    label.textContent = texto;
+
+    if (estado !== 'loading') {
+      setTimeout(() => {
+        IMPORT_BTN.classList.remove('is-success', 'is-error');
+        label.textContent = original;
+      }, 2800);
+    }
+  }
+
+  async function processarArquivoJSON(file) {
+    if (!file) return;
+
+    if (typeof ExerciseCatalog === 'undefined' || typeof ExerciseCatalog.importBulk !== 'function') {
+      feedbackBotao('Catálogo indisponível', 'error');
+      return;
+    }
+
+    if (!ExerciseCatalog.canManageCatalog()) {
+      feedbackBotao('Sem permissão', 'error');
+      return;
+    }
+
+    feedbackBotao('Importando...', 'loading');
+
+    try {
+      const texto = await file.text();
+      const parsed = JSON.parse(texto);
+
+      // Aceita array direto [...] ou { exercises: [...] } / { exercicios: [...] }
+      const lista = Array.isArray(parsed)
+        ? parsed
+        : (parsed.exercises || parsed.exercicios || parsed.catalog);
+
+      if (!Array.isArray(lista) || lista.length === 0) {
+        throw new Error('JSON inválido ou vazio.');
+      }
+
+      const { added, updated } = await ExerciseCatalog.importBulk(lista);
+      feedbackBotao(`+${added} novos • ${updated} atual.`, 'success');
+    } catch (err) {
+      console.error('Erro ao importar catálogo:', err);
+      feedbackBotao(err.message || 'Erro no JSON', 'error');
+    } finally {
+      if (IMPORT_INPUT) IMPORT_INPUT.value = '';
+    }
+  }
+
+  if (IMPORT_BTN && IMPORT_INPUT) {
+    IMPORT_BTN.addEventListener('click', () => IMPORT_INPUT.click());
+    IMPORT_INPUT.addEventListener('change', (e) => {
+      processarArquivoJSON(e.target.files?.[0]);
+    });
+  }
+})();
