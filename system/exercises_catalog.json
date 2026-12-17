@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T11:02:47.480Z",
+  "updatedAt": "2026-12-17T11:19:43.644Z",
   "exercises": [
     {
       "id": "ex_1797307947663",
@@ -77,6 +77,1356 @@
       "notes": "",
       "createdBy": "Leticia",
       "updatedAt": "2026-12-15T04:10:52.430Z"
+    },
+    {
+      "id": "ex_supino_reto_com_barra",
+      "name": "Supino Reto com Barra",
+      "muscleGroup": "Peito",
+      "defaultWeight": "40",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Manter escápulas retraídas e pés firmes no chão; descer a barra até a linha do peito."
+    },
+    {
+      "id": "ex_supino_reto_com_halteres",
+      "name": "Supino Reto com Halteres",
+      "muscleGroup": "Peito",
+      "defaultWeight": "16",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Descer os halteres até alongar o peitoral sem perder o alinhamento dos cotovelos."
+    },
+    {
+      "id": "ex_supino_inclinado_com_barra",
+      "name": "Supino Inclinado com Barra",
+      "muscleGroup": "Peito",
+      "defaultWeight": "30",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Banco entre 30° e 45°; focar no feixe clavicular (superior) do peitoral."
+    },
+    {
+      "id": "ex_supino_inclinado_com_halteres",
+      "name": "Supino Inclinado com Halteres",
+      "muscleGroup": "Peito",
+      "defaultWeight": "14",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Controlar a fase excêntrica e manter os ombros baixos longe das orelhas."
+    },
+    {
+      "id": "ex_supino_declinado_com_barra",
+      "name": "Supino Declinado com Barra",
+      "muscleGroup": "Peito",
+      "defaultWeight": "30",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Descer controlado até a porção inferior do peitoral mantendo punhos neutros."
+    },
+    {
+      "id": "ex_supino_declinado_com_halteres",
+      "name": "Supino Declinado com Halteres",
+      "muscleGroup": "Peito",
+      "defaultWeight": "14",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Evitar travar totalmente os cotovelos no topo para manter tensão contínua."
+    },
+    {
+      "id": "ex_supino_na_maquina_articulada",
+      "name": "Supino na Máquina Articulada",
+      "muscleGroup": "Peito",
+      "defaultWeight": "40",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Ajustar o assento para as manoplas ficarem na altura média do peito."
+    },
+    {
+      "id": "ex_supino_inclinado_na_maquina",
+      "name": "Supino Inclinado na Máquina",
+      "muscleGroup": "Peito",
+      "defaultWeight": "35",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Empurrar de forma controlada e evitar projetar os ombros à frente."
+    },
+    {
+      "id": "ex_crucifixo_reto_com_halteres",
+      "name": "Crucifixo Reto com Halteres",
+      "muscleGroup": "Peito",
+      "defaultWeight": "10",
+      "defaultReps": "10-15",
+      "videoUrl": "",
+      "notes": "Manter leve flexão nos cotovelos durante todo o arco de abertura e fechamento."
+    },
+    {
+      "id": "ex_crucifixo_inclinado_com_halteres",
+      "name": "Crucifixo Inclinado com Halteres",
+      "muscleGroup": "Peito",
+      "defaultWeight": "10",
+      "defaultReps": "10-15",
+      "videoUrl": "",
+      "notes": "Abrir até sentir alongamento confortável do peitoral superior."
+    },
+    {
+      "id": "ex_crucifixo_na_polia_cross_over_alto",
+      "name": "Crucifixo na Polia (Cross Over Alto)",
+      "muscleGroup": "Peito",
+      "defaultWeight": "15",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Cruzar as mãos na altura do quadril para maior ênfase na porção inferior."
+    },
+    {
+      "id": "ex_crucifixo_na_polia_cross_over_medio",
+      "name": "Crucifixo na Polia (Cross Over Médio)",
+      "muscleGroup": "Peito",
+      "defaultWeight": "15",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Tronco levemente inclinado à frente, mantendo cotovelos semiflexionados."
+    },
+    {
+      "id": "ex_crucifixo_na_polia_cross_over_baixo",
+      "name": "Crucifixo na Polia (Cross Over Baixo)",
+      "muscleGroup": "Peito",
+      "defaultWeight": "10",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Trazer os cabos de baixo para cima unindo na altura do peitoral superior."
+    },
+    {
+      "id": "ex_peck_deck_voador",
+      "name": "Peck Deck (Voador)",
+      "muscleGroup": "Peito",
+      "defaultWeight": "35",
+      "defaultReps": "10-15",
+      "videoUrl": "",
+      "notes": "Ajustar o banco para cotovelos alinhados com o meio do peito."
+    },
+    {
+      "id": "ex_flexao_de_bracos_tradicional",
+      "name": "Flexão de Braços Tradicional",
+      "muscleGroup": "Peito",
+      "defaultWeight": "",
+      "defaultReps": "10-15",
+      "videoUrl": "",
+      "notes": "Corpo alinhado em prancha; descer o peito próximo ao solo."
+    },
+    {
+      "id": "ex_flexao_de_bracos_inclinada",
+      "name": "Flexão de Braços Inclinada",
+      "muscleGroup": "Peito",
+      "defaultWeight": "",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Mãos apoiadas em banco ou barra; ideal para aquecimento ou maior volume."
+    },
+    {
+      "id": "ex_flexao_de_bracos_declinada",
+      "name": "Flexão de Braços Declinada",
+      "muscleGroup": "Peito",
+      "defaultWeight": "",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Pés elevados em banco para aumentar a ênfase na porção superior."
+    },
+    {
+      "id": "ex_paralelas_para_peito",
+      "name": "Paralelas para Peito",
+      "muscleGroup": "Peito",
+      "defaultWeight": "",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Inclinar o tronco levemente à frente e abrir suavemente os cotovelos."
+    },
+    {
+      "id": "ex_puxada_frontal_aberta",
+      "name": "Puxada Frontal Aberta",
+      "muscleGroup": "Costas",
+      "defaultWeight": "40",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Puxar em direção à parte superior do peito mantendo o tronco estável."
+    },
+    {
+      "id": "ex_puxada_frontal_com_triangulo",
+      "name": "Puxada Frontal com Triângulo",
+      "muscleGroup": "Costas",
+      "defaultWeight": "40",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Conduzir os cotovelos para baixo e para trás com máxima contração dorsal."
+    },
+    {
+      "id": "ex_puxada_supinada",
+      "name": "Puxada Supinada",
+      "muscleGroup": "Costas",
+      "defaultWeight": "35",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Pegada na largura dos ombros com palmas voltadas para você."
+    },
+    {
+      "id": "ex_puxada_neutra_na_barra",
+      "name": "Puxada Neutra na Barra",
+      "muscleGroup": "Costas",
+      "defaultWeight": "35",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Excelente alinhamento articular para ombros e escápulas."
+    },
+    {
+      "id": "ex_pulldown_na_polia_com_corda",
+      "name": "Pulldown na Polia com Corda",
+      "muscleGroup": "Costas",
+      "defaultWeight": "20",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Braços quase estendidos; puxar a corda em arco até a linha das coxas."
+    },
+    {
+      "id": "ex_pulldown_na_polia_com_barra_reta",
+      "name": "Pulldown na Polia com Barra Reta",
+      "muscleGroup": "Costas",
+      "defaultWeight": "20",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Evitar usar impulso do tronco; focar na depressão escapular."
+    },
+    {
+      "id": "ex_remada_curvada_com_barra_pronada",
+      "name": "Remada Curvada com Barra (Pronada)",
+      "muscleGroup": "Costas",
+      "defaultWeight": "40",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Coluna neutra e tronco inclinado; puxar a barra em direção ao abdômen."
+    },
+    {
+      "id": "ex_remada_curvada_com_barra_supinada",
+      "name": "Remada Curvada com Barra (Supinada)",
+      "muscleGroup": "Costas",
+      "defaultWeight": "40",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Pegada supinada favorece maior extensão de ombro e ação do latíssimo."
+    },
+    {
+      "id": "ex_remada_unilateral_com_halter_serrote",
+      "name": "Remada Unilateral com Halter (Serrote)",
+      "muscleGroup": "Costas",
+      "defaultWeight": "16",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Apoiar bem o tronco e puxar o halter em direção ao quadril."
+    },
+    {
+      "id": "ex_remada_baixa_com_triangulo",
+      "name": "Remada Baixa com Triângulo",
+      "muscleGroup": "Costas",
+      "defaultWeight": "40",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Manter o peito aberto e retrair as escápulas no final do movimento."
+    },
+    {
+      "id": "ex_remada_baixa_com_barra_aberta",
+      "name": "Remada Baixa com Barra Aberta",
+      "muscleGroup": "Costas",
+      "defaultWeight": "35",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Focar na porção média e superior das costas (trapézio e romboides)."
+    },
+    {
+      "id": "ex_remada_cavalinho_barra_t",
+      "name": "Remada Cavalinho (Barra T)",
+      "muscleGroup": "Costas",
+      "defaultWeight": "40",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Evitar arredondar a lombar; controlar o retorno até alongar a dorsal."
+    },
+    {
+      "id": "ex_remada_na_maquina_com_apoio_no_peito",
+      "name": "Remada na Máquina com Apoio no Peito",
+      "muscleGroup": "Costas",
+      "defaultWeight": "35",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Reduz a sobrecarga lombar e permite isolar bem as costas."
+    },
+    {
+      "id": "ex_remada_alta_no_cabo",
+      "name": "Remada Alta no Cabo",
+      "muscleGroup": "Costas",
+      "defaultWeight": "25",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Puxar em direção à linha do peito superior sem elevar excessivamente os ombros."
+    },
+    {
+      "id": "ex_remada_invertida_no_smith",
+      "name": "Remada Invertida no Smith",
+      "muscleGroup": "Costas",
+      "defaultWeight": "",
+      "defaultReps": "10-15",
+      "videoUrl": "",
+      "notes": "Corpo rígido em prancha invertida; puxar o peito em direção à barra."
+    },
+    {
+      "id": "ex_barra_fixa_pronada",
+      "name": "Barra Fixa Pronada",
+      "muscleGroup": "Costas",
+      "defaultWeight": "",
+      "defaultReps": "6-10",
+      "videoUrl": "",
+      "notes": "Descer até extensão completa e subir passando o queixo da barra."
+    },
+    {
+      "id": "ex_barra_fixa_supinada",
+      "name": "Barra Fixa Supinada",
+      "muscleGroup": "Costas",
+      "defaultWeight": "",
+      "defaultReps": "6-10",
+      "videoUrl": "",
+      "notes": "Pegada na largura dos ombros com foco em dorsal e bíceps."
+    },
+    {
+      "id": "ex_barra_fixa_no_graviton",
+      "name": "Barra Fixa no Graviton",
+      "muscleGroup": "Costas",
+      "defaultWeight": "30",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Usar a contracarga necessária para manter execução limpa e controlada."
+    },
+    {
+      "id": "ex_levantamento_terra_convencional",
+      "name": "Levantamento Terra Convencional",
+      "muscleGroup": "Costas",
+      "defaultWeight": "60",
+      "defaultReps": "5-8",
+      "videoUrl": "",
+      "notes": "Manter a barra rente às pernas e a coluna neutra durante toda a subida."
+    },
+    {
+      "id": "ex_hiperextensao_lombar_banco_romano",
+      "name": "Hiperextensão Lombar (Banco Romano)",
+      "muscleGroup": "Costas",
+      "defaultWeight": "",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Subir até alinhar o tronco com as pernas sem hiperestender a coluna."
+    },
+    {
+      "id": "ex_desenvolvimento_com_halteres_sentado",
+      "name": "Desenvolvimento com Halteres Sentado",
+      "muscleGroup": "Ombros",
+      "defaultWeight": "12",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Empurrar acima da cabeça mantendo os cotovelos levemente à frente do tronco."
+    },
+    {
+      "id": "ex_desenvolvimento_com_barra_militar",
+      "name": "Desenvolvimento com Barra (Militar)",
+      "muscleGroup": "Ombros",
+      "defaultWeight": "25",
+      "defaultReps": "8-10",
+      "videoUrl": "",
+      "notes": "Core firme e glúteos contraídos para evitar arquear excessivamente a lombar."
+    },
+    {
+      "id": "ex_desenvolvimento_arnold",
+      "name": "Desenvolvimento Arnold",
+      "muscleGroup": "Ombros",
+      "defaultWeight": "10",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Iniciar com palmas para o rosto e girar suavemente durante a elevação."
+    },
+    {
+      "id": "ex_desenvolvimento_na_maquina",
+      "name": "Desenvolvimento na Máquina",
+      "muscleGroup": "Ombros",
+      "defaultWeight": "30",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Ajustar o assento para as mãos partirem na altura das orelhas."
+    },
+    {
+      "id": "ex_elevacao_lateral_com_halteres",
+      "name": "Elevação Lateral com Halteres",
+      "muscleGroup": "Ombros",
+      "defaultWeight": "6",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Elevar até a linha dos ombros com leve flexão de cotovelo e punho neutro."
+    },
+    {
+      "id": "ex_elevacao_lateral_na_polia",
+      "name": "Elevação Lateral na Polia",
+      "muscleGroup": "Ombros",
+      "defaultWeight": "5",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Mantém tensão constante em todo o arco, principalmente na fase inicial."
+    },
+    {
+      "id": "ex_elevacao_lateral_na_maquina",
+      "name": "Elevação Lateral na Máquina",
+      "muscleGroup": "Ombros",
+      "defaultWeight": "15",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Evitar usar impulso do trapézio; conduzir o movimento pelos cotovelos."
+    },
+    {
+      "id": "ex_elevacao_lateral_inclinada_banco",
+      "name": "Elevação Lateral Inclinada (Banco)",
+      "muscleGroup": "Ombros",
+      "defaultWeight": "5",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Aumenta a estabilidade e isola bem o deltoide lateral."
+    },
+    {
+      "id": "ex_elevacao_frontal_com_halteres",
+      "name": "Elevação Frontal com Halteres",
+      "muscleGroup": "Ombros",
+      "defaultWeight": "6",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Subir alternado ou simultâneo até a altura dos olhos sem balançar o corpo."
+    },
+    {
+      "id": "ex_elevacao_frontal_na_polia_com_corda",
+      "name": "Elevação Frontal na Polia com Corda",
+      "muscleGroup": "Ombros",
+      "defaultWeight": "10",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Controlar a descida resistindo à tração do cabo."
+    },
+    {
+      "id": "ex_elevacao_frontal_com_anilha",
+      "name": "Elevação Frontal com Anilha",
+      "muscleGroup": "Ombros",
+      "defaultWeight": "10",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Segurar firme nas laterais da anilha e manter ombros encaixados."
+    },
+    {
+      "id": "ex_crucifixo_invertido_na_maquina",
+      "name": "Crucifixo Invertido na Máquina",
+      "muscleGroup": "Ombros",
+      "defaultWeight": "25",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Focar no deltoide posterior mantendo os cotovelos na altura dos ombros."
+    },
+    {
+      "id": "ex_crucifixo_invertido_com_halteres",
+      "name": "Crucifixo Invertido com Halteres",
+      "muscleGroup": "Ombros",
+      "defaultWeight": "6",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Tronco inclinado quase paralelo ao chão; abrir lateralmente sem impulso."
+    },
+    {
+      "id": "ex_crucifixo_invertido_na_polia",
+      "name": "Crucifixo Invertido na Polia",
+      "muscleGroup": "Ombros",
+      "defaultWeight": "10",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Usar cabos cruzados na altura dos ombros para tensão contínua."
+    },
+    {
+      "id": "ex_face_pull_na_polia",
+      "name": "Face Pull na Polia",
+      "muscleGroup": "Ombros",
+      "defaultWeight": "20",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Puxar a corda em direção à testa abrindo os cotovelos e rotacionando ombros."
+    },
+    {
+      "id": "ex_encolhimento_com_halteres",
+      "name": "Encolhimento com Halteres",
+      "muscleGroup": "Ombros",
+      "defaultWeight": "20",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Elevar os ombros verticalmente em direção às orelhas e segurar 1s no topo."
+    },
+    {
+      "id": "ex_rosca_direta_com_barra_reta",
+      "name": "Rosca Direta com Barra Reta",
+      "muscleGroup": "Bíceps",
+      "defaultWeight": "20",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Cotovelos fixos ao lado do tronco; evitar balançar o quadril."
+    },
+    {
+      "id": "ex_rosca_direta_com_barra_w",
+      "name": "Rosca Direta com Barra W",
+      "muscleGroup": "Bíceps",
+      "defaultWeight": "20",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "A pegada angulada reduz o desconforto nos punhos."
+    },
+    {
+      "id": "ex_rosca_alternada_com_halteres",
+      "name": "Rosca Alternada com Halteres",
+      "muscleGroup": "Bíceps",
+      "defaultWeight": "10",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Realizar supinação do punho durante a subida e descer devagar."
+    },
+    {
+      "id": "ex_rosca_simultanea_com_halteres",
+      "name": "Rosca Simultânea com Halteres",
+      "muscleGroup": "Bíceps",
+      "defaultWeight": "10",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Manter os dois braços estáveis e abdômen contraído."
+    },
+    {
+      "id": "ex_rosca_martelo_com_halteres",
+      "name": "Rosca Martelo com Halteres",
+      "muscleGroup": "Bíceps",
+      "defaultWeight": "10",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Pegada neutra para maior ativação de braquial e braquiorradial."
+    },
+    {
+      "id": "ex_rosca_martelo_na_polia_com_corda",
+      "name": "Rosca Martelo na Polia com Corda",
+      "muscleGroup": "Bíceps",
+      "defaultWeight": "15",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Mantém resistência contínua tanto na subida quanto na descida."
+    },
+    {
+      "id": "ex_rosca_scott_na_maquina",
+      "name": "Rosca Scott na Máquina",
+      "muscleGroup": "Bíceps",
+      "defaultWeight": "20",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Apoiar toda a parte posterior do braço no pad sem levantar os ombros."
+    },
+    {
+      "id": "ex_rosca_scott_com_barra_w",
+      "name": "Rosca Scott com Barra W",
+      "muscleGroup": "Bíceps",
+      "defaultWeight": "15",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Descer de forma controlada evitando hiperestender os cotovelos."
+    },
+    {
+      "id": "ex_rosca_concentrada_com_halter",
+      "name": "Rosca Concentrada com Halter",
+      "muscleGroup": "Bíceps",
+      "defaultWeight": "8",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Apoiar o cotovelo na parte interna da coxa e isolar totalmente o bíceps."
+    },
+    {
+      "id": "ex_rosca_inclinada_com_halteres",
+      "name": "Rosca Inclinada com Halteres",
+      "muscleGroup": "Bíceps",
+      "defaultWeight": "8",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Banco a 45° para maior alongamento da cabeça longa do bíceps."
+    },
+    {
+      "id": "ex_rosca_na_polia_baixa_com_barra",
+      "name": "Rosca na Polia Baixa com Barra",
+      "muscleGroup": "Bíceps",
+      "defaultWeight": "20",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Excelente tensão no topo do movimento."
+    },
+    {
+      "id": "ex_rosca_spider_no_banco_inclinado",
+      "name": "Rosca Spider no Banco Inclinado",
+      "muscleGroup": "Bíceps",
+      "defaultWeight": "10",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Peito apoiado no banco elimina completamente qualquer impulso."
+    },
+    {
+      "id": "ex_triceps_pulley_com_corda",
+      "name": "Tríceps Pulley com Corda",
+      "muscleGroup": "Tríceps",
+      "defaultWeight": "20",
+      "defaultReps": "10-15",
+      "videoUrl": "",
+      "notes": "Abrir a corda no final da extensão mantendo cotovelos fixos."
+    },
+    {
+      "id": "ex_triceps_pulley_com_barra_reta",
+      "name": "Tríceps Pulley com Barra Reta",
+      "muscleGroup": "Tríceps",
+      "defaultWeight": "25",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Tronco levemente inclinado e ombros estáveis."
+    },
+    {
+      "id": "ex_triceps_pulley_com_barra_v",
+      "name": "Tríceps Pulley com Barra V",
+      "muscleGroup": "Tríceps",
+      "defaultWeight": "25",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Posição confortável para punhos com boa sobrecarga."
+    },
+    {
+      "id": "ex_triceps_pulley_unilateral",
+      "name": "Tríceps Pulley Unilateral",
+      "muscleGroup": "Tríceps",
+      "defaultWeight": "10",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Ajuda a corrigir assimetrias entre os braços."
+    },
+    {
+      "id": "ex_triceps_testa_com_barra_w",
+      "name": "Tríceps Testa com Barra W",
+      "muscleGroup": "Tríceps",
+      "defaultWeight": "15",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Descer a barra em direção à testa/topo da cabeça controlando os cotovelos."
+    },
+    {
+      "id": "ex_triceps_testa_com_halteres",
+      "name": "Tríceps Testa com Halteres",
+      "muscleGroup": "Tríceps",
+      "defaultWeight": "8",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Pegada neutra reduz tensão nos cotovelos e punhos."
+    },
+    {
+      "id": "ex_triceps_frances_com_halter_bilateral",
+      "name": "Tríceps Francês com Halter (Bilateral)",
+      "muscleGroup": "Tríceps",
+      "defaultWeight": "16",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Cotovelos apontados para o teto; descer o halter atrás da cabeça."
+    },
+    {
+      "id": "ex_triceps_frances_unilateral_com_halter",
+      "name": "Tríceps Francês Unilateral com Halter",
+      "muscleGroup": "Tríceps",
+      "defaultWeight": "8",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Descer até alongar bem a cabeça longa do tríceps."
+    },
+    {
+      "id": "ex_triceps_frances_na_polia_com_corda",
+      "name": "Tríceps Francês na Polia com Corda",
+      "muscleGroup": "Tríceps",
+      "defaultWeight": "20",
+      "defaultReps": "10-15",
+      "videoUrl": "",
+      "notes": "Corpo inclinado à frente com tensão constante do cabo."
+    },
+    {
+      "id": "ex_triceps_coice_na_polia",
+      "name": "Tríceps Coice na Polia",
+      "muscleGroup": "Tríceps",
+      "defaultWeight": "8",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Braço paralelo ao solo; estender completamente o antebraço."
+    },
+    {
+      "id": "ex_mergulho_no_banco",
+      "name": "Mergulho no Banco",
+      "muscleGroup": "Tríceps",
+      "defaultWeight": "",
+      "defaultReps": "10-15",
+      "videoUrl": "",
+      "notes": "Descer próximo ao banco evitando forçar excessivamente os ombros."
+    },
+    {
+      "id": "ex_supino_fechado_com_barra",
+      "name": "Supino Fechado com Barra",
+      "muscleGroup": "Tríceps",
+      "defaultWeight": "30",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Pegada na largura dos ombros com cotovelos próximos ao tronco."
+    },
+    {
+      "id": "ex_rosca_de_punho_com_barra_supinada",
+      "name": "Rosca de Punho com Barra (Supinada)",
+      "muscleGroup": "Antebraço",
+      "defaultWeight": "15",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Antebraços apoiados no banco ou coxas; flexionar apenas os punhos."
+    },
+    {
+      "id": "ex_rosca_de_punho_inversa_com_barra",
+      "name": "Rosca de Punho Inversa com Barra",
+      "muscleGroup": "Antebraço",
+      "defaultWeight": "10",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Foco nos extensores do antebraço com movimento amplo e controlado."
+    },
+    {
+      "id": "ex_rosca_de_punho_unilateral_com_halter",
+      "name": "Rosca de Punho Unilateral com Halter",
+      "muscleGroup": "Antebraço",
+      "defaultWeight": "6",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Permite focar igualmente em cada lado."
+    },
+    {
+      "id": "ex_rosca_inversa_com_barra_w",
+      "name": "Rosca Inversa com Barra W",
+      "muscleGroup": "Antebraço",
+      "defaultWeight": "15",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Trabalha braquiorradial e extensores de punho."
+    },
+    {
+      "id": "ex_caminhada_do_fazendeiro_farmer_walk",
+      "name": "Caminhada do Fazendeiro (Farmer Walk)",
+      "muscleGroup": "Antebraço",
+      "defaultWeight": "20",
+      "defaultReps": "30-45s",
+      "videoUrl": "",
+      "notes": "Caminhar segurando halteres pesados com postura ereta e core firme."
+    },
+    {
+      "id": "ex_sustentacao_na_barra_fixa_dead_hang",
+      "name": "Sustentação na Barra Fixa (Dead Hang)",
+      "muscleGroup": "Antebraço",
+      "defaultWeight": "",
+      "defaultReps": "30-45s",
+      "videoUrl": "",
+      "notes": "Manter-se pendurado na barra fortalecendo pegada e descompressão."
+    },
+    {
+      "id": "ex_agachamento_livre_com_barra",
+      "name": "Agachamento Livre com Barra",
+      "muscleGroup": "Quadríceps",
+      "defaultWeight": "40",
+      "defaultReps": "6-10",
+      "videoUrl": "",
+      "notes": "Manter joelhos alinhados com a ponta dos pés e coluna neutra."
+    },
+    {
+      "id": "ex_agachamento_frontal_com_barra",
+      "name": "Agachamento Frontal com Barra",
+      "muscleGroup": "Quadríceps",
+      "defaultWeight": "30",
+      "defaultReps": "8-10",
+      "videoUrl": "",
+      "notes": "Tronco mais vertical aumenta a ênfase nos quadríceps."
+    },
+    {
+      "id": "ex_agachamento_no_smith",
+      "name": "Agachamento no Smith",
+      "muscleGroup": "Quadríceps",
+      "defaultWeight": "40",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Maior estabilidade para controlar bem a profundidade."
+    },
+    {
+      "id": "ex_agachamento_hack_na_maquina",
+      "name": "Agachamento Hack na Máquina",
+      "muscleGroup": "Quadríceps",
+      "defaultWeight": "60",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Apoiar bem lombar e ombros; descer controlado até 90° ou mais."
+    },
+    {
+      "id": "ex_agachamento_taca_goblet_squat",
+      "name": "Agachamento Taça (Goblet Squat)",
+      "muscleGroup": "Quadríceps",
+      "defaultWeight": "16",
+      "defaultReps": "10-15",
+      "videoUrl": "",
+      "notes": "Segurar o halter próximo ao peito mantendo o tronco ereto."
+    },
+    {
+      "id": "ex_agachamento_sumo_com_halter",
+      "name": "Agachamento Sumô com Halter",
+      "muscleGroup": "Quadríceps",
+      "defaultWeight": "20",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Pés afastados e pontas voltadas para fora; ênfase em adutores e quadríceps."
+    },
+    {
+      "id": "ex_agachamento_bulgaro_com_halteres",
+      "name": "Agachamento Búlgaro com Halteres",
+      "muscleGroup": "Quadríceps",
+      "defaultWeight": "10",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Pé traseiro apoiado no banco; descer verticalmente com controle."
+    },
+    {
+      "id": "ex_leg_press_45",
+      "name": "Leg Press 45°",
+      "muscleGroup": "Quadríceps",
+      "defaultWeight": "100",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Evitar tirar o quadril do encosto na descida e não travar joelhos no topo."
+    },
+    {
+      "id": "ex_leg_press_horizontal",
+      "name": "Leg Press Horizontal",
+      "muscleGroup": "Quadríceps",
+      "defaultWeight": "60",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Excelente opção para manter tensão contínua nos quadríceps."
+    },
+    {
+      "id": "ex_leg_press_unilateral",
+      "name": "Leg Press Unilateral",
+      "muscleGroup": "Quadríceps",
+      "defaultWeight": "40",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Ajuda a equilibrar força entre perna direita e esquerda."
+    },
+    {
+      "id": "ex_cadeira_extensora",
+      "name": "Cadeira Extensora",
+      "muscleGroup": "Quadríceps",
+      "defaultWeight": "35",
+      "defaultReps": "10-15",
+      "videoUrl": "",
+      "notes": "Ajustar o encosto para alinhar o joelho ao eixo da máquina."
+    },
+    {
+      "id": "ex_cadeira_extensora_unilateral",
+      "name": "Cadeira Extensora Unilateral",
+      "muscleGroup": "Quadríceps",
+      "defaultWeight": "20",
+      "defaultReps": "10-15",
+      "videoUrl": "",
+      "notes": "Segurar 1 segundo na contração máxima no topo."
+    },
+    {
+      "id": "ex_afundo_passada_com_halteres",
+      "name": "Afundo (Passada) com Halteres",
+      "muscleGroup": "Quadríceps",
+      "defaultWeight": "10",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Dar um passo firme e descer o joelho de trás próximo ao solo."
+    },
+    {
+      "id": "ex_recuo_afundo_reverso_com_halteres",
+      "name": "Recuo (Afundo Reverso) com Halteres",
+      "muscleGroup": "Quadríceps",
+      "defaultWeight": "10",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Geralmente gera menor sobrecarga anterior no joelho que a passada à frente."
+    },
+    {
+      "id": "ex_sissy_squat_com_apoio",
+      "name": "Sissy Squat (com Apoio)",
+      "muscleGroup": "Quadríceps",
+      "defaultWeight": "",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Projetar os joelhos à frente mantendo o quadril estendido."
+    },
+    {
+      "id": "ex_step_up_no_banco_com_halteres",
+      "name": "Step Up no Banco com Halteres",
+      "muscleGroup": "Quadríceps",
+      "defaultWeight": "8",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Subir empurrando com o calcanhar da perna apoiada no banco."
+    },
+    {
+      "id": "ex_mesa_flexora",
+      "name": "Mesa Flexora",
+      "muscleGroup": "Posterior de Coxa",
+      "defaultWeight": "30",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Manter o quadril colado no banco durante toda a flexão dos joelhos."
+    },
+    {
+      "id": "ex_mesa_flexora_unilateral",
+      "name": "Mesa Flexora Unilateral",
+      "muscleGroup": "Posterior de Coxa",
+      "defaultWeight": "15",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Evitar compensações rodando o quadril."
+    },
+    {
+      "id": "ex_cadeira_flexora",
+      "name": "Cadeira Flexora",
+      "muscleGroup": "Posterior de Coxa",
+      "defaultWeight": "35",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Travamento firme da coxa; máxima extensão no início e contração no final."
+    },
+    {
+      "id": "ex_flexora_vertical_em_pe",
+      "name": "Flexora Vertical em Pé",
+      "muscleGroup": "Posterior de Coxa",
+      "defaultWeight": "20",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Uma perna por vez com tronco estável e quadril alinhado."
+    },
+    {
+      "id": "ex_stiff_com_barra",
+      "name": "Stiff com Barra",
+      "muscleGroup": "Posterior de Coxa",
+      "defaultWeight": "40",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Descer a barra rente às pernas empurrando o quadril para trás."
+    },
+    {
+      "id": "ex_stiff_com_halteres",
+      "name": "Stiff com Halteres",
+      "muscleGroup": "Posterior de Coxa",
+      "defaultWeight": "16",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Manter coluna neutra e joelhos levemente destravados."
+    },
+    {
+      "id": "ex_stiff_unilateral_com_halter",
+      "name": "Stiff Unilateral com Halter",
+      "muscleGroup": "Posterior de Coxa",
+      "defaultWeight": "10",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Trabalha posterior, glúteo e estabilidade do quadril."
+    },
+    {
+      "id": "ex_levantamento_terra_romeno_rdl",
+      "name": "Levantamento Terra Romeno (RDL)",
+      "muscleGroup": "Posterior de Coxa",
+      "defaultWeight": "50",
+      "defaultReps": "8-10",
+      "videoUrl": "",
+      "notes": "Focar no alongamento máximo dos isquiotibiais mantendo lombar firme."
+    },
+    {
+      "id": "ex_good_morning_com_barra",
+      "name": "Good Morning com Barra",
+      "muscleGroup": "Posterior de Coxa",
+      "defaultWeight": "20",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Movimento de dobradiça de quadril com carga moderada e controle total."
+    },
+    {
+      "id": "ex_flexao_nordica_assistida",
+      "name": "Flexão Nórdica (Assistida)",
+      "muscleGroup": "Posterior de Coxa",
+      "defaultWeight": "",
+      "defaultReps": "6-10",
+      "videoUrl": "",
+      "notes": "Descer o tronco o mais devagar possível mantendo o corpo reto."
+    },
+    {
+      "id": "ex_flexao_de_joelhos_na_bola_suica",
+      "name": "Flexão de Joelhos na Bola Suíça",
+      "muscleGroup": "Posterior de Coxa",
+      "defaultWeight": "",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Quadril elevado enquanto puxa a bola com os calcanhares."
+    },
+    {
+      "id": "ex_ponte_de_isquiotibiais_unilateral",
+      "name": "Ponte de Isquiotibiais Unilateral",
+      "muscleGroup": "Posterior de Coxa",
+      "defaultWeight": "",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Calcanhar apoiado à frente para maior ênfase na posterior."
+    },
+    {
+      "id": "ex_elevacao_pelvica_com_barra_hip_thrust",
+      "name": "Elevação Pélvica com Barra (Hip Thrust)",
+      "muscleGroup": "Glúteos",
+      "defaultWeight": "60",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Apoiar a região escapular no banco e contrair forte o glúteo no topo."
+    },
+    {
+      "id": "ex_elevacao_pelvica_na_maquina",
+      "name": "Elevação Pélvica na Máquina",
+      "muscleGroup": "Glúteos",
+      "defaultWeight": "60",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Manter o queixo levemente recolhido evitando hiperextensão lombar."
+    },
+    {
+      "id": "ex_elevacao_pelvica_no_solo_com_halter",
+      "name": "Elevação Pélvica no Solo com Halter",
+      "muscleGroup": "Glúteos",
+      "defaultWeight": "20",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Pausa de 1 a 2 segundos na contração máxima."
+    },
+    {
+      "id": "ex_elevacao_pelvica_unilateral",
+      "name": "Elevação Pélvica Unilateral",
+      "muscleGroup": "Glúteos",
+      "defaultWeight": "",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Excelente para estabilidade pélvica e simetria."
+    },
+    {
+      "id": "ex_cadeira_abdutora",
+      "name": "Cadeira Abdutora",
+      "muscleGroup": "Glúteos",
+      "defaultWeight": "40",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Abrir as pernas com controle e evitar retornar batendo as placas."
+    },
+    {
+      "id": "ex_cadeira_abdutora_inclinada_a_frente",
+      "name": "Cadeira Abdutora Inclinada à Frente",
+      "muscleGroup": "Glúteos",
+      "defaultWeight": "35",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Variação que aumenta a percepção de ativação no glúteo médio e máximo."
+    },
+    {
+      "id": "ex_abducao_de_quadril_na_polia",
+      "name": "Abdução de Quadril na Polia",
+      "muscleGroup": "Glúteos",
+      "defaultWeight": "10",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Tronco ereto; afastar a perna lateralmente sem inclinar o corpo."
+    },
+    {
+      "id": "ex_abducao_de_quadril_no_solo_lateral",
+      "name": "Abdução de Quadril no Solo (Lateral)",
+      "muscleGroup": "Glúteos",
+      "defaultWeight": "",
+      "defaultReps": "15-20",
+      "videoUrl": "",
+      "notes": "Pode ser feita com caneleira ou faixa elástica."
+    },
+    {
+      "id": "ex_coice_no_cabo_gluteo_na_polia",
+      "name": "Coice no Cabo (Glúteo na Polia)",
+      "muscleGroup": "Glúteos",
+      "defaultWeight": "10",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Empurrar a perna para trás evitando arquear a lombar."
+    },
+    {
+      "id": "ex_coice_na_maquina_de_gluteo",
+      "name": "Coice na Máquina de Glúteo",
+      "muscleGroup": "Glúteos",
+      "defaultWeight": "25",
+      "defaultReps": "10-15",
+      "videoUrl": "",
+      "notes": "Conduzir a plataforma pelo calcanhar mantendo o core ativado."
+    },
+    {
+      "id": "ex_coice_4_apoios_com_caneleira",
+      "name": "Coice 4 Apoios com Caneleira",
+      "muscleGroup": "Glúteos",
+      "defaultWeight": "5",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Manter o tronco estável e joelho flexionado a 90°."
+    },
+    {
+      "id": "ex_cadeira_adutora",
+      "name": "Cadeira Adutora",
+      "muscleGroup": "Glúteos",
+      "defaultWeight": "35",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Foco nos adutores da coxa com cadência controlada."
+    },
+    {
+      "id": "ex_panturrilha_em_pe_na_maquina",
+      "name": "Panturrilha em Pé na Máquina",
+      "muscleGroup": "Panturrilhas",
+      "defaultWeight": "40",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Descer até alongar completamente e pausar 1s no topo."
+    },
+    {
+      "id": "ex_panturrilha_sentado_soleo",
+      "name": "Panturrilha Sentado (Sóleo)",
+      "muscleGroup": "Panturrilhas",
+      "defaultWeight": "30",
+      "defaultReps": "12-20",
+      "videoUrl": "",
+      "notes": "Joelhos a 90° dão maior ênfase ao músculo sóleo."
+    },
+    {
+      "id": "ex_panturrilha_no_leg_press_45",
+      "name": "Panturrilha no Leg Press 45°",
+      "muscleGroup": "Panturrilhas",
+      "defaultWeight": "80",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Manter os joelhos levemente destravados para proteção articular."
+    },
+    {
+      "id": "ex_panturrilha_no_smith",
+      "name": "Panturrilha no Smith",
+      "muscleGroup": "Panturrilhas",
+      "defaultWeight": "40",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Usar um step para permitir amplitude completa."
+    },
+    {
+      "id": "ex_panturrilha_unilateral_no_step",
+      "name": "Panturrilha Unilateral no Step",
+      "muscleGroup": "Panturrilhas",
+      "defaultWeight": "",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Excelente para equilibrar força e amplitude entre os lados."
+    },
+    {
+      "id": "ex_panturrilha_no_banco_burrinho",
+      "name": "Panturrilha no Banco (Burrinho)",
+      "muscleGroup": "Panturrilhas",
+      "defaultWeight": "20",
+      "defaultReps": "12-20",
+      "videoUrl": "",
+      "notes": "Tronco inclinado para maior alongamento dos gastrocnêmios."
+    },
+    {
+      "id": "ex_abdominal_supra_no_solo",
+      "name": "Abdominal Supra no Solo",
+      "muscleGroup": "Abdômen",
+      "defaultWeight": "",
+      "defaultReps": "15-20",
+      "videoUrl": "",
+      "notes": "Retirar as escápulas do chão soltando o ar sem puxar o pescoço."
+    },
+    {
+      "id": "ex_abdominal_supra_na_polia_crunch",
+      "name": "Abdominal Supra na Polia (Crunch)",
+      "muscleGroup": "Abdômen",
+      "defaultWeight": "25",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Flexionar a coluna levando as costelas em direção ao quadril."
+    },
+    {
+      "id": "ex_abdominal_infra_no_solo",
+      "name": "Abdominal Infra no Solo",
+      "muscleGroup": "Abdômen",
+      "defaultWeight": "",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Manter a lombar pressionada no colchonete ao descer as pernas."
+    },
+    {
+      "id": "ex_abdominal_infra_nas_paralelas",
+      "name": "Abdominal Infra nas Paralelas",
+      "muscleGroup": "Abdômen",
+      "defaultWeight": "",
+      "defaultReps": "10-15",
+      "videoUrl": "",
+      "notes": "Elevar os joelhos ou pernas evitando balançar o corpo."
+    },
+    {
+      "id": "ex_elevacao_de_pernas_na_barra_fixa",
+      "name": "Elevação de Pernas na Barra Fixa",
+      "muscleGroup": "Abdômen",
+      "defaultWeight": "",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Controlar a descida para manter tensão no core."
+    },
+    {
+      "id": "ex_abdominal_obliquo_bicicleta",
+      "name": "Abdominal Oblíquo Bicicleta",
+      "muscleGroup": "Abdômen",
+      "defaultWeight": "",
+      "defaultReps": "15-20",
+      "videoUrl": "",
+      "notes": "Levar o cotovelo em direção ao joelho oposto sem pressa."
+    },
+    {
+      "id": "ex_prancha_isometrica_frontal",
+      "name": "Prancha Isométrica Frontal",
+      "muscleGroup": "Abdômen",
+      "defaultWeight": "",
+      "defaultReps": "40-60s",
+      "videoUrl": "",
+      "notes": "Corpo alinhado da cabeça aos calcanhares, glúteos e abdômen firmes."
+    },
+    {
+      "id": "ex_prancha_lateral",
+      "name": "Prancha Lateral",
+      "muscleGroup": "Abdômen",
+      "defaultWeight": "",
+      "defaultReps": "30-45s",
+      "videoUrl": "",
+      "notes": "Manter o quadril elevado e alinhado; executar dos dois lados."
+    },
+    {
+      "id": "ex_roda_abdominal_ab_wheel",
+      "name": "Roda Abdominal (Ab Wheel)",
+      "muscleGroup": "Abdômen",
+      "defaultWeight": "",
+      "defaultReps": "8-12",
+      "videoUrl": "",
+      "notes": "Avançar mantendo a pelve encaixada sem deixar a lombar cair."
+    },
+    {
+      "id": "ex_dead_bug_inseto_morto",
+      "name": "Dead Bug (Inseto Morto)",
+      "muscleGroup": "Abdômen",
+      "defaultWeight": "",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Lombar colada no solo enquanto estende braço e perna opostos."
+    },
+    {
+      "id": "ex_pallof_press_na_polia",
+      "name": "Pallof Press na Polia",
+      "muscleGroup": "Abdômen",
+      "defaultWeight": "10",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Exercício antirrotação: empurrar à frente mantendo o tronco imóvel."
+    },
+    {
+      "id": "ex_woodchopper_na_polia_lenhador",
+      "name": "Woodchopper na Polia (Lenhador)",
+      "muscleGroup": "Abdômen",
+      "defaultWeight": "15",
+      "defaultReps": "12-15",
+      "videoUrl": "",
+      "notes": "Movimento diagonal controlado com rotação de tronco pelo core."
+    },
+    {
+      "id": "ex_esteira_caminhada_inclinada",
+      "name": "Esteira (Caminhada Inclinada)",
+      "muscleGroup": "Cardio",
+      "defaultWeight": "",
+      "defaultReps": "20-30min",
+      "videoUrl": "",
+      "notes": "Inclinação moderada mantendo postura ereta sem se pendurar no apoio."
+    },
+    {
+      "id": "ex_esteira_corrida_moderada",
+      "name": "Esteira (Corrida Moderada)",
+      "muscleGroup": "Cardio",
+      "defaultWeight": "",
+      "defaultReps": "15-30min",
+      "videoUrl": "",
+      "notes": "Ritmo constante ou intervalado conforme objetivo."
+    },
+    {
+      "id": "ex_bicicleta_ergometrica",
+      "name": "Bicicleta Ergométrica",
+      "muscleGroup": "Cardio",
+      "defaultWeight": "",
+      "defaultReps": "20-30min",
+      "videoUrl": "",
+      "notes": "Ajustar o banco na altura do quadril para proteger os joelhos."
+    },
+    {
+      "id": "ex_eliptico_transport",
+      "name": "Elíptico (Transport)",
+      "muscleGroup": "Cardio",
+      "defaultWeight": "",
+      "defaultReps": "20-30min",
+      "videoUrl": "",
+      "notes": "Cardio de baixo impacto articular envolvendo braços e pernas."
+    },
+    {
+      "id": "ex_escada_simulador_de_escadas",
+      "name": "Escada (Simulador de Escadas)",
+      "muscleGroup": "Cardio",
+      "defaultWeight": "",
+      "defaultReps": "15-20min",
+      "videoUrl": "",
+      "notes": "Subir usando toda a planta do pé sem se apoiar demais no corrimão."
+    },
+    {
+      "id": "ex_remo_ergometrico",
+      "name": "Remo Ergométrico",
+      "muscleGroup": "Cardio",
+      "defaultWeight": "",
+      "defaultReps": "10-20min",
+      "videoUrl": "",
+      "notes": "Empurrar primeiro com as pernas, inclinar o tronco e puxar com os braços."
+    },
+    {
+      "id": "ex_pular_corda",
+      "name": "Pular Corda",
+      "muscleGroup": "Cardio",
+      "defaultWeight": "",
+      "defaultReps": "5-10min",
+      "videoUrl": "",
+      "notes": "Saltos baixos e ágeis aterrissando suavemente na ponta dos pés."
+    },
+    {
+      "id": "ex_mobilidade_de_ombro_com_bastao",
+      "name": "Mobilidade de Ombro com Bastão",
+      "muscleGroup": "Mobilidade",
+      "defaultWeight": "",
+      "defaultReps": "10-12",
+      "videoUrl": "",
+      "notes": "Passar o bastão da frente para trás mantendo os cotovelos estendidos."
     }
   ]
 }
