@@ -946,3 +946,19 @@ html.light .add-btn {
 .add-btn:active {
   transform: scale(0.96);
 }
+
+/* ESTADOS DO BOTÃO DE IMPORTAR CATÁLOGO NO DRAWER */
+.drawer-btn.is-loading {
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.drawer-btn.is-success {
+  border-color: rgba(132, 204, 22, 0.65);
+  color: var(--accent-c);
+}
+
+.drawer-btn.is-error {
+  border-color: rgba(248, 113, 113, 0.65);
+  color: #f87171;
+}
