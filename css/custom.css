@@ -962,3 +962,68 @@ html.light .add-btn {
   border-color: rgba(248, 113, 113, 0.65);
   color: #f87171;
 }
+
+
+/* =====================================================================
+   SELETOR DE EXERCÍCIOS DO MODAL (#add-modal)
+   ===================================================================== */
+.add-modal-tabs {
+  background: var(--glass-inner-box);
+  border: 1px solid var(--glass-inner-border);
+}
+
+.add-mode-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.65rem;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+}
+
+.add-mode-btn:hover:not(.active) {
+  color: var(--text-primary);
+}
+
+.add-mode-btn.active {
+  color: var(--text-primary);
+  background: linear-gradient(180deg, var(--glass-fill-top) 0%, var(--glass-fill-bottom) 100%);
+  border-color: color-mix(in srgb, var(--accent-active) 48%, var(--glass-border));
+  box-shadow: 0 2px 8px var(--glass-shadow);
+}
+
+.catalog-picker-scroll {
+  max-height: min(46dvh, 380px);
+  overflow-y: auto;
+  padding-right: 0.15rem;
+}
+
+.exercise-muscle-badge {
+  display: inline-block;
+  padding: 0.14rem 0.45rem;
+  border-radius: 0.45rem;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-active);
+  background: color-mix(in srgb, var(--accent-active) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-active) 32%, transparent);
+}
+
+.add-btn.is-added {
+  background: rgba(132, 204, 22, 0.28);
+  border-color: rgba(132, 204, 22, 0.72);
+  color: #FFFFFF;
+}
+
+html.light .add-btn.is-added {
+  background: #65A30D;
+  border-color: #65A30D;
+  color: #FFFFFF;
+}
