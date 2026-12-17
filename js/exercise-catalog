@@ -57,19 +57,29 @@ const ExerciseCatalog = (() => {
     return ['admin', 'professor', 'personal', 'fisioterapeuta'].includes(role);
   }
 
+  // Helper compatível com GithubStorage.getFileMeta (e fallback para fetchFile)
+  async function fetchRemoteCatalog() {
+    if (typeof GithubStorage === 'undefined') return null;
+    if (typeof GithubStorage.getFileMeta === 'function') {
+      return await GithubStorage.getFileMeta(CATALOG_PATH);
+    }
+    if (typeof GithubStorage.fetchFile === 'function') {
+      return await GithubStorage.fetchFile(CATALOG_PATH);
+    }
+    return null;
+  }
+
   // Carrega o catálogo global do servidor (via Cloudflare Worker Proxy) e atualiza cache local
   async function loadAll(forceRefresh = false) {
     if (!forceRefresh && catalogItems.length > 0) return catalogItems;
 
     try {
-      if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.fetchFile === 'function') {
-        const file = await GithubStorage.fetchFile(CATALOG_PATH);
-        if (file && file.content) {
-          const parsed = JSON.parse(file.content);
-          catalogItems = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
-          localStorage.setItem(CACHE_KEY, JSON.stringify(catalogItems));
-          return catalogItems;
-        }
+      const file = await fetchRemoteCatalog();
+      if (file && file.content) {
+        const parsed = JSON.parse(file.content);
+        catalogItems = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
+        localStorage.setItem(CACHE_KEY, JSON.stringify(catalogItems));
+        return catalogItems;
       }
     } catch (e) {
       console.warn('Falha ao buscar catálogo remoto, tentando arquivo estático/cache:', e);
@@ -110,13 +120,11 @@ const ExerciseCatalog = (() => {
     let sha = null;
     let currentList = [];
 
-    if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.fetchFile === 'function') {
-      const existingFile = await GithubStorage.fetchFile(CATALOG_PATH).catch(() => null);
-      if (existingFile && existingFile.content) {
-        sha = existingFile.sha;
-        const parsed = JSON.parse(existingFile.content);
-        currentList = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
-      }
+    const existingFile = await fetchRemoteCatalog().catch(() => null);
+    if (existingFile && existingFile.content) {
+      sha = existingFile.sha;
+      const parsed = JSON.parse(existingFile.content);
+      currentList = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
     }
 
     const user = typeof AuthManager !== 'undefined' ? AuthManager.getCurrentUser() : null;
@@ -149,7 +157,7 @@ const ExerciseCatalog = (() => {
       exercises: currentList
     };
 
-    if (typeof GithubStorage !== 'undefined') {
+    if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.writeFile === 'function') {
       await GithubStorage.writeFile(
         CATALOG_PATH,
         JSON.stringify(payload, null, 2),
@@ -176,13 +184,11 @@ const ExerciseCatalog = (() => {
     let sha = null;
     let currentList = [];
 
-    if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.fetchFile === 'function') {
-      const existingFile = await GithubStorage.fetchFile(CATALOG_PATH).catch(() => null);
-      if (existingFile && existingFile.content) {
-        sha = existingFile.sha;
-        const parsed = JSON.parse(existingFile.content);
-        currentList = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
-      }
+    const existingFile = await fetchRemoteCatalog().catch(() => null);
+    if (existingFile && existingFile.content) {
+      sha = existingFile.sha;
+      const parsed = JSON.parse(existingFile.content);
+      currentList = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
     }
 
     const user = typeof AuthManager !== 'undefined' ? AuthManager.getCurrentUser() : null;
@@ -257,13 +263,11 @@ const ExerciseCatalog = (() => {
     let sha = null;
     let currentList = [];
 
-    if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.fetchFile === 'function') {
-      const existingFile = await GithubStorage.fetchFile(CATALOG_PATH).catch(() => null);
-      if (existingFile && existingFile.content) {
-        sha = existingFile.sha;
-        const parsed = JSON.parse(existingFile.content);
-        currentList = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
-      }
+    const existingFile = await fetchRemoteCatalog().catch(() => null);
+    if (existingFile && existingFile.content) {
+      sha = existingFile.sha;
+      const parsed = JSON.parse(existingFile.content);
+      currentList = Array.isArray(parsed) ? parsed : (parsed.exercises || []);
     }
 
     const targetNorm = normalizeName(exerciseNameOrId);
@@ -277,7 +281,7 @@ const ExerciseCatalog = (() => {
       exercises: filtered
     };
 
-    if (typeof GithubStorage !== 'undefined') {
+    if (typeof GithubStorage !== 'undefined' && typeof GithubStorage.writeFile === 'function') {
       await GithubStorage.writeFile(
         CATALOG_PATH,
         JSON.stringify(payload, null, 2),
@@ -310,74 +314,3 @@ const ExerciseCatalog = (() => {
 })();
 
 window.ExerciseCatalog = ExerciseCatalog;
-js/importar-catalogo.js (67 linhas — lê o .json selecionado no menu lateral, valida permissão via ExerciseCatalog.canManageCatalog() e chama ExerciseCatalog.importBulk):
-
-
-importar-catalogo
-(() => {
-  const IMPORT_BTN = document.getElementById('btn-import-catalog');
-  const IMPORT_INPUT = document.getElementById('input-import-catalog');
-
-  function feedbackBotao(texto, estado = '') {
-    if (!IMPORT_BTN) return;
-    const label = IMPORT_BTN.querySelector('span');
-    if (!label) return;
-
-    const original = 'Importar exercícios (.json)';
-    IMPORT_BTN.classList.remove('is-success', 'is-error', 'is-loading');
-    if (estado) IMPORT_BTN.classList.add(`is-${estado}`);
-    label.textContent = texto;
-
-    if (estado !== 'loading') {
-      setTimeout(() => {
-        IMPORT_BTN.classList.remove('is-success', 'is-error');
-        label.textContent = original;
-      }, 2800);
-    }
-  }
-
-  async function processarArquivoJSON(file) {
-    if (!file) return;
-
-    if (typeof ExerciseCatalog === 'undefined' || typeof ExerciseCatalog.importBulk !== 'function') {
-      feedbackBotao('Catálogo indisponível', 'error');
-      return;
-    }
-
-    if (!ExerciseCatalog.canManageCatalog()) {
-      feedbackBotao('Sem permissão', 'error');
-      return;
-    }
-
-    feedbackBotao('Importando...', 'loading');
-
-    try {
-      const texto = await file.text();
-      const parsed = JSON.parse(texto);
-
-      // Aceita array direto [...] ou { exercises: [...] } / { exercicios: [...] }
-      const lista = Array.isArray(parsed)
-        ? parsed
-        : (parsed.exercises || parsed.exercicios || parsed.catalog);
-
-      if (!Array.isArray(lista) || lista.length === 0) {
-        throw new Error('JSON inválido ou vazio.');
-      }
-
-      const { added, updated } = await ExerciseCatalog.importBulk(lista);
-      feedbackBotao(`+${added} novos • ${updated} atual.`, 'success');
-    } catch (err) {
-      console.error('Erro ao importar catálogo:', err);
-      feedbackBotao(err.message || 'Erro no JSON', 'error');
-    } finally {
-      if (IMPORT_INPUT) IMPORT_INPUT.value = '';
-    }
-  }
-
-  if (IMPORT_BTN && IMPORT_INPUT) {
-    IMPORT_BTN.addEventListener('click', () => IMPORT_INPUT.click());
-    IMPORT_INPUT.addEventListener('change', (e) => {
-      processarArquivoJSON(e.target.files?.[0]);
-    });
-  }
-})();
