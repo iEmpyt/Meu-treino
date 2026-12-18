@@ -185,12 +185,23 @@ const GithubStorage = (() => {
     return true;
   }
 
+  // Aliases legados para compatibilidade com js/workout.js (fetchFile / putFile)
+  async function fetchFile(path) {
+    return getFileMeta(path);
+  }
+
+  async function putFile(path, content, commitMessage, knownSha = null) {
+    return writeFile(path, content, commitMessage, knownSha, false);
+  }
+
   return {
     getConfig,
     getFileMeta,
+    fetchFile,
     readFile,
     readJson,
     writeFile,
+    putFile,
     saveFile,
     saveJson,
     uploadBinary,
