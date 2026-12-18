@@ -1027,3 +1027,182 @@ html.light .add-btn.is-added {
   border-color: #65A30D;
   color: #FFFFFF;
 }
+
+
+/* =====================================================================
+   TAGS LIVRES POR USUÁRIO + CONTROLES DINÂMICOS DE SÉRIES
+   Mobile-first com Flexbox wrap e tokens Liquid Glass
+   ===================================================================== */
+.ex-tags-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ex-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 100%;
+  padding: 0.2rem 0.45rem 0.2rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--accent-active) 14%, var(--glass-inner-box));
+  border: 1px solid color-mix(in srgb, var(--accent-active) 35%, var(--glass-border));
+  box-shadow: inset 0 1px 0 var(--glass-specular);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.ex-tag-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 180px;
+}
+
+.ex-tag-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+html.light .ex-tag-remove-btn {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+.ex-tag-remove-btn:hover {
+  background: rgba(244, 63, 94, 0.25);
+  color: #fb7185;
+}
+
+.ex-tag-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px dashed var(--glass-border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.ex-tag-add-btn:hover {
+  color: var(--accent-active);
+  border-color: color-mix(in srgb, var(--accent-active) 55%, var(--glass-border));
+  background: color-mix(in srgb, var(--accent-active) 8%, transparent);
+}
+
+.ex-tag-input-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  max-width: 260px;
+}
+
+.ex-tag-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.28rem 0.55rem;
+  border-radius: 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--accent-active) 55%, var(--glass-border));
+  background: var(--glass-inner-box);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+}
+
+.ex-tag-input::placeholder {
+  color: var(--text-muted);
+}
+
+.ex-tag-save-btn,
+.ex-tag-cancel-btn {
+  padding: 0.28rem 0.5rem;
+  border-radius: 0.6rem;
+  font-size: 11px;
+  font-weight: 900;
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.12s ease;
+}
+
+.ex-tag-save-btn {
+  color: #FFFFFF;
+  background: color-mix(in srgb, var(--accent-active) 48%, rgba(14, 14, 18, 0.72));
+  border-color: color-mix(in srgb, var(--accent-active) 68%, var(--glass-border));
+}
+
+html.light .ex-tag-save-btn {
+  background: var(--accent-active);
+  border-color: var(--accent-active);
+}
+
+.ex-tag-cancel-btn {
+  color: var(--text-secondary);
+  background: var(--glass-inner-box);
+}
+
+.ex-series-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+.ex-series-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 0.65rem;
+  font-size: 11px;
+  font-weight: 800;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-inner-box);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+}
+
+.ex-series-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.ex-series-btn-add:hover {
+  color: var(--accent-active);
+  border-color: color-mix(in srgb, var(--accent-active) 50%, var(--glass-border));
+  background: color-mix(in srgb, var(--accent-active) 10%, transparent);
+}
+
+.ex-series-btn-remove:hover:not(:disabled) {
+  color: #fb7185;
+  border-color: rgba(244, 63, 94, 0.45);
+  background: rgba(244, 63, 94, 0.10);
+}
+
+.ex-series-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
