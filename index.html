@@ -58,7 +58,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <link rel="stylesheet" href="css/custom.css?v=33">
+  <link rel="stylesheet" href="css/custom.css?v=34">
 
   <!-- PROTEÇÃO CONTRA CAMADAS INVISÍVEIS E ESTILO COMPACTO DAS ABAS SEMANAIS -->
   <style>
@@ -1128,6 +1128,16 @@
       let currentSha = null;
       let isLoadingUser = false;
       let hasUnsavedChanges = false;
+      let activeTagEditorKey = null;
+
+      function escapeTagHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
 
       function createEmptyPlan() {
         return {
@@ -1220,6 +1230,10 @@
           setWeights = Array.from({ length: setsCount }, () => baseWeight);
         }
 
+        const tags = Array.isArray(ex.tags)
+          ? ex.tags.map(t => String(t || '').trim()).filter(Boolean)
+          : [];
+
         return {
           name,
           sets: setsCount,
@@ -1228,7 +1242,8 @@
           setWeights,
           videoUrl: (ex.videoUrl || ex.video || '').trim(),
           substitutes: Array.isArray(ex.substitutes) ? ex.substitutes : [],
-          completedSets: Array.isArray(ex.completedSets) ? ex.completedSets : []
+          completedSets: Array.isArray(ex.completedSets) ? ex.completedSets : [],
+          tags
         };
       }
 
@@ -1788,15 +1803,45 @@
             }).join('');
 
             const displayWeightSummary = cleanWeightText(setWeights[0] || baseWeight);
+            const tagsList = Array.isArray(ex.tags) ? ex.tags : [];
+            const tagsHtml = tagsList.map((tag, tIdx) => `
+              <span class="ex-tag-pill">
+                <span class="ex-tag-text">${escapeTagHtml(tag)}</span>
+                <button type="button"
+                  onclick="WeeklyWorkoutManager.removeTag('${day}', ${idx}, ${tIdx})"
+                  title="Remover tag"
+                  aria-label="Remover tag ${escapeTagHtml(tag)}"
+                  class="ex-tag-remove-btn">×</button>
+              </span>
+            `).join('');
+
+            const isAddingTag = activeTagEditorKey === `${day}_${idx}`;
+            const tagEditorHtml = isAddingTag ? `
+              <form class="ex-tag-input-wrap" onsubmit="event.preventDefault(); WeeklyWorkoutManager.submitTag('${day}', ${idx});">
+                <input type="text"
+                  id="tag-input-${day}-${idx}"
+                  class="ex-tag-input"
+                  placeholder="Ex: Banco 3, drop-set..."
+                  maxlength="48"
+                  autocomplete="off">
+                <button type="submit" class="ex-tag-save-btn" title="Salvar tag">OK</button>
+                <button type="button" onclick="WeeklyWorkoutManager.closeTagEditor()" class="ex-tag-cancel-btn" title="Cancelar">×</button>
+              </form>
+            ` : `
+              <button type="button" onclick="WeeklyWorkoutManager.openTagEditor('${day}', ${idx})" class="ex-tag-add-btn">
+                <i data-lucide="tag" class="w-3 h-3"></i>
+                <span>+ Tag</span>
+              </button>
+            `;
 
             return `
-              <article class="luminous-card rounded-3xl p-4" data-ex-name="${ex.name}" data-video-url="${ex.videoUrl || ''}">
-                <div class="flex items-start justify-between gap-2 mb-2.5">
+              <article class="luminous-card rounded-3xl p-4" data-ex-name="${escapeTagHtml(ex.name)}" data-video-url="${escapeTagHtml(ex.videoUrl || '')}">
+                <div class="flex items-start justify-between gap-2 mb-2">
                   <div class="min-w-0">
                     <span class="text-[10px] font-black uppercase tracking-wider text-brandCyan">${DAY_LABELS[day]}</span>
-                    <h3 class="text-sm font-black app-text-primary leading-snug">${ex.name}</h3>
+                    <h3 class="text-sm font-black app-text-primary leading-snug">${escapeTagHtml(ex.name)}</h3>
                     <p class="text-[11px] font-semibold app-text-secondary mt-0.5">
-                      ${setsCount} séries • ${repsText} reps${displayWeightSummary ? ` • Carga: <strong class="app-text-primary">${displayWeightSummary} kg</strong>` : ''}
+                      ${setsCount} ${setsCount === 1 ? 'série' : 'séries'} • ${repsText} reps${displayWeightSummary ? ` • Carga: <strong class="app-text-primary">${displayWeightSummary} kg</strong>` : ''}
                     </p>
                   </div>
                   <div class="ex-controls-bar flex items-center gap-1 shrink-0">
@@ -1818,7 +1863,21 @@
                     </button>
                   </div>
                 </div>
+                <div class="ex-tags-bar mb-2.5">
+                  ${tagsHtml}
+                  ${tagEditorHtml}
+                </div>
                 <div class="space-y-1.5">${seriesHtml}</div>
+                <div class="ex-series-actions">
+                  <button type="button" onclick="WeeklyWorkoutManager.addSet('${day}', ${idx})" class="ex-series-btn ex-series-btn-add">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>Série</span>
+                  </button>
+                  <button type="button" onclick="WeeklyWorkoutManager.removeLastSet('${day}', ${idx})" class="ex-series-btn ex-series-btn-remove" ${setsCount <= 1 ? 'disabled title="Mínimo de 1 série"' : 'title="Remover última série"'}>
+                    <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                    <span>Série</span>
+                  </button>
+                </div>
               </article>
             `;
           }).join('');
@@ -1950,7 +2009,8 @@
           setWeights: Array.from({ length: setsCount }, () => cleanedWeight),
           videoUrl: videoEl?.value.trim() || '',
           substitutes: [],
-          completedSets: []
+          completedSets: [],
+          tags: []
         });
 
         if (nameEl) nameEl.value = '';
@@ -1980,13 +2040,95 @@
           setWeights: Array.from({ length: setsCount }, () => cleanedWeight),
           videoUrl: String(item.videoUrl || '').trim(),
           substitutes: [],
-          completedSets: []
+          completedSets: [],
+          tags: []
         });
 
         persistLocalOnly();
         renderAllDays();
         AppUI.notify(`${item.name} adicionado em ${targetDay}!`);
         return true;
+      }
+
+      // TAGS LIVRES POR USUÁRIO DENTRO DE CADA EXERCÍCIO
+      function openTagEditor(day, idx) {
+        activeTagEditorKey = `${day}_${idx}`;
+        renderAllDays();
+        setTimeout(() => {
+          const inp = document.getElementById(`tag-input-${day}-${idx}`);
+          if (inp) inp.focus();
+        }, 20);
+      }
+
+      function closeTagEditor() {
+        activeTagEditorKey = null;
+        renderAllDays();
+      }
+
+      function submitTag(day, idx) {
+        const list = currentPlan[day];
+        if (!list || !list[idx]) return;
+        const inp = document.getElementById(`tag-input-${day}-${idx}`);
+        const text = inp ? inp.value.trim() : '';
+        if (!text) {
+          closeTagEditor();
+          return;
+        }
+        if (!Array.isArray(list[idx].tags)) list[idx].tags = [];
+        list[idx].tags.push(text);
+        activeTagEditorKey = null;
+        persistLocalOnly();
+        renderAllDays();
+        AppUI.notify('Tag adicionada! Clique em "Salvar Ficha" para gravar.');
+      }
+
+      function removeTag(day, idx, tagIdx) {
+        const list = currentPlan[day];
+        if (!list || !list[idx] || !Array.isArray(list[idx].tags)) return;
+        list[idx].tags.splice(tagIdx, 1);
+        persistLocalOnly();
+        renderAllDays();
+        AppUI.notify('Tag removida! Clique em "Salvar Ficha" para gravar.');
+      }
+
+      // SÉRIES DINÂMICAS (+ SÉRIE E − SÉRIE DISCRETO)
+      function addSet(day, idx) {
+        const list = currentPlan[day];
+        if (!list || !list[idx]) return;
+        const ex = list[idx];
+        const prevCount = Number(ex.sets) || 3;
+        const newCount = prevCount + 1;
+        if (!Array.isArray(ex.setWeights)) {
+          ex.setWeights = Array.from({ length: prevCount }, () => cleanWeightText(ex.weight || ''));
+        }
+        while (ex.setWeights.length < prevCount) {
+          ex.setWeights.push(cleanWeightText(ex.weight || ''));
+        }
+        const lastWeight = ex.setWeights[prevCount - 1] ?? cleanWeightText(ex.weight || '');
+        ex.setWeights.push(cleanWeightText(lastWeight));
+        ex.sets = newCount;
+
+        persistLocalOnly();
+        renderAllDays();
+      }
+
+      function removeLastSet(day, idx) {
+        const list = currentPlan[day];
+        if (!list || !list[idx]) return;
+        const ex = list[idx];
+        const prevCount = Number(ex.sets) || 3;
+        if (prevCount <= 1) return;
+        const newCount = prevCount - 1;
+        ex.sets = newCount;
+        if (Array.isArray(ex.setWeights)) {
+          ex.setWeights = ex.setWeights.slice(0, newCount);
+        }
+        if (Array.isArray(ex.completedSets)) {
+          ex.completedSets = ex.completedSets.filter(sIdx => sIdx < newCount);
+        }
+
+        persistLocalOnly();
+        renderAllDays();
       }
 
       // REMOVER EXERCÍCIO SOMENTE LOCALMENTE (ENVIA AO SERVIDOR AO CLICAR EM SALVAR FICHA)
@@ -2021,7 +2163,13 @@
         getActiveDay,
         confirmAddExercise,
         addFromCatalog,
-        removeExercise
+        removeExercise,
+        openTagEditor,
+        closeTagEditor,
+        submitTag,
+        removeTag,
+        addSet,
+        removeLastSet
       };
     })();
 
