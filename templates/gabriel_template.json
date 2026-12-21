@@ -1,8 +1,335 @@
 {
-  "A": [
+  "SEGUNDA_MANHA_UPPER": [
     {
       "id": 1,
+      "name": "Supino Reto Barra",
+      "group": "peito",
+      "weight": "16 kg/lado",
+      "reps": "5-8",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Remada Curvada com Barra",
+      "group": "costas",
+      "weight": "15 kg",
+      "reps": "6-8",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Supino Inclinado Máquina",
+      "group": "peito",
+      "weight": "25 kg",
+      "reps": "8-10",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 4,
       "name": "Puxada Frontal Aberta",
+      "group": "costas",
+      "weight": "40 kg",
+      "reps": "8-10",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Elevação Lateral com Halteres",
+      "group": "ombros",
+      "weight": "6 kg/halter",
+      "reps": "12-15",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "SEGUNDA_TARDE": [
+    {
+      "id": 1,
+      "name": "Panturrilha Sentado",
+      "group": "pernas",
+      "weight": "0 kg",
+      "reps": "12-15",
+      "done": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Esteira (Ritmo Moderado)",
+      "group": "cardio",
+      "weight": "0 kg",
+      "reps": "15-20 min",
+      "done": [
+        false
+      ]
+    }
+  ],
+  "TERCA_MANHA_LOWER_A": [
+    {
+      "id": 1,
+      "name": "Agachamento Inclinado",
+      "group": "pernas",
+      "weight": "100 Kg",
+      "reps": "6-10",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Leg Press 45°",
+      "group": "pernas",
+      "weight": "130 kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Cadeira Extensora",
+      "group": "pernas",
+      "weight": "40 kg",
+      "reps": "10-15",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Cadeira Adutora",
+      "group": "pernas",
+      "weight": "40 Kg",
+      "reps": "10-14",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Mesa Flexora",
+      "group": "pernas",
+      "weight": "50 kg",
+      "reps": "10-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "TERCA_TARDE": [
+    {
+      "id": 1,
+      "name": "Flexão de Punho com Barra Reta",
+      "group": "antebraco",
+      "weight": "0 kg",
+      "reps": "12-15",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Extensão de Punho com Barra Reta",
+      "group": "antebraco",
+      "weight": "0 kg",
+      "reps": "12-15",
+      "done": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Rolo de Punho (corda com peso)",
+      "group": "antebraco",
+      "weight": "0 kg",
+      "reps": "1x completa",
+      "done": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Abdominal no Banco",
+      "group": "abdomen",
+      "weight": "0 kg",
+      "reps": "12-15",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Abdominal Sentado (Máquina)",
+      "group": "abdomen",
+      "weight": "0 kg",
+      "reps": "12-15",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Esteira",
+      "group": "cardio",
+      "weight": "0 kg",
+      "reps": "10 min",
+      "done": [
+        false
+      ]
+    }
+  ],
+  "QUARTA_MANHA_PUSH": [
+    {
+      "id": 1,
+      "name": "Supino Inclinado Máquina",
+      "group": "peito",
+      "weight": "25 kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Peck Deck (Crucifixo)",
+      "group": "peito",
+      "weight": "35 kg",
+      "reps": "10-15",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Desenvolvimento Máquina",
+      "group": "ombros",
+      "weight": "15 kg",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Elevação Lateral com Halteres",
+      "group": "ombros",
+      "weight": "6 kg/halter",
+      "reps": "12-15",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Tríceps Testa com Barra W",
+      "group": "triceps",
+      "weight": "8 kg/lado",
+      "reps": "8-12",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Tríceps Corda",
+      "group": "triceps",
+      "weight": "20 kg",
+      "reps": "10-15",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "QUARTA_TARDE": [
+    {
+      "id": 1,
+      "name": "Bicicleta",
+      "group": "cardio",
+      "weight": "0 kg",
+      "reps": "15-20 min",
+      "done": [
+        false
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Esteira",
+      "group": "cardio",
+      "weight": "0 kg",
+      "reps": "15-20 min",
+      "done": [
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Abdominal no Banco (opcional)",
+      "group": "abdomen",
+      "weight": "0 kg",
+      "reps": "12-15",
+      "done": [
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "QUINTA_MANHA_PULL": [
+    {
+      "id": 1,
+      "name": "Puxada Fechada Supinada",
       "group": "costas",
       "weight": "40 kg",
       "reps": "8-12",
@@ -26,7 +353,7 @@
     },
     {
       "id": 3,
-      "name": "Puxada Fechada Supinada",
+      "name": "Puxada Frontal Aberta",
       "group": "costas",
       "weight": "40 kg",
       "reps": "8-12",
@@ -38,10 +365,10 @@
     },
     {
       "id": 4,
-      "name": "Remada Curvada com Barra",
+      "name": "Crucifixo Inverso",
       "group": "costas",
-      "weight": "15 kg",
-      "reps": "8-12",
+      "weight": "25 kg",
+      "reps": "12-15",
       "done": [
         false,
         false,
@@ -50,18 +377,6 @@
     },
     {
       "id": 5,
-      "name": "Crucifixo Inverso",
-      "group": "costas",
-      "weight": "25 kg",
-      "reps": "8-12",
-      "done": [
-        false,
-        false,
-        false
-      ]
-    },
-    {
-      "id": 6,
       "name": "Rosca Scott Barra W",
       "group": "biceps",
       "weight": "10 kg/lado",
@@ -73,23 +388,11 @@
       ]
     },
     {
-      "id": 7,
-      "name": "Rosca Direta Barra",
-      "group": "biceps",
-      "weight": "10 kg/lado",
-      "reps": "8-12",
-      "done": [
-        false,
-        false,
-        false
-      ]
-    },
-    {
-      "id": 8,
+      "id": 6,
       "name": "Rosca Martelo com Halteres",
       "group": "biceps",
       "weight": "10 kg/lado",
-      "reps": "8-12",
+      "reps": "10-14",
       "done": [
         false,
         false,
@@ -97,14 +400,15 @@
       ]
     }
   ],
-  "B": [
+  "QUINTA_TARDE": [
     {
       "id": 1,
-      "name": "Supino Reto Barra",
-      "group": "peito",
-      "weight": "16 kg/lado",
-      "reps": "8-12",
+      "name": "Panturrilha Sentado",
+      "group": "pernas",
+      "weight": "0 kg",
+      "reps": "12-15",
       "done": [
+        false,
         false,
         false,
         false
@@ -112,104 +416,18 @@
     },
     {
       "id": 2,
-      "name": "Supino Inclinado Máquina",
-      "group": "peito",
-      "weight": "25 kg",
-      "reps": "8-12",
+      "name": "Esteira (Ritmo Moderado)",
+      "group": "cardio",
+      "weight": "0 kg",
+      "reps": "15-20 min",
       "done": [
-        false,
-        false,
-        false
-      ]
-    },
-    {
-      "id": 3,
-      "name": "Peck Deck (Crucifixo)",
-      "group": "peito",
-      "weight": "35 kg",
-      "reps": "8-12",
-      "done": [
-        false,
-        false,
-        false
-      ]
-    },
-    {
-      "id": 4,
-      "name": "Tríceps Pulley",
-      "group": "triceps",
-      "weight": "25 kg",
-      "reps": "8-12",
-      "done": [
-        false,
-        false,
-        false
-      ]
-    },
-    {
-      "id": 5,
-      "name": "Tríceps Corda",
-      "group": "triceps",
-      "weight": "20 kg",
-      "reps": "8-12",
-      "done": [
-        false,
-        false,
-        false
-      ]
-    },
-    {
-      "id": 6,
-      "name": "Tríceps Testa com Barra W",
-      "group": "triceps",
-      "weight": "8 kg/lado",
-      "reps": "8-12",
-      "done": [
-        false,
-        false,
-        false
-      ]
-    },
-    {
-      "id": 1796838266470,
-      "name": "Tríceps Francês",
-      "group": "peito",
-      "weight": "12 Kg",
-      "reps": "8-12",
-      "done": [
-        false,
-        false,
         false
       ]
     }
   ],
-  "C": [
+  "SEXTA_MANHA_LOWER_B": [
     {
       "id": 1,
-      "name": "Leg Press 45°",
-      "group": "pernas",
-      "weight": "130 kg",
-      "reps": "8-12",
-      "done": [
-        false,
-        false,
-        false
-      ]
-    },
-    {
-      "id": 2,
-      "name": "Cadeira Extensora",
-      "group": "pernas",
-      "weight": "40 kg",
-      "reps": "8-12",
-      "done": [
-        false,
-        false,
-        false
-      ]
-    },
-    {
-      "id": 3,
       "name": "Mesa Flexora",
       "group": "pernas",
       "weight": "50 kg",
@@ -221,11 +439,11 @@
       ]
     },
     {
-      "id": 1796808420936,
-      "name": "Flexora vertical",
+      "id": 2,
+      "name": "Flexora Vertical",
       "group": "pernas",
       "weight": "10 Kg",
-      "reps": "8-12",
+      "reps": "10-14",
       "done": [
         false,
         false,
@@ -233,22 +451,10 @@
       ]
     },
     {
-      "id": 1796808359396,
-      "name": "Cadeira adutora",
+      "id": 3,
+      "name": "Leg Press 45° (pés altos)",
       "group": "pernas",
-      "weight": "40 Kg",
-      "reps": "8-12",
-      "done": [
-        false,
-        false,
-        false
-      ]
-    },
-    {
-      "id": 1796808344951,
-      "name": "Cadeira abdutora",
-      "group": "pernas",
-      "weight": "60 kg",
+      "weight": "130 kg",
       "reps": "8-12",
       "done": [
         false,
@@ -258,10 +464,10 @@
     },
     {
       "id": 4,
-      "name": "Desenvolvimento Máquina",
-      "group": "ombros",
-      "weight": "15 kg",
-      "reps": "8-12",
+      "name": "Cadeira Abdutora",
+      "group": "pernas",
+      "weight": "60 kg",
+      "reps": "12-15",
       "done": [
         false,
         false,
@@ -270,10 +476,25 @@
     },
     {
       "id": 5,
-      "name": "Elevação Lateral com Halteres",
-      "group": "ombros",
-      "weight": "6 kg/halter",
-      "reps": "8-12",
+      "name": "Panturrilha em Pé",
+      "group": "pernas",
+      "weight": "0 kg",
+      "reps": "10-15",
+      "done": [
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "SEXTA_TARDE": [
+    {
+      "id": 1,
+      "name": "Flexão de Punho com Barra Reta",
+      "group": "antebraco",
+      "weight": "0 kg",
+      "reps": "12-15",
       "done": [
         false,
         false,
@@ -281,11 +502,33 @@
       ]
     },
     {
-      "id": 1796808719320,
-      "name": "Agachamento inclinado",
-      "group": "pernas",
-      "weight": "100 Kg",
-      "reps": "8-12",
+      "id": 2,
+      "name": "Extensão de Punho com Barra Reta",
+      "group": "antebraco",
+      "weight": "0 kg",
+      "reps": "12-15",
+      "done": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Rolo de Punho (corda com peso)",
+      "group": "antebraco",
+      "weight": "0 kg",
+      "reps": "1x completa",
+      "done": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Abdominal no Banco",
+      "group": "abdomen",
+      "weight": "0 kg",
+      "reps": "12-15",
       "done": [
         false,
         false,
@@ -293,14 +536,24 @@
       ]
     },
     {
-      "id": 1796815134264,
-      "name": "Elevação frontal",
-      "group": "pernas",
-      "weight": "6 Kg/lado",
-      "reps": "8-12",
+      "id": 5,
+      "name": "Abdominal Sentado (Máquina)",
+      "group": "abdomen",
+      "weight": "0 kg",
+      "reps": "12-15",
       "done": [
         false,
         false,
+        false
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Esteira",
+      "group": "cardio",
+      "weight": "0 kg",
+      "reps": "10 min",
+      "done": [
         false
       ]
     }
