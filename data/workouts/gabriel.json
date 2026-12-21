@@ -1,43 +1,70 @@
 {
   "SEG": [
     {
-      "name": "Puxada Frontal Aberta",
-      "sets": 5,
-      "reps": "8-12",
-      "weight": "15",
+      "name": "Supino Reto Barra",
+      "sets": 3,
+      "reps": "5-8",
+      "weight": "16",
       "setWeights": [
-        "15",
-        "15",
-        "45",
-        "45",
-        "45"
+        "16",
+        "16",
+        "16"
       ],
       "videoUrl": "",
       "substitutes": [],
       "completedSets": [],
       "tags": [
-        "Série 1 é série 2 - Aquecimento"
+        "Manhã",
+        "Upper",
+        "16 kg/lado",
+        "RIR 1-2",
+        "Descanso 3 min"
       ]
     },
     {
-      "name": "Remada Baixa Triângulo",
+      "name": "Remada Curvada com Barra",
       "sets": 3,
-      "reps": "8-12",
-      "weight": "20",
+      "reps": "6-8",
+      "weight": "15",
       "setWeights": [
-        "20",
-        "20",
-        "20"
+        "15",
+        "15",
+        "15"
       ],
       "videoUrl": "",
       "substitutes": [],
       "completedSets": [],
-      "tags": []
+      "tags": [
+        "Manhã",
+        "Upper",
+        "RIR 1-2",
+        "Descanso 2,5 min"
+      ]
     },
     {
-      "name": "Puxada Fechada Supinada",
+      "name": "Supino Inclinado Máquina",
       "sets": 3,
-      "reps": "8-12",
+      "reps": "8-10",
+      "weight": "25",
+      "setWeights": [
+        "25",
+        "25",
+        "25"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Manhã",
+        "Upper",
+        "RIR 1",
+        "Descanso 2 min"
+      ]
+    },
+    {
+      "name": "Puxada Frontal Aberta",
+      "sets": 3,
+      "reps": "8-10",
       "weight": "40",
       "setWeights": [
         "40",
@@ -47,865 +74,93 @@
       "videoUrl": "",
       "substitutes": [],
       "completedSets": [],
-      "tags": []
+      "tags": [
+        "Manhã",
+        "Upper",
+        "RIR 1",
+        "Descanso 2 min"
+      ]
     },
     {
-      "name": "Remada Curvada / Maq.",
+      "name": "Elevação Lateral com Halteres",
       "sets": 3,
-      "reps": "8-12",
-      "weight": "20",
+      "reps": "12-15",
+      "weight": "6",
       "setWeights": [
-        "20",
-        "20",
-        "20"
+        "6",
+        "6",
+        "6"
       ],
       "videoUrl": "",
       "substitutes": [],
       "completedSets": [],
-      "tags": []
+      "tags": [
+        "Manhã",
+        "Upper",
+        "6 kg/halter",
+        "RIR 0-1",
+        "Descanso 1,5 min"
+      ]
     },
     {
-      "name": "Rosca Scott Barra W",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "10 kg/lado",
+      "name": "Panturrilha Sentado",
+      "sets": 4,
+      "reps": "12-15",
+      "weight": "",
       "setWeights": [
-        "10 kg/lado",
-        "10 kg/lado",
-        "10 kg/lado"
+        "",
+        "",
+        "",
+        ""
       ],
       "videoUrl": "",
       "substitutes": [],
       "completedSets": [],
-      "tags": []
+      "tags": [
+        "Tarde",
+        "Pausa 2s embaixo",
+        "RIR 0-1",
+        "Descanso 1,5 min"
+      ]
     },
     {
-      "name": "Rosca Direta Barra",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "10 kg/lado",
+      "name": "Esteira (Ritmo Moderado)",
+      "sets": 1,
+      "reps": "15-20 min",
+      "weight": "",
       "setWeights": [
-        "10 kg/lado",
-        "10 kg/lado",
-        "10 kg/lado"
+        ""
       ],
       "videoUrl": "",
       "substitutes": [],
       "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Rosca Martelo",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "10 kg/lado",
-      "setWeights": [
-        "10 kg/lado",
-        "10 kg/lado",
-        "10 kg/lado"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
+      "tags": [
+        "Tarde",
+        "Cardio"
+      ]
     }
   ],
   "TER": [
     {
-      "name": "Supino Reto Barra",
+      "name": "Agachamento Inclinado",
       "sets": 3,
-      "reps": "8-12",
-      "weight": "17",
-      "setWeights": [
-        "17",
-        "17",
-        "17"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Supino Inclinado Máquina",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "20",
-      "setWeights": [
-        "20",
-        "20",
-        "25"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Peck Deck (Crucifixo)",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "45",
-      "setWeights": [
-        "45",
-        "50",
-        "55"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Tríceps pulley - cordinha",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "30",
-      "setWeights": [
-        "30",
-        "30",
-        "30"
-      ],
-      "videoUrl": "./assets/videos/triceps_pulley_-_cordinha_1797307896874.mp4",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Tríceps pulley barrinha - Cross",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "30",
-      "setWeights": [
-        "30",
-        "30",
-        "30"
-      ],
-      "videoUrl": "./assets/videos/triceps_pulley_barrinha_-_cross_1797307849361.mp4",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Tríceps Francês",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "10",
-      "setWeights": [
-        "10",
-        "10",
-        "10"
-      ],
-      "videoUrl": "./assets/videos/triceps_frances_1797332561341.mp4",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    }
-  ],
-  "QUA": [
-    {
-      "name": "Cadeira extensora",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "40",
-      "setWeights": [
-        "40",
-        "40",
-        "40"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/0ba6ec38-d7da-4a23-894b-0b2bc789d611",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Cadeira extensora",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "40",
-      "setWeights": [
-        "40",
-        "40",
-        "40"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/0ba6ec38-d7da-4a23-894b-0b2bc789d611",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Leg press 45º",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "130",
-      "setWeights": [
-        "130",
-        "130",
-        "130"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/41029a2a-5d12-44da-9163-d4a03fd6a5d5",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Flexora em pé - Unilateral",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "10",
-      "setWeights": [
-        "10",
-        "10",
-        "10"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/baaf2770-46e3-4eda-bb66-ac643d2b6846",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Hack inclinado",
-      "sets": 3,
-      "reps": "8-12",
+      "reps": "6-10",
       "weight": "100",
       "setWeights": [
         "100",
         "100",
         "100"
       ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/484ceb4e-bfd4-4a12-85da-25bb10fb0f5c",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Cadeira adutora",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "60",
-      "setWeights": [
-        "60",
-        "60",
-        "60"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/7beafe23-437f-4b59-a823-bcc65b6deb3a",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Cadeira abdutora",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "60",
-      "setWeights": [
-        "60",
-        "60",
-        "60"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/245d441d-ed64-45bb-b1b5-fa19e1ada46a",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Desenvolvimento máquina - Ombros",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "15",
-      "setWeights": [
-        "15",
-        "15",
-        "15"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/9da5b473-65f8-471b-8f36-232d8782f37c",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Elevação frontal - Halteres",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "10",
-      "setWeights": [
-        "10",
-        "10",
-        "10"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/26a2a47c-933a-4bf8-a73d-5a1b6b160b66",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Elevação lateral - Halteres",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "10",
-      "setWeights": [
-        "10",
-        "10",
-        "10"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/535f9e74-bdd4-49bf-8fe7-ace9f0b06e8f",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    }
-  ],
-  "QUI": [
-    {
-      "name": "Puxada Frontal Aberta",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "45",
-      "setWeights": [
-        "45",
-        "45",
-        "45"
-      ],
       "videoUrl": "",
       "substitutes": [],
       "completedSets": [],
-      "tags": []
+      "tags": [
+        "Manhã",
+        "Lower A",
+        "RIR 1-2",
+        "Descanso 3 min"
+      ]
     },
-    {
-      "name": "Remada Baixa Triângulo",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "20",
-      "setWeights": [
-        "20",
-        "20",
-        "20"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Puxada Fechada Supinada",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "40",
-      "setWeights": [
-        "40",
-        "40",
-        "40"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Remada Curvada / Maq.",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "20",
-      "setWeights": [
-        "20",
-        "20",
-        "20"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Rosca Scott Barra W",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "10 kg/lado",
-      "setWeights": [
-        "10 kg/lado",
-        "10 kg/lado",
-        "10 kg/lado"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Rosca Direta Barra",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "10 kg/lado",
-      "setWeights": [
-        "10 kg/lado",
-        "10 kg/lado",
-        "10 kg/lado"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Rosca Martelo",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "10 kg/lado",
-      "setWeights": [
-        "10 kg/lado",
-        "10 kg/lado",
-        "10 kg/lado"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    }
-  ],
-  "SEX": [
-    {
-      "name": "Supino Reto Barra",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "16 kg/lado",
-      "setWeights": [
-        "16 kg/lado",
-        "16 kg/lado",
-        "16 kg/lado"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Supino Inclinado Máquina",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "25",
-      "setWeights": [
-        "25",
-        "25",
-        "25"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Peck Deck (Crucifixo)",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "35",
-      "setWeights": [
-        "35",
-        "35",
-        "35"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Tríceps Pulley",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "25",
-      "setWeights": [
-        "25",
-        "25",
-        "25"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Tríceps Corda",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "20",
-      "setWeights": [
-        "20",
-        "20",
-        "20"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Tríceps Testa",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "8 kg/lado",
-      "setWeights": [
-        "8 kg/lado",
-        "8 kg/lado",
-        "8 kg/lado"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    }
-  ],
-  "SAB": [
-    {
-      "name": "Cadeira extensora",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "40",
-      "setWeights": [
-        "40",
-        "40",
-        "40"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/0ba6ec38-d7da-4a23-894b-0b2bc789d611",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Cadeira extensora",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "40",
-      "setWeights": [
-        "40",
-        "40",
-        "40"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/0ba6ec38-d7da-4a23-894b-0b2bc789d611",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Leg press 45º",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "130",
-      "setWeights": [
-        "130",
-        "130",
-        "130"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/41029a2a-5d12-44da-9163-d4a03fd6a5d5",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Flexora em pé - Unilateral",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "10",
-      "setWeights": [
-        "10",
-        "10",
-        "10"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/baaf2770-46e3-4eda-bb66-ac643d2b6846",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Hack inclinado",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "100",
-      "setWeights": [
-        "100",
-        "100",
-        "100"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/484ceb4e-bfd4-4a12-85da-25bb10fb0f5c",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Cadeira adutora",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "60",
-      "setWeights": [
-        "60",
-        "60",
-        "60"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/7beafe23-437f-4b59-a823-bcc65b6deb3a",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Cadeira abdutora",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "60",
-      "setWeights": [
-        "60",
-        "60",
-        "60"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/245d441d-ed64-45bb-b1b5-fa19e1ada46a",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Desenvolvimento máquina - Ombros",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "15",
-      "setWeights": [
-        "15",
-        "15",
-        "15"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/9da5b473-65f8-471b-8f36-232d8782f37c",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Elevação frontal - Halteres",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "10",
-      "setWeights": [
-        "10",
-        "10",
-        "10"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/26a2a47c-933a-4bf8-a73d-5a1b6b160b66",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Elevação lateral - Halteres",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "10",
-      "setWeights": [
-        "10",
-        "10",
-        "10"
-      ],
-      "videoUrl": "blob:https://meu-treino-c6v.pages.dev/535f9e74-bdd4-49bf-8fe7-ace9f0b06e8f",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    }
-  ],
-  "DOM": [],
-  "A": [
-    {
-      "name": "Puxada Frontal Aberta",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "40",
-      "setWeights": [
-        "40",
-        "40",
-        "40"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Remada Baixa Triângulo",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "15",
-      "setWeights": [
-        "15",
-        "15",
-        "15"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Puxada Fechada Supinada",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "40",
-      "setWeights": [
-        "40",
-        "40",
-        "40"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Remada Curvada / Maq.",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "15",
-      "setWeights": [
-        "15",
-        "15",
-        "15"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Rosca Scott Barra W",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "10 kg/lado",
-      "setWeights": [
-        "10 kg/lado",
-        "10 kg/lado",
-        "10 kg/lado"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Rosca Direta Barra",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "10 kg/lado",
-      "setWeights": [
-        "10 kg/lado",
-        "10 kg/lado",
-        "10 kg/lado"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Rosca Martelo",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "10 kg/lado",
-      "setWeights": [
-        "10 kg/lado",
-        "10 kg/lado",
-        "10 kg/lado"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    }
-  ],
-  "B": [
-    {
-      "name": "Supino Reto Barra",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "16 kg/lado",
-      "setWeights": [
-        "16 kg/lado",
-        "16 kg/lado",
-        "16 kg/lado"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Supino Inclinado Máquina",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "25",
-      "setWeights": [
-        "25",
-        "25",
-        "25"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Peck Deck (Crucifixo)",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "35",
-      "setWeights": [
-        "35",
-        "35",
-        "35"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Tríceps Pulley",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "25",
-      "setWeights": [
-        "25",
-        "25",
-        "25"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Tríceps Corda",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "20",
-      "setWeights": [
-        "20",
-        "20",
-        "20"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    },
-    {
-      "name": "Tríceps Testa",
-      "sets": 3,
-      "reps": "8-12",
-      "weight": "8 kg/lado",
-      "setWeights": [
-        "8 kg/lado",
-        "8 kg/lado",
-        "8 kg/lado"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": []
-    }
-  ],
-  "C": [
     {
       "name": "Leg Press 45°",
       "sets": 3,
@@ -919,27 +174,57 @@
       "videoUrl": "",
       "substitutes": [],
       "completedSets": [],
-      "tags": []
+      "tags": [
+        "Manhã",
+        "Lower A",
+        "RIR 1-2",
+        "Descanso 2,5 min"
+      ]
     },
     {
       "name": "Cadeira Extensora",
       "sets": 3,
-      "reps": "8-12",
-      "weight": "50",
+      "reps": "10-15",
+      "weight": "40",
       "setWeights": [
-        "50",
-        "50",
-        "50"
+        "40",
+        "40",
+        "40"
       ],
       "videoUrl": "",
       "substitutes": [],
       "completedSets": [],
-      "tags": []
+      "tags": [
+        "Manhã",
+        "Lower A",
+        "RIR 0-1",
+        "Descanso 1,5 min"
+      ]
+    },
+    {
+      "name": "Cadeira Adutora",
+      "sets": 3,
+      "reps": "10-14",
+      "weight": "40",
+      "setWeights": [
+        "40",
+        "40",
+        "40"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Manhã",
+        "Lower A",
+        "RIR 1",
+        "Descanso 1,5 min"
+      ]
     },
     {
       "name": "Mesa Flexora",
       "sets": 3,
-      "reps": "8-12",
+      "reps": "10-12",
       "weight": "50",
       "setWeights": [
         "50",
@@ -949,7 +234,165 @@
       "videoUrl": "",
       "substitutes": [],
       "completedSets": [],
-      "tags": []
+      "tags": [
+        "Manhã",
+        "Lower A",
+        "RIR 1",
+        "Descanso 2 min"
+      ]
+    },
+    {
+      "name": "Flexão de Punho com Barra Reta",
+      "sets": 3,
+      "reps": "12-15",
+      "weight": "",
+      "setWeights": [
+        "",
+        "",
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Tarde",
+        "Antebraço",
+        "RIR 1",
+        "Descanso 1 min"
+      ]
+    },
+    {
+      "name": "Extensão de Punho com Barra Reta",
+      "sets": 2,
+      "reps": "12-15",
+      "weight": "",
+      "setWeights": [
+        "",
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Tarde",
+        "Antebraço",
+        "Carga leve",
+        "Descanso 1 min"
+      ]
+    },
+    {
+      "name": "Rolo de Punho (corda com peso)",
+      "sets": 2,
+      "reps": "1x completa",
+      "weight": "",
+      "setWeights": [
+        "",
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Tarde",
+        "Antebraço",
+        "Descanso 1,5 min"
+      ]
+    },
+    {
+      "name": "Abdominal no Banco",
+      "sets": 3,
+      "reps": "12-15",
+      "weight": "",
+      "setWeights": [
+        "",
+        "",
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Tarde",
+        "Abdômen",
+        "Descanso 1 min"
+      ]
+    },
+    {
+      "name": "Abdominal Sentado (Máquina)",
+      "sets": 3,
+      "reps": "12-15",
+      "weight": "",
+      "setWeights": [
+        "",
+        "",
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Tarde",
+        "Abdômen",
+        "Descanso 1 min"
+      ]
+    },
+    {
+      "name": "Esteira",
+      "sets": 1,
+      "reps": "10 min",
+      "weight": "",
+      "setWeights": [
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Tarde",
+        "Cardio"
+      ]
+    }
+  ],
+  "QUA": [
+    {
+      "name": "Supino Inclinado Máquina",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "25",
+      "setWeights": [
+        "25",
+        "25",
+        "25"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Manhã",
+        "Push",
+        "RIR 1",
+        "Descanso 2 min"
+      ]
+    },
+    {
+      "name": "Peck Deck (Crucifixo)",
+      "sets": 3,
+      "reps": "10-15",
+      "weight": "35",
+      "setWeights": [
+        "35",
+        "35",
+        "35"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Manhã",
+        "Push",
+        "RIR 0-1",
+        "Descanso 1,5 min"
+      ]
     },
     {
       "name": "Desenvolvimento Máquina",
@@ -964,27 +407,192 @@
       "videoUrl": "",
       "substitutes": [],
       "completedSets": [],
-      "tags": []
+      "tags": [
+        "Manhã",
+        "Push",
+        "RIR 1-2",
+        "Descanso 2 min"
+      ]
     },
     {
-      "name": "Elevação Lateral",
+      "name": "Elevação Lateral com Halteres",
       "sets": 3,
-      "reps": "8-12",
-      "weight": "6 kg/halter",
+      "reps": "12-15",
+      "weight": "6",
       "setWeights": [
-        "6 kg/halter",
-        "6 kg/halter",
-        "6 kg/halter"
+        "6",
+        "6",
+        "6"
       ],
       "videoUrl": "",
       "substitutes": [],
       "completedSets": [],
-      "tags": []
+      "tags": [
+        "Manhã",
+        "Push",
+        "6 kg/halter",
+        "RIR 0-1",
+        "Descanso 1,5 min"
+      ]
     },
     {
-      "name": "Peck Deck Inverso",
+      "name": "Tríceps Testa com Barra W",
       "sets": 3,
       "reps": "8-12",
+      "weight": "8",
+      "setWeights": [
+        "8",
+        "8",
+        "8"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Manhã",
+        "Push",
+        "8 kg/lado",
+        "RIR 1",
+        "Descanso 1,5 min"
+      ]
+    },
+    {
+      "name": "Tríceps Corda",
+      "sets": 3,
+      "reps": "10-15",
+      "weight": "20",
+      "setWeights": [
+        "20",
+        "20",
+        "20"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Manhã",
+        "Push",
+        "RIR 0-1",
+        "Descanso 1,5 min"
+      ]
+    },
+    {
+      "name": "Bicicleta",
+      "sets": 1,
+      "reps": "15-20 min",
+      "weight": "",
+      "setWeights": [
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Tarde",
+        "Cardio"
+      ]
+    },
+    {
+      "name": "Esteira",
+      "sets": 1,
+      "reps": "15-20 min",
+      "weight": "",
+      "setWeights": [
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Tarde",
+        "Cardio"
+      ]
+    },
+    {
+      "name": "Abdominal no Banco",
+      "sets": 3,
+      "reps": "12-15",
+      "weight": "",
+      "setWeights": [
+        "",
+        "",
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Tarde",
+        "Abdômen",
+        "Opcional"
+      ]
+    }
+  ],
+  "QUI": [
+    {
+      "name": "Puxada Fechada Supinada",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "40",
+      "setWeights": [
+        "40",
+        "40",
+        "40"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Manhã",
+        "Pull",
+        "RIR 1",
+        "Descanso 2 min"
+      ]
+    },
+    {
+      "name": "Remada Baixa Triângulo",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "15",
+      "setWeights": [
+        "15",
+        "15",
+        "15"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Manhã",
+        "Pull",
+        "RIR 1",
+        "Descanso 2 min"
+      ]
+    },
+    {
+      "name": "Puxada Frontal Aberta",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "40",
+      "setWeights": [
+        "40",
+        "40",
+        "40"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Manhã",
+        "Pull",
+        "RIR 1",
+        "Descanso 2 min"
+      ]
+    },
+    {
+      "name": "Crucifixo Inverso",
+      "sets": 3,
+      "reps": "12-15",
       "weight": "25",
       "setWeights": [
         "25",
@@ -994,7 +602,311 @@
       "videoUrl": "",
       "substitutes": [],
       "completedSets": [],
-      "tags": []
+      "tags": [
+        "Manhã",
+        "Pull",
+        "RIR 0-1",
+        "Descanso 1,5 min"
+      ]
+    },
+    {
+      "name": "Rosca Scott Barra W",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "10",
+      "setWeights": [
+        "10",
+        "10",
+        "10"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Manhã",
+        "Pull",
+        "10 kg/lado",
+        "RIR 1",
+        "Descanso 1,5 min"
+      ]
+    },
+    {
+      "name": "Rosca Martelo com Halteres",
+      "sets": 3,
+      "reps": "10-14",
+      "weight": "10",
+      "setWeights": [
+        "10",
+        "10",
+        "10"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Manhã",
+        "Pull",
+        "10 kg/lado",
+        "RIR 0-1",
+        "Descanso 1,5 min"
+      ]
+    },
+    {
+      "name": "Panturrilha Sentado",
+      "sets": 4,
+      "reps": "12-15",
+      "weight": "",
+      "setWeights": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Tarde",
+        "Pausa 2s embaixo",
+        "RIR 0-1",
+        "Descanso 1,5 min"
+      ]
+    },
+    {
+      "name": "Esteira (Ritmo Moderado)",
+      "sets": 1,
+      "reps": "15-20 min",
+      "weight": "",
+      "setWeights": [
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Tarde",
+        "Cardio"
+      ]
     }
-  ]
+  ],
+  "SEX": [
+    {
+      "name": "Mesa Flexora",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "50",
+      "setWeights": [
+        "50",
+        "50",
+        "50"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Manhã",
+        "Lower B",
+        "RIR 1",
+        "Descanso 2 min"
+      ]
+    },
+    {
+      "name": "Flexora Vertical",
+      "sets": 3,
+      "reps": "10-14",
+      "weight": "10",
+      "setWeights": [
+        "10",
+        "10",
+        "10"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Manhã",
+        "Lower B",
+        "RIR 0-1",
+        "Descanso 1,5 min"
+      ]
+    },
+    {
+      "name": "Leg Press 45° (pés altos)",
+      "sets": 3,
+      "reps": "8-12",
+      "weight": "130",
+      "setWeights": [
+        "130",
+        "130",
+        "130"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Manhã",
+        "Lower B",
+        "RIR 1-2",
+        "Descanso 2,5 min"
+      ]
+    },
+    {
+      "name": "Cadeira Abdutora",
+      "sets": 3,
+      "reps": "12-15",
+      "weight": "60",
+      "setWeights": [
+        "60",
+        "60",
+        "60"
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Manhã",
+        "Lower B",
+        "RIR 0-1",
+        "Descanso 1,5 min"
+      ]
+    },
+    {
+      "name": "Panturrilha em Pé",
+      "sets": 4,
+      "reps": "10-15",
+      "weight": "",
+      "setWeights": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Manhã",
+        "Lower B",
+        "Pausa 2s embaixo",
+        "RIR 0-1",
+        "Descanso 1,5 min"
+      ]
+    },
+    {
+      "name": "Flexão de Punho com Barra Reta",
+      "sets": 3,
+      "reps": "12-15",
+      "weight": "",
+      "setWeights": [
+        "",
+        "",
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Tarde",
+        "Antebraço",
+        "RIR 1",
+        "Descanso 1 min"
+      ]
+    },
+    {
+      "name": "Extensão de Punho com Barra Reta",
+      "sets": 2,
+      "reps": "12-15",
+      "weight": "",
+      "setWeights": [
+        "",
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Tarde",
+        "Antebraço",
+        "Carga leve",
+        "Descanso 1 min"
+      ]
+    },
+    {
+      "name": "Rolo de Punho (corda com peso)",
+      "sets": 2,
+      "reps": "1x completa",
+      "weight": "",
+      "setWeights": [
+        "",
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Tarde",
+        "Antebraço",
+        "Descanso 1,5 min"
+      ]
+    },
+    {
+      "name": "Abdominal no Banco",
+      "sets": 3,
+      "reps": "12-15",
+      "weight": "",
+      "setWeights": [
+        "",
+        "",
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Tarde",
+        "Abdômen",
+        "Descanso 1 min"
+      ]
+    },
+    {
+      "name": "Abdominal Sentado (Máquina)",
+      "sets": 3,
+      "reps": "12-15",
+      "weight": "",
+      "setWeights": [
+        "",
+        "",
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Tarde",
+        "Abdômen",
+        "Descanso 1 min"
+      ]
+    },
+    {
+      "name": "Esteira",
+      "sets": 1,
+      "reps": "10 min",
+      "weight": "",
+      "setWeights": [
+        ""
+      ],
+      "videoUrl": "",
+      "substitutes": [],
+      "completedSets": [],
+      "tags": [
+        "Tarde",
+        "Cardio"
+      ]
+    }
+  ],
+  "SAB": [],
+  "DOM": [],
+  "A": [],
+  "B": [],
+  "C": []
 }
