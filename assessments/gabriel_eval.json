@@ -1,34 +1,15 @@
 [
   {
-    "id": 1797874237998,
+    "id": 1797880672513,
     "date": "2026-12-21",
     "evaluatedBy": "Gabriel",
-    "peso": 71.5,
+    "peso": 72,
     "altura": 179,
     "idade": 31,
     "genero": "M",
-    "imc": 22.32,
+    "imc": 22.47,
     "percentualGordura": 0,
-    "massaMagra": 71.5,
-    "massaGorda": 0,
-    "perimetros": {
-      "torax": 0,
-      "cintura": 0,
-      "quadril": 0,
-      "braco": 0
-    }
-  },
-  {
-    "id": 1797874236721,
-    "date": "2026-12-21",
-    "evaluatedBy": "Gabriel",
-    "peso": 71.5,
-    "altura": 179,
-    "idade": 31,
-    "genero": "M",
-    "imc": 22.32,
-    "percentualGordura": 0,
-    "massaMagra": 71.5,
+    "massaMagra": 72,
     "massaGorda": 0,
     "perimetros": {
       "torax": 0,
