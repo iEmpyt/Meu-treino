@@ -1216,3 +1216,29 @@ html.light .ex-tag-save-btn {
   opacity: 0.35;
   cursor: not-allowed;
 }
+
+/* =====================================================================
+   LOGOS LIMPAS (SEM CONTAINER FLEX / BORDER-RADIUS / FUNDO)
+   ===================================================================== */
+.logo-header,
+.logo-inicio {
+  display: block;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  object-fit: contain;
+}
+
+.logo-header {
+  height: 48px;
+  width: auto;
+  max-width: 100%;
+}
+
+.logo-inicio {
+  width: clamp(143px, 36.4vw, 195px);
+  height: auto;
+  margin-inline: auto;
+}
