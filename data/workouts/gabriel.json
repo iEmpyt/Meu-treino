@@ -2,17 +2,22 @@
   "SEG": [
     {
       "name": "Puxada Frontal Aberta",
-      "sets": 3,
+      "sets": 5,
       "reps": "8-12",
-      "weight": "45",
+      "weight": "15",
       "setWeights": [
+        "15",
+        "15",
         "45",
         "45",
         "45"
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": [
+        "Série 1 é série 2 - Aquecimento"
+      ]
     },
     {
       "name": "Remada Baixa Triângulo",
@@ -26,7 +31,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Puxada Fechada Supinada",
@@ -40,7 +46,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Remada Curvada / Maq.",
@@ -54,7 +61,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Rosca Scott Barra W",
@@ -68,7 +76,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Rosca Direta Barra",
@@ -82,7 +91,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Rosca Martelo",
@@ -96,7 +106,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     }
   ],
   "TER": [
@@ -112,7 +123,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Supino Inclinado Máquina",
@@ -126,7 +138,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Peck Deck (Crucifixo)",
@@ -140,7 +153,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Tríceps pulley - cordinha",
@@ -154,7 +168,8 @@
       ],
       "videoUrl": "./assets/videos/triceps_pulley_-_cordinha_1797307896874.mp4",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Tríceps pulley barrinha - Cross",
@@ -168,7 +183,8 @@
       ],
       "videoUrl": "./assets/videos/triceps_pulley_barrinha_-_cross_1797307849361.mp4",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Tríceps Francês",
@@ -182,7 +198,8 @@
       ],
       "videoUrl": "./assets/videos/triceps_frances_1797332561341.mp4",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     }
   ],
   "QUA": [
@@ -198,7 +215,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/0ba6ec38-d7da-4a23-894b-0b2bc789d611",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Cadeira extensora",
@@ -212,7 +230,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/0ba6ec38-d7da-4a23-894b-0b2bc789d611",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Leg press 45º",
@@ -226,7 +245,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/41029a2a-5d12-44da-9163-d4a03fd6a5d5",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Flexora em pé - Unilateral",
@@ -240,7 +260,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/baaf2770-46e3-4eda-bb66-ac643d2b6846",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Hack inclinado",
@@ -254,7 +275,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/484ceb4e-bfd4-4a12-85da-25bb10fb0f5c",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Cadeira adutora",
@@ -268,7 +290,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/7beafe23-437f-4b59-a823-bcc65b6deb3a",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Cadeira abdutora",
@@ -282,7 +305,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/245d441d-ed64-45bb-b1b5-fa19e1ada46a",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Desenvolvimento máquina - Ombros",
@@ -296,7 +320,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/9da5b473-65f8-471b-8f36-232d8782f37c",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Elevação frontal - Halteres",
@@ -310,7 +335,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/26a2a47c-933a-4bf8-a73d-5a1b6b160b66",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Elevação lateral - Halteres",
@@ -324,7 +350,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/535f9e74-bdd4-49bf-8fe7-ace9f0b06e8f",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     }
   ],
   "QUI": [
@@ -340,7 +367,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Remada Baixa Triângulo",
@@ -354,7 +382,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Puxada Fechada Supinada",
@@ -368,7 +397,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Remada Curvada / Maq.",
@@ -382,7 +412,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Rosca Scott Barra W",
@@ -396,7 +427,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Rosca Direta Barra",
@@ -410,7 +442,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Rosca Martelo",
@@ -424,7 +457,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     }
   ],
   "SEX": [
@@ -440,7 +474,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Supino Inclinado Máquina",
@@ -454,7 +489,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Peck Deck (Crucifixo)",
@@ -468,7 +504,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Tríceps Pulley",
@@ -482,7 +519,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Tríceps Corda",
@@ -496,7 +534,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Tríceps Testa",
@@ -510,7 +549,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     }
   ],
   "SAB": [
@@ -526,7 +566,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/0ba6ec38-d7da-4a23-894b-0b2bc789d611",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Cadeira extensora",
@@ -540,7 +581,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/0ba6ec38-d7da-4a23-894b-0b2bc789d611",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Leg press 45º",
@@ -554,7 +596,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/41029a2a-5d12-44da-9163-d4a03fd6a5d5",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Flexora em pé - Unilateral",
@@ -568,7 +611,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/baaf2770-46e3-4eda-bb66-ac643d2b6846",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Hack inclinado",
@@ -582,7 +626,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/484ceb4e-bfd4-4a12-85da-25bb10fb0f5c",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Cadeira adutora",
@@ -596,7 +641,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/7beafe23-437f-4b59-a823-bcc65b6deb3a",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Cadeira abdutora",
@@ -610,7 +656,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/245d441d-ed64-45bb-b1b5-fa19e1ada46a",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Desenvolvimento máquina - Ombros",
@@ -624,7 +671,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/9da5b473-65f8-471b-8f36-232d8782f37c",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Elevação frontal - Halteres",
@@ -638,7 +686,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/26a2a47c-933a-4bf8-a73d-5a1b6b160b66",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Elevação lateral - Halteres",
@@ -652,7 +701,8 @@
       ],
       "videoUrl": "blob:https://meu-treino-c6v.pages.dev/535f9e74-bdd4-49bf-8fe7-ace9f0b06e8f",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     }
   ],
   "DOM": [],
@@ -669,7 +719,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Remada Baixa Triângulo",
@@ -683,7 +734,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Puxada Fechada Supinada",
@@ -697,7 +749,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Remada Curvada / Maq.",
@@ -711,7 +764,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Rosca Scott Barra W",
@@ -725,7 +779,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Rosca Direta Barra",
@@ -739,7 +794,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Rosca Martelo",
@@ -753,7 +809,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     }
   ],
   "B": [
@@ -769,7 +826,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Supino Inclinado Máquina",
@@ -783,7 +841,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Peck Deck (Crucifixo)",
@@ -797,7 +856,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Tríceps Pulley",
@@ -811,7 +871,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Tríceps Corda",
@@ -825,7 +886,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Tríceps Testa",
@@ -839,7 +901,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     }
   ],
   "C": [
@@ -855,7 +918,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Cadeira Extensora",
@@ -869,7 +933,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Mesa Flexora",
@@ -883,7 +948,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Desenvolvimento Máquina",
@@ -897,7 +963,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Elevação Lateral",
@@ -911,7 +978,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     },
     {
       "name": "Peck Deck Inverso",
@@ -925,7 +993,8 @@
       ],
       "videoUrl": "",
       "substitutes": [],
-      "completedSets": []
+      "completedSets": [],
+      "tags": []
     }
   ]
 }
