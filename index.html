@@ -900,9 +900,9 @@
   <script src="js/config.js?v=32"></script>
   <script src="js/github-storage.js?v=33"></script>
   <script src="js/auth.js?v=32"></script>
-  <script src="js/workout.js?v=32"></script>
+  <script src="js/workout.js?v=35"></script>
   <script src="js/assessment.js?v=32"></script>
-  <script src="js/app.js?v=32"></script>
+  <script src="js/app.js?v=35"></script>
 
   <!-- REPOSITÓRIO UNIFICADO DE USUÁRIOS VIA CLOUDFLARE WORKER PROXY -->
   <script>
@@ -1303,7 +1303,7 @@
           };
           if (useSha) body.sha = useSha;
 
-          return fetch(`${proxyUrl}/${path}`, {
+          return fetch(`${proxyUrl}/${path.split('/').map(encodeURIComponent).join('/')}`, {
             method: 'PUT',
             headers: {
               Accept: 'application/json',
