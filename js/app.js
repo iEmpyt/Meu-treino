@@ -261,7 +261,8 @@ async function selectUserProfile(username) {
 
 async function loadSelectedUser(username) {
   const statusEl = document.getElementById('github-status');
-  document.getElementById('header-user-title').innerText = username;
+  const titleEl = document.getElementById('header-user-title');
+  if (titleEl) titleEl.innerText = username;
   statusEl.innerText = 'Sincronizando dados...';
 
   try {
@@ -587,10 +588,16 @@ function closeSwapModal() {
 }
 
 async function saveBaseTemplate() {
-  document.getElementById('github-status').innerText = 'Salvando ficha base...';
-  await WorkoutManager.saveBaseTemplate(selectedTargetUser);
-  document.getElementById('github-status').innerText = 'Ficha base atualizada';
-  showToast(`Ficha Base salva para ${selectedTargetUser}.`);
+  const statusEl = document.getElementById('github-status');
+  try {
+    if (statusEl) statusEl.innerText = 'Salvando ficha base...';
+    await WorkoutManager.saveBaseTemplate(selectedTargetUser);
+    if (statusEl) statusEl.innerText = 'Ficha base atualizada';
+    showToast(`Ficha Base salva para ${selectedTargetUser}.`);
+  } catch (e) {
+    if (statusEl) statusEl.innerText = 'Erro ao salvar ficha';
+    showToast(`Falha ao salvar ficha: ${e && e.message ? e.message : 'erro desconhecido'}`);
+  }
 }
 
 async function saveDailyWorkout() {
