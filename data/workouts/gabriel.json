@@ -1,27 +1,6 @@
 {
   "SEG": [
     {
-      "name": "Supino Reto Barra",
-      "sets": 3,
-      "reps": "5-8",
-      "weight": "16",
-      "setWeights": [
-        "16",
-        "16",
-        "16"
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": [
-        "Manhã",
-        "Upper",
-        "16 kg/lado",
-        "RIR 1-2",
-        "Descanso 3 min"
-      ]
-    },
-    {
       "name": "Remada Curvada com Barra",
       "sets": 3,
       "reps": "6-8",
