@@ -100,6 +100,15 @@ const WorkoutManager = {
     this.renderCurrentTab();
   },
 
+  escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  },
+
   updateStats() {
     const list = this.workoutData && Array.isArray(this.workoutData[this.currentTab])
       ? this.workoutData[this.currentTab]
@@ -114,7 +123,7 @@ const WorkoutManager = {
       totalSets += doneArr.length;
       doneSets += completedCount;
 
-      const weightNum = parseFloat(ex.weight) || 0;
+      const weightNum = parseFloat(String(ex.weight || '0').replace(',', '.').replace(/[^\d.]/g, '')) || 0;
       const repsNum = parseFloat(ex.reps) || 10;
       totalVolume += completedCount * weightNum * repsNum;
     });
@@ -272,7 +281,7 @@ const WorkoutManager = {
             <span class="font-mono text-[11px] font-black px-2 py-0.5 mt-0.5 rounded-lg border ${badgeClass} shrink-0">0${index + 1}</span>
             <div class="min-w-0">
               <span class="block text-[10px] font-extrabold uppercase tracking-wider accent-text-active">${item.group || 'exercício'}</span>
-              <h3 class="text-sm font-extrabold text-white leading-snug line-clamp-2">${item.name}</h3>
+              <h3 class="text-sm font-extrabold text-white leading-snug line-clamp-2">${this.escapeHtml(item.name)}</h3>
             </div>
           </div>
 
@@ -299,7 +308,7 @@ const WorkoutManager = {
             <span class="block text-[10px] font-black uppercase tracking-wider text-slate-300 mb-1.5">Carga</span>
             <div class="flex items-center justify-between">
               <button onclick="WorkoutManager.adjustVal(${index}, 'weight', -1)" class="w-7 h-7 rounded-lg bg-element border border-white/15 text-white font-black flex items-center justify-center active:scale-90 transition">-</button>
-              <span onclick="WorkoutManager.editWeight(${index})" title="Toque para digitar" class="text-xs font-black text-white cursor-pointer px-1">${item.weight}</span>
+              <span onclick="WorkoutManager.editWeight(${index})" title="Toque para digitar" class="text-xs font-black text-white cursor-pointer px-1">${this.escapeHtml(item.weight)}</span>
               <button onclick="WorkoutManager.adjustVal(${index}, 'weight', 1)" class="w-7 h-7 rounded-lg bg-element border border-white/15 text-white font-black flex items-center justify-center active:scale-90 transition">+</button>
             </div>
           </div>
@@ -338,7 +347,7 @@ const WorkoutManager = {
 
   adjustVal(index, field, delta) {
     let current = this.workoutData[this.currentTab][index][field];
-    let num = parseFloat(current) || 0;
+    let num = parseFloat(String(current || '0').replace(',', '.').replace(/[^\d.]/g, '')) || 0;
     let next = Math.max(1, num + delta);
     this.workoutData[this.currentTab][index][field] = field === 'weight'
       ? (current.includes('kg/lado') ? `${next} kg/lado` : `${next} kg`)
@@ -412,7 +421,8 @@ const WorkoutManager = {
   },
 
   async saveDailyWorkout(username) {
-    const today = new Date().toISOString().split('T')[0];
+    const _now = new Date();
+    const today = `${_now.getFullYear()}-${String(_now.getMonth() + 1).padStart(2, '0')}-${String(_now.getDate()).padStart(2, '0')}`;
     let completed = [];
 
     ['A', 'B', 'C'].forEach(tabKey => {
@@ -514,8 +524,8 @@ const WorkoutManager = {
     logs.forEach(log => {
       html += `
         <div class="p-3 rounded-xl bg-card border border-white/15 text-xs">
-          <div class="font-extrabold text-white">[Treino ${log.tab}] ${log.name}</div>
-          <div class="text-slate-300 mt-0.5">Carga: ${log.weight} • Séries: ${log.setsDone}/${log.totalSets}</div>
+          <div class="font-extrabold text-white">[Treino ${this.escapeHtml(log.tab)}] ${this.escapeHtml(log.name)}</div>
+          <div class="text-slate-300 mt-0.5">Carga: ${this.escapeHtml(log.weight)} • Séries: ${log.setsDone}/${log.totalSets}</div>
         </div>
       `;
     });
