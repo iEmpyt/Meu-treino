@@ -47,7 +47,7 @@
     },
     {
       "username": "Franciele",
-      "role": "professor",
+      "role": "admin",
       "specialty": "Fisioterapeuta",
       "createdBy": "Gabriel",
       "vault": {
@@ -56,7 +56,9 @@
         "iv": "07c7a5366c5fdc329faf1828",
         "verifier": "d3acbefec36d8764fdea89e4383779e2ebead09e88b0b66da7af41546e2e7b7e",
         "vaultBlob": "895e5591417e07d6c4e141888278dba6cda698129dc0c5fbf9419ebf9983e269fca58959d01dea51c143e397ac30344f3cfd0fd8b37537288fda50a28a48689eb9d1291dc188b4f85b63c67da6c99ba76ca8c4d9cac9b670a69668c99dfe4c12f999014826e7ae7b13c5f7cdf2035ee12e4f00a1493ad748f3"
-      }
+      },
+      "professional": "",
+      "assignedProfessional": ""
     }
   ]
 }
