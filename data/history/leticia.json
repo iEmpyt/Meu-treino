@@ -477,5 +477,108 @@
         ]
       }
     ]
+  },
+  {
+    "id": "2026-12-24_MANHA",
+    "date": "2026-12-24",
+    "period": "MANHA",
+    "periodLabel": "Treino da Manhã",
+    "timestamp": "2026-12-24T11:54:03.079Z",
+    "user": "Leticia",
+    "day": "QUI",
+    "workoutName": "Quinta • Treino A (Treino da Manhã)",
+    "setsCompleted": 24,
+    "totalSets": 24,
+    "volumeKg": 2160,
+    "exercises": [
+      {
+        "name": "Puxador pulley - pegada aberta",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "15",
+          "15",
+          "15"
+        ]
+      },
+      {
+        "name": "Puxador pulley - pegada fechada",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "15",
+          "15",
+          "15"
+        ]
+      },
+      {
+        "name": "Remada sentada - Fechada",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "5",
+          "5",
+          "5"
+        ]
+      },
+      {
+        "name": "Remada sentada - Aberta",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "5",
+          "5",
+          "5"
+        ]
+      },
+      {
+        "name": "Crucifixo invertido - Peck deck",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "10",
+          "10",
+          "10"
+        ]
+      },
+      {
+        "name": "Martelo com Halter",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "4",
+          "4",
+          "4"
+        ]
+      },
+      {
+        "name": "Rosca com Halter",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "4",
+          "4",
+          "4"
+        ]
+      },
+      {
+        "name": "Banco Scott - Barra W",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "2",
+          "2",
+          "2"
+        ]
+      }
+    ]
   }
 ]
