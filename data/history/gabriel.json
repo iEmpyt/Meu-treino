@@ -168,5 +168,86 @@
         ]
       }
     ]
+  },
+  {
+    "id": "2026-12-24_MANHA",
+    "date": "2026-12-24",
+    "period": "MANHA",
+    "periodLabel": "Treino da Manhã",
+    "timestamp": "2026-12-24T11:17:01.132Z",
+    "user": "Gabriel",
+    "day": "QUI",
+    "workoutName": "Quinta • Treino A (Treino da Manhã)",
+    "setsCompleted": 18,
+    "totalSets": 23,
+    "volumeKg": 4257,
+    "exercises": [
+      {
+        "name": "Puxada Fechada Supinada",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "30",
+          "30",
+          "30"
+        ]
+      },
+      {
+        "name": "Remada Baixa Triângulo",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "15",
+          "15",
+          "15"
+        ]
+      },
+      {
+        "name": "Puxada Frontal Aberta",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "30",
+          "30",
+          "30"
+        ]
+      },
+      {
+        "name": "Crucifixo Inverso",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "12-15",
+        "weights": [
+          "25",
+          "25",
+          "25"
+        ]
+      },
+      {
+        "name": "Rosca Scott Barra W",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "5",
+          "5",
+          "5"
+        ]
+      },
+      {
+        "name": "Rosca Martelo com Halteres",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "10-14",
+        "weights": [
+          "6",
+          "6",
+          "6"
+        ]
+      }
+    ]
   }
 ]
