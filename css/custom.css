@@ -30,23 +30,23 @@
   --accent-glow: var(--accent-a-glow);
   --accent-glow-strong: rgba(0, 184, 217, 0.36);
 
-  /* TOKENS TEMA ESCURO (PADRÃO — MARINHO PROFUNDO) */
-  --bg-canvas: #061838;
-  --header-bg-top: #0A2A5E;
-  --header-bg-bottom: #061838;
+  /* TOKENS TEMA ESCURO (PADRÃO — CINZA ESCURO #2A2A2A) */
+  --bg-canvas: #2a2a2a;
+  --header-bg-top: #323232;
+  --header-bg-bottom: #2a2a2a;
   --text-primary: #FFFFFF;
   --text-secondary: #D8E7F5;
   --text-muted: #93B0D1;
-  --glass-fill-top: rgba(255, 255, 255, 0.048);
-  --glass-fill-bottom: rgba(255, 255, 255, 0.018);
+  --glass-fill-top: rgba(255, 255, 255, 0.06);
+  --glass-fill-bottom: rgba(255, 255, 255, 0.025);
   --glass-border: rgba(255, 255, 255, 0.10);
-  --glass-specular: rgba(255, 255, 255, 0.15);
-  --glass-inner-box: rgba(255, 255, 255, 0.028);
-  --glass-inner-border: rgba(255, 255, 255, 0.075);
+  --glass-specular: rgba(255, 255, 255, 0.14);
+  --glass-inner-box: rgba(255, 255, 255, 0.035);
+  --glass-inner-border: rgba(255, 255, 255, 0.08);
   --glass-shadow: rgba(0, 0, 0, 0.45);
-  --drawer-bg-top: rgba(10, 42, 94, 0.90);
-  --drawer-bg-bottom: rgba(6, 24, 56, 0.88);
-  --overlay-scrim: rgba(6, 24, 56, 0.65);
+  --drawer-bg-top: rgba(42, 42, 42, 0.94);
+  --drawer-bg-bottom: rgba(34, 34, 34, 0.92);
+  --overlay-scrim: rgba(20, 20, 20, 0.72);
 }
 
 /* TOKENS TEMA CLARO (LIQUID GLASS TRANSLÚCIDO CLARO — GELO & BRANCO) */
@@ -375,7 +375,7 @@ html.light .set-pill.done-C {
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--accent-active) 36%, rgba(255, 255, 255, 0.12)) 0%,
-    color-mix(in srgb, var(--accent-active) 24%, rgba(14, 14, 18, 0.74)) 100%
+    color-mix(in srgb, var(--accent-active) 24%, rgba(34, 34, 34, 0.84)) 100%
   );
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
@@ -466,7 +466,7 @@ html.light .btn-primary-action {
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--accent-active) 55%, rgba(255, 255, 255, 0.20)) 0%,
-    color-mix(in srgb, var(--accent-active) 35%, rgba(16, 16, 20, 0.80)) 100%
+    color-mix(in srgb, var(--accent-active) 35%, rgba(34, 34, 34, 0.85)) 100%
   );
   border: 1px solid color-mix(in srgb, var(--accent-active) 75%, rgba(255, 255, 255, 0.30));
   box-shadow: 0 0 22px var(--accent-glow);
@@ -661,7 +661,7 @@ html.light .btn-primary-action {
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--accent-active) 55%, rgba(255, 255, 255, 0.16)) 0%,
-    color-mix(in srgb, var(--accent-active) 38%, rgba(16, 16, 20, 0.80)) 100%
+    color-mix(in srgb, var(--accent-active) 38%, rgba(34, 34, 34, 0.85)) 100%
   );
   border: 1px solid color-mix(in srgb, var(--accent-active) 72%, rgba(255, 255, 255, 0.25));
   color: #FFFFFF;
@@ -842,7 +842,7 @@ html.light .calendar-cell.trained {
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--accent-active) 48%, rgba(255, 255, 255, 0.14)) 0%,
-    color-mix(in srgb, var(--accent-active) 30%, rgba(14, 14, 18, 0.72)) 100%
+    color-mix(in srgb, var(--accent-active) 30%, rgba(34, 34, 34, 0.82)) 100%
   );
   border-color: color-mix(in srgb, var(--accent-active) 68%, var(--glass-border));
   box-shadow:
@@ -931,7 +931,7 @@ html.light .filter-tag.active {
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--accent-active) 48%, rgba(255, 255, 255, 0.14)) 0%,
-    color-mix(in srgb, var(--accent-active) 30%, rgba(14, 14, 18, 0.78)) 100%
+    color-mix(in srgb, var(--accent-active) 30%, rgba(34, 34, 34, 0.84)) 100%
   );
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.26),
@@ -1158,7 +1158,7 @@ html.light .ex-tag-remove-btn {
 
 .ex-tag-save-btn {
   color: #FFFFFF;
-  background: color-mix(in srgb, var(--accent-active) 48%, rgba(14, 14, 18, 0.72));
+  background: color-mix(in srgb, var(--accent-active) 48%, rgba(34, 34, 34, 0.82));
   border-color: color-mix(in srgb, var(--accent-active) 68%, var(--glass-border));
 }
 
