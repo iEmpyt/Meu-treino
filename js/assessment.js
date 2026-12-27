@@ -162,17 +162,61 @@ const AssessmentManager = {
       .vshape-photo-stage svg {
         display: block; width: 100%; height: auto;
       }
+      /* Tabela responsiva: compacta no celular, ampla no PDF/desktop */
+      .vshape-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
       .vshape-table {
-        width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 8px;
+        width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px;
       }
       .vshape-table th {
         background: #222222; color: #FFFFFF; text-align: left;
-        padding: 8px 10px; font-family: 'Montserrat', sans-serif; font-size: 10px; text-transform: uppercase;
+        padding: 11px 13px; font-family: 'Montserrat', sans-serif; font-size: 11px; text-transform: uppercase;
+        letter-spacing: 0.04em;
       }
       .vshape-table td {
-        padding: 8px 10px; border-bottom: 1px solid #E5E7EB; vertical-align: top; color: #333333;
+        padding: 11px 13px; border-bottom: 1px solid #E5E7EB; vertical-align: top; color: #333333;
+        line-height: 1.45;
       }
       .vshape-table tr:nth-child(even) td { background: #F9FAFB; }
+      @media (max-width: 640px) {
+        .vshape-a4-page { padding: 14px; }
+        .vshape-table { font-size: 10.5px; }
+        .vshape-table th { padding: 7px 8px; font-size: 9.5px; }
+        .vshape-table td { padding: 7px 8px; }
+      }
+      /* Força tamanho A4 completo durante a exportação em PDF (mesmo gerando pelo celular) */
+      .vshape-a4-page.vshape-export-mode {
+        width: 794px !important;
+        max-width: 794px !important;
+        padding: 28px !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        box-sizing: border-box !important;
+      }
+      .vshape-a4-page.vshape-export-mode .vshape-table-wrap {
+        overflow: visible !important;
+      }
+      .vshape-a4-page.vshape-export-mode .vshape-table {
+        font-size: 14px !important;
+        width: 100% !important;
+      }
+      .vshape-a4-page.vshape-export-mode .vshape-table th {
+        font-size: 12px !important;
+        padding: 13px 15px !important;
+      }
+      .vshape-a4-page.vshape-export-mode .vshape-table td {
+        font-size: 13.5px !important;
+        padding: 13px 15px !important;
+        line-height: 1.5 !important;
+      }
+      .vshape-a4-page.vshape-export-mode .vshape-pill-green,
+      .vshape-a4-page.vshape-export-mode .vshape-pill-orange {
+        font-size: 11px !important;
+        padding: 6px 13px !important;
+      }
       @media print {
         body * { visibility: hidden !important; }
         #vshape-pdf-modal, #vshape-pdf-modal * { visibility: visible !important; }
@@ -184,6 +228,9 @@ const AssessmentManager = {
           page-break-after: always; padding: 12mm !important;
         }
         .vshape-a4-page:last-child { page-break-after: auto; }
+        .vshape-table { font-size: 13.5px !important; }
+        .vshape-table th { font-size: 11.5px !important; padding: 11px 13px !important; }
+        .vshape-table td { font-size: 13px !important; padding: 11px 13px !important; }
       }
     `;
     document.head.appendChild(style);
@@ -689,21 +736,25 @@ const AssessmentManager = {
 
       <!-- Página 3: Síntese -->
       <div class="vshape-a4-page">
-        <div class="vshape-title" style="font-size:13px;margin-bottom:8px;">4. Síntese dos Pontos Fortes e Áreas de Melhoria</div>
-        <table class="vshape-table">
-          <thead><tr><th>Região / Aspecto</th><th>Classificação</th><th>Avaliação Visual &amp; Objetivo Estético</th></tr></thead>
-          <tbody>${sinteseRows}</tbody>
-        </table>
+        <div class="vshape-title" style="font-size:14px;margin-bottom:8px;">4. Síntese dos Pontos Fortes e Áreas de Melhoria</div>
+        <div class="vshape-table-wrap">
+          <table class="vshape-table">
+            <thead><tr><th>Região / Aspecto</th><th>Classificação</th><th>Avaliação Visual &amp; Objetivo Estético</th></tr></thead>
+            <tbody>${sinteseRows}</tbody>
+          </table>
+        </div>
       </div>
 
       <!-- Página 4: Diretrizes -->
       <div class="vshape-a4-page">
-        <div class="vshape-title" style="font-size:13px;margin-bottom:8px;">5. Diretrizes Práticas de Treino por Prioridade</div>
-        <div style="font-size:10px;color:#555;margin-bottom:8px;">Prescrição baseada em @especialista-medicina-esportiva-personal</div>
-        <table class="vshape-table">
-          <thead><tr><th>Grupo Prioritário</th><th>Exercícios Recomendados</th><th>Execução, Frequência &amp; Intensidade</th></tr></thead>
-          <tbody>${diretrizesRows}</tbody>
-        </table>
+        <div class="vshape-title" style="font-size:14px;margin-bottom:8px;">5. Diretrizes Práticas de Treino por Prioridade</div>
+        <div style="font-size:11px;color:#555;margin-bottom:10px;">Prescrição baseada em @especialista-medicina-esportiva-personal</div>
+        <div class="vshape-table-wrap">
+          <table class="vshape-table">
+            <thead><tr><th>Grupo Prioritário</th><th>Exercícios Recomendados</th><th>Execução, Frequência &amp; Intensidade</th></tr></thead>
+            <tbody>${diretrizesRows}</tbody>
+          </table>
+        </div>
       </div>
     `;
 
@@ -747,25 +798,40 @@ const AssessmentManager = {
     const pageW = pdf.internal.pageSize.getWidth();
     const pageH = pdf.internal.pageSize.getHeight();
 
-    for (let i = 0; i < pages.length; i++) {
-      const el = pages[i];
-      const canvas = await window.html2canvas(el, {
-        scale: 2,
-        useCORS: true,
-        allowTaint: true,
-        backgroundColor: '#FFFFFF',
-        logging: false
-      });
+    // Container off-screen com largura fixa de folha A4 (794px) para que o PDF nunca saia pequeno no celular
+    const offscreen = document.createElement('div');
+    offscreen.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#FFFFFF;z-index:-1;';
+    document.body.appendChild(offscreen);
 
-      const imgData = canvas.toDataURL('image/jpeg', 0.92);
-      const ratio = Math.min(pageW / canvas.width, pageH / canvas.height);
-      const imgW = canvas.width * ratio;
-      const imgH = canvas.height * ratio;
-      const x = (pageW - imgW) / 2;
-      const y = 6;
+    try {
+      for (let i = 0; i < pages.length; i++) {
+        const clone = pages[i].cloneNode(true);
+        clone.classList.add('vshape-export-mode');
+        offscreen.innerHTML = '';
+        offscreen.appendChild(clone);
 
-      if (i > 0) pdf.addPage();
-      pdf.addImage(imgData, 'JPEG', x, y, imgW, imgH);
+        const canvas = await window.html2canvas(clone, {
+          scale: 2,
+          width: 794,
+          windowWidth: 794,
+          useCORS: true,
+          allowTaint: true,
+          backgroundColor: '#FFFFFF',
+          logging: false
+        });
+
+        const imgData = canvas.toDataURL('image/jpeg', 0.92);
+        const ratio = Math.min(pageW / canvas.width, (pageH - 12) / canvas.height);
+        const imgW = canvas.width * ratio;
+        const imgH = canvas.height * ratio;
+        const x = (pageW - imgW) / 2;
+        const y = 6;
+
+        if (i > 0) pdf.addPage();
+        pdf.addImage(imgData, 'JPEG', x, y, imgW, imgH);
+      }
+    } finally {
+      offscreen.remove();
     }
 
     const studentName = this.slugify(this.resolveUsername() || 'aluno');
