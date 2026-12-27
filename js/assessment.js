@@ -717,21 +717,115 @@ const AssessmentManager = {
     document.body.style.overflow = '';
   },
 
-  savePdfFromModal() {
-    window.print();
+  loadScript(src) {
+    return new Promise((resolve, reject) => {
+      if (document.querySelector(`script[src="${src}"]`)) return resolve();
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = () => reject(new Error(`Falha ao carregar ${src}`));
+      document.head.appendChild(s);
+    });
+  },
+
+  async ensurePdfLibs() {
+    if (!window.html2canvas) {
+      await this.loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    }
+    if (!window.jspdf) {
+      await this.loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    }
+  },
+
+  async buildPdfBlobAndFile() {
+    await this.ensurePdfLibs();
+    const pages = Array.from(document.querySelectorAll('#vshape-pdf-modal-body .vshape-a4-page'));
+    if (!pages.length) throw new Error('Nenhuma página encontrada para gerar o PDF.');
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    const pageW = pdf.internal.pageSize.getWidth();
+    const pageH = pdf.internal.pageSize.getHeight();
+
+    for (let i = 0; i < pages.length; i++) {
+      const el = pages[i];
+      const canvas = await window.html2canvas(el, {
+        scale: 2,
+        useCORS: true,
+        allowTaint: true,
+        backgroundColor: '#FFFFFF',
+        logging: false
+      });
+
+      const imgData = canvas.toDataURL('image/jpeg', 0.92);
+      const ratio = Math.min(pageW / canvas.width, pageH / canvas.height);
+      const imgW = canvas.width * ratio;
+      const imgH = canvas.height * ratio;
+      const x = (pageW - imgW) / 2;
+      const y = 6;
+
+      if (i > 0) pdf.addPage();
+      pdf.addImage(imgData, 'JPEG', x, y, imgW, imgH);
+    }
+
+    const studentName = this.slugify(this.resolveUsername() || 'aluno');
+    const ev = this.assessments.find(e => e.id === this.activeReportId) || this.assessments[0];
+    const fileName = `analise-vshape-${studentName}-${ev?.date || 'relatorio'}.pdf`;
+    const blob = pdf.output('blob');
+    const file = new File([blob], fileName, { type: 'application/pdf' });
+    return { blob, file, fileName };
+  },
+
+  async savePdfFromModal() {
+    const btn = document.querySelector('.vshape-modal-actions .vshape-pill-green');
+    const originalText = btn ? btn.textContent : 'Salvar PDF';
+    try {
+      if (btn) { btn.disabled = true; btn.textContent = 'Gerando PDF...'; }
+      const { blob, fileName } = await this.buildPdfBlobAndFile();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      if (typeof AppUI !== 'undefined') AppUI.notify('PDF salvo com sucesso!');
+    } catch (err) {
+      if (typeof AppUI !== 'undefined') AppUI.notify(err.message || 'Erro ao gerar PDF.');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = originalText; }
+    }
   },
 
   async shareReport() {
-    const studentName = this.resolveUsername() || 'Aluno';
-    const ev = this.assessments.find(e => e.id === this.activeReportId) || this.assessments[0];
-    const text = `Análise Corporal V-Shape & Simetria — ${studentName} (${ev?.date || ''})\n% Gordura: ${ev?.percentualGordura || '-'}% | Massa Magra: ${ev?.massaMagra || '-'} kg`;
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: `Análise V-Shape - ${studentName}`, text, url: window.location.href });
-      } catch (e) {}
-    } else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(text);
-      if (typeof AppUI !== 'undefined') AppUI.notify('Resumo copiado para compartilhar!');
+    const btn = document.querySelector('.vshape-modal-actions .vshape-pill-orange');
+    const originalText = btn ? btn.textContent : 'Compartilhar';
+    try {
+      if (btn) { btn.disabled = true; btn.textContent = 'Gerando PDF...'; }
+      const { blob, file, fileName } = await this.buildPdfBlobAndFile();
+
+      // Compartilha SOMENTE o arquivo PDF (sem url e sem texto do site)
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file] });
+      } else {
+        // Fallback para navegadores desktop que não suportam share de arquivo
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        if (typeof AppUI !== 'undefined') AppUI.notify('Seu navegador não compartilha arquivos direto; PDF baixado!');
+      }
+    } catch (err) {
+      if (err?.name !== 'AbortError' && typeof AppUI !== 'undefined') {
+        AppUI.notify(err.message || 'Erro ao compartilhar PDF.');
+      }
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = originalText; }
     }
   },
 
