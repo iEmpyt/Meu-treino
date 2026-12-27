@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1798394370250,
+    "date": "2026-12-27",
+    "evaluatedBy": "Gabriel",
+    "peso": 72,
+    "altura": 179,
+    "idade": 31,
+    "genero": "M",
+    "dobras": {
+      "d1": 0,
+      "d2": 0,
+      "d3": 0
+    },
+    "imc": 22.47,
+    "percentualGordura": 0,
+    "massaMagra": 72,
+    "massaGorda": 0,
+    "perimetros": {
+      "torax": 94,
+      "cintura": 80,
+      "quadril": 97,
+      "braco": 30
+    }
+  }
+]
