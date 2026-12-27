@@ -3,8 +3,8 @@
   "short_name": "Heal Move",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#1c1c1d",
+  "background_color": "#2a2a2a",
+  "theme_color": "#0A2A5E",
   "orientation": "portrait",
   "icons": [
     {
