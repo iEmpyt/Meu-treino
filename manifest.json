@@ -1,15 +1,15 @@
 {
-  "name": "Meu Treino & Avaliação Física",
-  "short_name": "Meu Treino",
+  "name": "Heal Move - Treino & Avaliação Física",
+  "short_name": "Heal Move",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#070B14",
-  "theme_color": "#070B14",
+  "background_color": "#000000",
+  "theme_color": "#1c1c1d",
   "orientation": "portrait",
   "icons": [
     {
       "src": "./assets/apple-touch-icon.png?v=3",
-      "sizes": "180x180",
+      "sizes": "160x160",
       "type": "image/png",
       "purpose": "any"
     },
