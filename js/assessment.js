@@ -1,8 +1,8 @@
 /**
- * Modulo de Avaliacao Fisica (Pollock 3 Dobras + Estimativa Deurenberg),
- * Analise V-Shape com IA (@especialista-medicina-esportiva-personal),
- * Modal Flexbox de Visualizacao (Fechar, Salvar PDF, Compartilhar),
- * Plotagem Bilateral direto sobre as fotos reais (Frente, Lateral, Costas)
+- Modulo de Avaliacao Fisica (Pollock 3 Dobras + Estimativa Deurenberg),
+- Analise V-Shape com IA (@especialista-medicina-esportiva-personal),
+- Modal Flexbox de Visualizacao (Fechar, Salvar PDF, Compartilhar),
+- Plotagem Bilateral direto sobre as fotos reais (Frente, Lateral, Costas)
  */
 
 const AssessmentManager = {
@@ -124,15 +124,25 @@ const AssessmentManager = {
         font-family: 'Inter', sans-serif;
       }
       #vshape-pdf-modal.open { display: flex; }
-      .vshape-modal-bar {
-        display: flex; align-items: center; justify-content: space-between;
-        flex-wrap: wrap; gap: 10px;
+      .vshape-modal-header {
+        display: flex; align-items: center; justify-content: center;
         padding: 12px 16px;
         background: #111827; color: #FFFFFF;
         border-bottom: 1px solid rgba(255,255,255,0.12);
         flex-shrink: 0;
       }
-      .vshape-modal-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .vshape-modal-bar {
+        display: flex; align-items: center; justify-content: center;
+        flex-wrap: wrap; gap: 10px;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+        background: #111827; color: #FFFFFF;
+        border-top: 1px solid rgba(255,255,255,0.12);
+        flex-shrink: 0;
+      }
+      .vshape-modal-actions {
+        display: flex; align-items: center; justify-content: center;
+        gap: 8px; flex-wrap: wrap; width: 100%;
+      }
       .vshape-modal-body {
         flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
         padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 16px;
@@ -167,7 +177,7 @@ const AssessmentManager = {
         body * { visibility: hidden !important; }
         #vshape-pdf-modal, #vshape-pdf-modal * { visibility: visible !important; }
         #vshape-pdf-modal { position: static !important; background: #FFFFFF !important; display: block !important; }
-        .vshape-modal-bar { display: none !important; }
+        .vshape-modal-header, .vshape-modal-bar { display: none !important; }
         .vshape-modal-body { padding: 0 !important; overflow: visible !important; display: block !important; }
         .vshape-a4-page {
           box-shadow: none !important; border-radius: 0 !important; max-width: 100% !important;
@@ -596,15 +606,17 @@ const AssessmentManager = {
     modal = document.createElement('div');
     modal.id = 'vshape-pdf-modal';
     modal.innerHTML = `
-      <div class="vshape-modal-bar">
+      <div class="vshape-modal-header">
         <div class="vshape-title" style="color:#FFFFFF;font-size:12px;">Análise Corporal V-Shape &amp; Simetria (A4)</div>
+      </div>
+      <div id="vshape-pdf-modal-body" class="vshape-modal-body"></div>
+      <div class="vshape-modal-bar">
         <div class="vshape-modal-actions">
           <button type="button" class="vshape-pill-green cursor-pointer" onclick="AssessmentManager.savePdfFromModal()">Salvar PDF</button>
           <button type="button" class="vshape-pill-orange cursor-pointer" onclick="AssessmentManager.shareReport()">Compartilhar</button>
           <button type="button" class="vshape-pill-dark cursor-pointer" style="border:1px solid #4B5563;" onclick="AssessmentManager.closePdfModal()">Fechar ✕</button>
         </div>
       </div>
-      <div id="vshape-pdf-modal-body" class="vshape-modal-body"></div>
     `;
     document.body.appendChild(modal);
     return modal;
