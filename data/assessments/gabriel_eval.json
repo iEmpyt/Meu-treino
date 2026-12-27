@@ -30,34 +30,76 @@
     "aiAnalysis": {
       "persona": "@especialista-medicina-esportiva-personal",
       "proporcaoVShape": "1.18",
-      "resumo": "Razão Tórax/Cintura atual em 1.18 com % de gordura de 0% (Pollock 3).",
-      "regioes": {
-        "ombros": {
-          "status": "improve",
-          "label": "PRECISA MELHORAR",
-          "commentEsq": "Alargar deltóide lateral esq.",
-          "commentDir": "Equiparar largura ao lado esq."
+      "diagnosticoGeral": "Você apresenta uma base estrutural favorável com % de gordura de 0% (Pollock 3 dobras) e 72 kg de massa magra. O foco agora é ampliar a largura de ombros e dorsais mantendo a linha de cintura controlada para acentuar o aspecto em \"V\" (V-taper) e equilibrar o volume entre tronco e membros inferiores.",
+      "sintese": [
+        {
+          "regiao": "Cintura & % de Gordura",
+          "status": "Está Bom",
+          "avaliacao": "Cintura fina natural e baixo percentual de gordura. Excelente base para destacar o contraste ombro-cintura."
         },
-        "dorsais": {
-          "status": "improve",
-          "label": "PRECISA MELHORAR",
-          "commentEsq": "Expandir latíssimo esq.",
-          "commentDir": "Expandir latíssimo dir."
+        {
+          "regiao": "Postura & Simetria Clavicular",
+          "status": "Está Bom",
+          "avaliacao": "Boa base estrutural clavicular e alinhamento escapular simétrico, facilitando ganhos proporcionais."
         },
-        "cintura": {
-          "status": "good",
-          "label": "ESTÁ BOM",
-          "commentEsq": "Cintura controlada (esq.).",
-          "commentDir": "Cintura controlada (dir.)."
+        {
+          "regiao": "Deltoides Laterais",
+          "status": "A Melhorar",
+          "avaliacao": "Expandir lateralmente em ambos os lados para ampliar a distância entre os ombros em relação à cintura."
         },
-        "quadril": {
-          "status": "good",
-          "label": "SIMÉTRICO",
-          "commentEsq": "Base alinhada • Braço 30 cm",
-          "commentDir": "Quadril dir. alinhado."
+        {
+          "regiao": "Peitoral Superior",
+          "status": "A Melhorar",
+          "avaliacao": "Mais volume e preenchimento clavicular nas vistas frontal e lateral, deixando o tronco mais robusto."
+        },
+        {
+          "regiao": "Grande Dorsal (Largura)",
+          "status": "A Melhorar",
+          "avaliacao": "Aumentar a expansão lateral das dorsais (\"asas\") em ambos os lados, impactando frente e costas."
+        },
+        {
+          "regiao": "Bíceps e Tríceps",
+          "status": "A Melhorar",
+          "avaliacao": "Ganho de volume e densidade simétrica nos dois braços, com foco na cabeça longa do tríceps e braquial."
+        },
+        {
+          "regiao": "Quadríceps & Posterior",
+          "status": "A Melhorar",
+          "avaliacao": "Ganhar volume em ambos os lados das coxas para equilíbrio estético completo com a parte superior."
         }
-      },
-      "planoAcao": "Priorize 12–16 séries/semana de deltóide lateral e 14–18 séries/semana de dorsais (puxadas abertas/neutras), combinadas com estabilidade do core e progressão de carga unilateral para simetria bilateral."
+      ],
+      "diretrizes": [
+        {
+          "grupo": "Deltoide Lateral",
+          "exercicios": "Elevações laterais (cabo ou halteres)",
+          "execucao": "Boa amplitude e controle excêntrico. 3x por semana, 1–2 RIR."
+        },
+        {
+          "grupo": "Peitoral Superior",
+          "exercicios": "Supino inclinado e crucifixo inclinado",
+          "execucao": "Posicionar no início do treino de peito para preenchimento clavicular."
+        },
+        {
+          "grupo": "Grande Dorsal",
+          "exercicios": "Puxadas frontais e pulldowns",
+          "execucao": "Foco em depressão escapular e alongamento completo na fase excêntrica."
+        },
+        {
+          "grupo": "Bíceps e Tríceps",
+          "exercicios": "Rosca inclinada; tríceps francês no cabo",
+          "execucao": "Ênfase em alongamento para ganhar volume e densidade simétrica."
+        },
+        {
+          "grupo": "Abdômen / Core",
+          "exercicios": "Abdominal na polia e elevação de pernas",
+          "execucao": "Carga progressiva: 8–12 ou 10–15 repetições próximas da falha."
+        },
+        {
+          "grupo": "Quadríceps & Posterior",
+          "exercicios": "Agachamento / Leg Press / Extensora",
+          "execucao": "Grande amplitude de movimento para equilibrar o físico inteiro."
+        }
+      ]
     }
   }
 ]
