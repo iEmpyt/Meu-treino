@@ -580,5 +580,115 @@
         ]
       }
     ]
+  },
+  {
+    "id": "2026-12-30_TARDE",
+    "date": "2026-12-30",
+    "period": "TARDE",
+    "periodLabel": "Treino da Tarde",
+    "timestamp": "2026-12-30T18:31:38.212Z",
+    "user": "Leticia",
+    "day": "TER",
+    "workoutName": "Terça • Treino B (Treino da Tarde)",
+    "setsCompleted": 23,
+    "totalSets": 29,
+    "volumeKg": 12960,
+    "exercises": [
+      {
+        "name": "Agachamento Inclinado",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "6-10",
+        "weights": [
+          "100",
+          "100",
+          "100"
+        ]
+      },
+      {
+        "name": "Leg Press 45°",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "130",
+          "130",
+          "130"
+        ]
+      },
+      {
+        "name": "Cadeira Extensora",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "10-15",
+        "weights": [
+          "40",
+          "40",
+          "40"
+        ]
+      },
+      {
+        "name": "Cadeira Adutora",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "10-14",
+        "weights": [
+          "40",
+          "40",
+          "40"
+        ]
+      },
+      {
+        "name": "Mesa Flexora",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "10-12",
+        "weights": [
+          "50",
+          "50",
+          "50"
+        ]
+      },
+      {
+        "name": "Flexão de Punho com Barra Reta",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "12-15",
+        "weights": [
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "name": "Extensão de Punho com Barra Reta",
+        "setsCompleted": 2,
+        "totalSets": 2,
+        "reps": "12-15",
+        "weights": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "name": "Rolo de Punho (corda com peso)",
+        "setsCompleted": 2,
+        "totalSets": 2,
+        "reps": "1x completa",
+        "weights": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "name": "Esteira",
+        "setsCompleted": 1,
+        "totalSets": 1,
+        "reps": "10 min",
+        "weights": [
+          "0"
+        ]
+      }
+    ]
   }
 ]
