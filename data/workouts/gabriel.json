@@ -313,7 +313,7 @@
       "setWeights": [
         "25",
         "25",
-        "25"
+        "20"
       ],
       "videoUrl": "",
       "substitutes": [],
@@ -327,11 +327,11 @@
       "name": "Peck Deck (Crucifixo)",
       "sets": 3,
       "reps": "10-15",
-      "weight": "35",
+      "weight": "50",
       "setWeights": [
-        "35",
-        "35",
-        "35"
+        "50",
+        "60",
+        "65"
       ],
       "videoUrl": "",
       "substitutes": [],
@@ -381,11 +381,11 @@
       "name": "Tríceps Testa com Barra W",
       "sets": 3,
       "reps": "8-12",
-      "weight": "8",
+      "weight": "9",
       "setWeights": [
-        "8",
-        "8",
-        "8"
+        "9",
+        "24",
+        "27"
       ],
       "videoUrl": "",
       "substitutes": [],
