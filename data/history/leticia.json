@@ -586,107 +586,78 @@
     "date": "2026-12-30",
     "period": "TARDE",
     "periodLabel": "Treino da Tarde",
-    "timestamp": "2026-12-30T18:31:38.212Z",
+    "timestamp": "2026-12-30T19:09:13.676Z",
     "user": "Leticia",
-    "day": "TER",
-    "workoutName": "Terça • Treino B (Treino da Tarde)",
-    "setsCompleted": 23,
-    "totalSets": 29,
-    "volumeKg": 12960,
+    "day": "QUA",
+    "workoutName": "Quarta • Treino C (Treino da Tarde)",
+    "setsCompleted": 18,
+    "totalSets": 18,
+    "volumeKg": 1872,
     "exercises": [
       {
-        "name": "Agachamento Inclinado",
-        "setsCompleted": 3,
-        "totalSets": 3,
-        "reps": "6-10",
-        "weights": [
-          "100",
-          "100",
-          "100"
-        ]
-      },
-      {
-        "name": "Leg Press 45°",
+        "name": "Supino Inclinado Máquina",
         "setsCompleted": 3,
         "totalSets": 3,
         "reps": "8-12",
         "weights": [
-          "130",
-          "130",
-          "130"
+          "5",
+          "5",
+          "5"
         ]
       },
       {
-        "name": "Cadeira Extensora",
+        "name": "Peck Deck (Crucifixo)",
         "setsCompleted": 3,
         "totalSets": 3,
         "reps": "10-15",
         "weights": [
-          "40",
-          "40",
-          "40"
+          "15",
+          "15",
+          "15"
         ]
       },
       {
-        "name": "Cadeira Adutora",
+        "name": "Desenvolvimento Máquina",
         "setsCompleted": 3,
         "totalSets": 3,
-        "reps": "10-14",
+        "reps": "8-12",
         "weights": [
-          "40",
-          "40",
-          "40"
+          "4",
+          "4",
+          "4"
         ]
       },
       {
-        "name": "Mesa Flexora",
-        "setsCompleted": 3,
-        "totalSets": 3,
-        "reps": "10-12",
-        "weights": [
-          "50",
-          "50",
-          "50"
-        ]
-      },
-      {
-        "name": "Flexão de Punho com Barra Reta",
+        "name": "Elevação Lateral com Halteres",
         "setsCompleted": 3,
         "totalSets": 3,
         "reps": "12-15",
         "weights": [
-          "0",
-          "0",
-          "0"
+          "3",
+          "3",
+          "3"
         ]
       },
       {
-        "name": "Extensão de Punho com Barra Reta",
-        "setsCompleted": 2,
-        "totalSets": 2,
-        "reps": "12-15",
+        "name": "Tríceps Testa com Barra W",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
         "weights": [
-          "0",
-          "0"
+          "8",
+          "8",
+          "8"
         ]
       },
       {
-        "name": "Rolo de Punho (corda com peso)",
-        "setsCompleted": 2,
-        "totalSets": 2,
-        "reps": "1x completa",
+        "name": "Tríceps Corda",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "10-15",
         "weights": [
-          "0",
-          "0"
-        ]
-      },
-      {
-        "name": "Esteira",
-        "setsCompleted": 1,
-        "totalSets": 1,
-        "reps": "10 min",
-        "weights": [
-          "0"
+          "10",
+          "10",
+          "10"
         ]
       }
     ]
