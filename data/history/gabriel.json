@@ -378,5 +378,86 @@
         ]
       }
     ]
+  },
+  {
+    "id": "2026-12-30_TARDE",
+    "date": "2026-12-30",
+    "period": "TARDE",
+    "periodLabel": "Treino da Tarde",
+    "timestamp": "2026-12-30T19:09:32.017Z",
+    "user": "Gabriel",
+    "day": "QUA",
+    "workoutName": "Quarta • Treino C (Treino da Tarde)",
+    "setsCompleted": 18,
+    "totalSets": 23,
+    "volumeKg": 5895,
+    "exercises": [
+      {
+        "name": "Supino Inclinado Máquina",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "25",
+          "25",
+          "20"
+        ]
+      },
+      {
+        "name": "Peck Deck (Crucifixo)",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "10-15",
+        "weights": [
+          "50",
+          "60",
+          "65"
+        ]
+      },
+      {
+        "name": "Desenvolvimento Máquina",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "15",
+          "15",
+          "15"
+        ]
+      },
+      {
+        "name": "Elevação Lateral com Halteres",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "12-15",
+        "weights": [
+          "6",
+          "6",
+          "6"
+        ]
+      },
+      {
+        "name": "Tríceps Testa com Barra W",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "8-12",
+        "weights": [
+          "9",
+          "24",
+          "27"
+        ]
+      },
+      {
+        "name": "Tríceps Corda",
+        "setsCompleted": 3,
+        "totalSets": 3,
+        "reps": "10-15",
+        "weights": [
+          "20",
+          "20",
+          "20"
+        ]
+      }
+    ]
   }
 ]
