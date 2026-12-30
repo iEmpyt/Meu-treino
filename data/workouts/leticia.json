@@ -358,11 +358,11 @@
       "name": "Supino Inclinado Máquina",
       "sets": 3,
       "reps": "8-12",
-      "weight": "25",
+      "weight": "5",
       "setWeights": [
-        "25",
-        "25",
-        "25"
+        "5",
+        "5",
+        "5"
       ],
       "videoUrl": "",
       "substitutes": [],
@@ -378,11 +378,11 @@
       "name": "Peck Deck (Crucifixo)",
       "sets": 3,
       "reps": "10-15",
-      "weight": "35",
+      "weight": "15",
       "setWeights": [
-        "35",
-        "35",
-        "35"
+        "15",
+        "15",
+        "15"
       ],
       "videoUrl": "",
       "substitutes": [],
@@ -398,11 +398,11 @@
       "name": "Desenvolvimento Máquina",
       "sets": 3,
       "reps": "8-12",
-      "weight": "15",
+      "weight": "4",
       "setWeights": [
-        "15",
-        "15",
-        "15"
+        "4",
+        "4",
+        "4"
       ],
       "videoUrl": "",
       "substitutes": [],
@@ -418,11 +418,11 @@
       "name": "Elevação Lateral com Halteres",
       "sets": 3,
       "reps": "12-15",
-      "weight": "6",
+      "weight": "3",
       "setWeights": [
-        "6",
-        "6",
-        "6"
+        "3",
+        "3",
+        "3"
       ],
       "videoUrl": "",
       "substitutes": [],
@@ -460,11 +460,11 @@
       "name": "Tríceps Corda",
       "sets": 3,
       "reps": "10-15",
-      "weight": "20",
+      "weight": "10",
       "setWeights": [
-        "20",
-        "20",
-        "20"
+        "10",
+        "10",
+        "10"
       ],
       "videoUrl": "",
       "substitutes": [],
@@ -474,57 +474,6 @@
         "Push",
         "RIR 0-1",
         "Descanso 1,5 min"
-      ]
-    },
-    {
-      "name": "Bicicleta",
-      "sets": 1,
-      "reps": "15-20 min",
-      "weight": "",
-      "setWeights": [
-        ""
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": [
-        "Tarde",
-        "Cardio"
-      ]
-    },
-    {
-      "name": "Esteira",
-      "sets": 1,
-      "reps": "15-20 min",
-      "weight": "",
-      "setWeights": [
-        ""
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": [
-        "Tarde",
-        "Cardio"
-      ]
-    },
-    {
-      "name": "Abdominal no Banco",
-      "sets": 3,
-      "reps": "12-15",
-      "weight": "",
-      "setWeights": [
-        "",
-        "",
-        ""
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": [
-        "Tarde",
-        "Abdômen",
-        "Opcional"
       ]
     }
   ],
