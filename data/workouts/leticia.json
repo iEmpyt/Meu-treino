@@ -482,11 +482,11 @@
       "name": "Puxada Fechada Supinada",
       "sets": 3,
       "reps": "8-12",
-      "weight": "40",
+      "weight": "20",
       "setWeights": [
-        "40",
-        "40",
-        "40"
+        "20",
+        "20",
+        "20"
       ],
       "videoUrl": "",
       "substitutes": [],
@@ -522,11 +522,11 @@
       "name": "Puxada Frontal Aberta",
       "sets": 3,
       "reps": "8-12",
-      "weight": "40",
+      "weight": "15",
       "setWeights": [
-        "40",
-        "40",
-        "40"
+        "15",
+        "15",
+        "15"
       ],
       "videoUrl": "",
       "substitutes": [],
@@ -542,11 +542,11 @@
       "name": "Crucifixo Inverso",
       "sets": 3,
       "reps": "12-15",
-      "weight": "25",
+      "weight": "10",
       "setWeights": [
-        "25",
-        "25",
-        "25"
+        "10",
+        "10",
+        "10"
       ],
       "videoUrl": "",
       "substitutes": [],
@@ -562,11 +562,11 @@
       "name": "Rosca Scott Barra W",
       "sets": 3,
       "reps": "8-12",
-      "weight": "10",
+      "weight": "4",
       "setWeights": [
-        "10",
-        "10",
-        "10"
+        "4",
+        "4",
+        "4"
       ],
       "videoUrl": "",
       "substitutes": [],
@@ -583,11 +583,11 @@
       "name": "Rosca Martelo com Halteres",
       "sets": 3,
       "reps": "10-14",
-      "weight": "10",
+      "weight": "3",
       "setWeights": [
-        "10",
-        "10",
-        "10"
+        "3",
+        "3",
+        "3"
       ],
       "videoUrl": "",
       "substitutes": [],
@@ -596,27 +596,6 @@
         "Manhã",
         "Pull",
         "10 kg/lado",
-        "RIR 0-1",
-        "Descanso 1,5 min"
-      ]
-    },
-    {
-      "name": "Panturrilha Sentado",
-      "sets": 4,
-      "reps": "12-15",
-      "weight": "",
-      "setWeights": [
-        "",
-        "",
-        "",
-        ""
-      ],
-      "videoUrl": "",
-      "substitutes": [],
-      "completedSets": [],
-      "tags": [
-        "Tarde",
-        "Pausa 2s embaixo",
         "RIR 0-1",
         "Descanso 1,5 min"
       ]
