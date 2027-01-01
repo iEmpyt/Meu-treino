@@ -1,5 +1,36 @@
 [
   {
+    "id": 1798808424674,
+    "date": "2027-01-01",
+    "evaluatedBy": "Gabriel",
+    "peso": 72,
+    "altura": 179,
+    "idade": 31,
+    "genero": "M",
+    "dobras": {
+      "d1": 9,
+      "d2": 12,
+      "d3": 9
+    },
+    "isEstimated": false,
+    "imc": 22.47,
+    "percentualGordura": 9.2,
+    "massaMagra": 65.4,
+    "massaGorda": 6.6,
+    "perimetros": {
+      "torax": 89.5,
+      "cintura": 77,
+      "quadril": 89.5,
+      "braco": 29.5
+    },
+    "fotos": {
+      "frente": "",
+      "costas": "",
+      "lateral": ""
+    },
+    "aiAnalysis": null
+  },
+  {
     "id": 1798394370250,
     "date": "2026-12-27",
     "evaluatedBy": "Gabriel",
